@@ -17,7 +17,7 @@ import time
 
 import httpx
 from fastapi import BackgroundTasks, FastAPI, Request
-from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, RedirectResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
 
 from . import ai, db, engine, stats
 from . import config as C
@@ -27,6 +27,24 @@ app = FastAPI(title="GRIT barrier reporting — prototype")
 STATIC = C.ROOT / "static"
 db.init()
 db.purge_conversations(C.TRANSCRIPT_DAYS)
+
+OPEN_PATHS = ("/sms/smsgate", "/whatsapp/webhook")  # these check their own signatures
+
+
+@app.middleware("http")
+async def require_key(req: Request, call_next):
+    """Through the public tunnel, only people with the secret link get in. Cloudflare adds
+    cf-connecting-ip to every tunnelled request; requests typed on this laptop don't have it."""
+    tunnelled = "cf-connecting-ip" in req.headers
+    if not tunnelled or not C.ACCESS_KEY or req.url.path.startswith(OPEN_PATHS):
+        return await call_next(req)
+    given = req.query_params.get("key") or req.cookies.get("zkey") or req.headers.get("x-zuzi-key", "")
+    if not hmac.compare_digest(given.encode(), C.ACCESS_KEY.encode()):
+        return PlainTextResponse("Not available.", status_code=404)
+    resp = await call_next(req)
+    if req.query_params.get("key"):
+        resp.set_cookie("zkey", C.ACCESS_KEY, max_age=60 * 60 * 24 * 30, httponly=True, secure=True, samesite="lax")
+    return resp
 
 
 # ------------------------------------------------------------------ pages
@@ -203,7 +221,25 @@ def help_page():
 
 @app.get("/zuzi")
 def zuzi_page():
-    return FileResponse(STATIC / "zuzi.html")
+    return FileResponse(STATIC / "zuzi.html", headers={"Cache-Control": "no-store"})
+
+
+@app.get("/zuzi.webmanifest")
+def zuzi_manifest():
+    """Lets people 'Add to Home screen'. The start link carries the key so the icon keeps working."""
+    start = "/zuzi" + (f"?key={C.ACCESS_KEY}" if C.ACCESS_KEY else "")
+    return JSONResponse({"name": "Zuzi", "short_name": "Zuzi", "start_url": start, "display": "standalone",
+                         "background_color": "#efe9e1", "theme_color": "#5b3fc4",
+                         "icons": [{"src": "/zuzi-icon.svg", "sizes": "any", "type": "image/svg+xml"}]},
+                        media_type="application/manifest+json")
+
+
+@app.get("/zuzi-icon.svg")
+def zuzi_icon():
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" '
+           'fill="#5b3fc4"/><text x="256" y="350" font-family="Arial, sans-serif" font-size="300" font-weight="700" '
+           'fill="#fff" text-anchor="middle">Z</text></svg>')
+    return Response(svg, media_type="image/svg+xml")
 
 
 def _app_sender(device_id: str) -> tuple[str, str]:

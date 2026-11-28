@@ -50,7 +50,6 @@
     Chat with Zuzi
   </a>
   <p class="small" style="text-align:center">Type or send a voice note, in any language. Zuzi can read replies aloud. Type <b>STOP</b> any time.</p>
-  <div id="qrbox"><p class="small">On a computer? Scan this with your phone's camera:</p><div id="qr"></div></div>
 
   <div class="card">
     <h2>How it works</h2>
@@ -83,13 +82,11 @@
 </a>
 <span class="fab-label">Chat with Zuzi</span>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
   function quickExit() { window.open("https://www.weathersa.co.za", "_blank"); location.replace("https://www.google.com"); }
   document.addEventListener("keydown", e => { if (e.key === "Escape") quickExit(); });
   const url = location.origin + "/zuzi";
   document.querySelectorAll(".wa-link").forEach(a => { a.href = "/zuzi"; a.removeAttribute("target"); });
-  if (window.QRCode) new QRCode(document.getElementById("qr"), { text: url, width: 150, height: 150 });
 </script>
 </body>
 </html>

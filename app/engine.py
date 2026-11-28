@@ -74,10 +74,11 @@ def handle(sender: str, channel: str, text: str, sender_mask: str = "") -> dict:
             s = _new_session(key, channel, sender, sender_mask)
             if text:
                 _log(s, "user", text)
-            _log(s, "line", texts.WELCOME)
-            s["last"] = texts.WELCOME
+            welcome = texts.WELCOME_SMS if channel == "sms" else texts.WELCOME
+            _log(s, "line", welcome)
+            s["last"] = welcome
             _persist(s)
-            return {"reply": texts.WELCOME, "done": False, "debug": _dbg(s, {}, "welcome")}
+            return {"reply": welcome, "done": False, "debug": _dbg(s, {}, "welcome")}
 
     s["updated"], s["channel"] = time.time(), channel
     if not text:

@@ -47,6 +47,10 @@ SMSGATE_USER = os.getenv("SMSGATE_USER", "")
 SMSGATE_PASS = os.getenv("SMSGATE_PASS", "")
 SMSGATE_SIGNING_KEY = os.getenv("SMSGATE_SIGNING_KEY", "")  # Settings → Webhooks → Signing Key
 # Comma-separated numbers allowed to use the line (protects your personal texts). Empty = everyone.
+# Secret key for anyone reaching the app through the public tunnel: https://…/zuzi?key=ACCESS_KEY
+# Requests from this laptop itself (no tunnel) don't need it.
+ACCESS_KEY = os.getenv("ACCESS_KEY", "")
+
 # WhatsApp Cloud API (Meta). Free test number: developers.facebook.com → your app → WhatsApp → API Setup
 WHATSAPP_TOKEN = os.getenv("WHATSAPP_TOKEN", "")
 WHATSAPP_PHONE_ID = os.getenv("WHATSAPP_PHONE_ID", "")

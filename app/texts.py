@@ -8,6 +8,9 @@ WELCOME = (
     "Type or send a voice note, in any language. Send STOP any time."
 )
 
+WELCOME_SMS = ("Hi, this is Zuzi from GRIT. Private chat. Is it safe for you to text right now? "
+               "Write in any language. Send STOP any time.")
+
 # Deliberately neutral: a shared phone may be read by someone else. Non-English lines: have a native speaker check.
 ACK = {
     "en": "Thank you. Ref {ref}. Tip: you can delete this chat now.",
