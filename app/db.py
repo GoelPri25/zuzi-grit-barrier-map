@@ -23,6 +23,15 @@ CREATE TABLE IF NOT EXISTS reports (
     needs TEXT,               -- JSON list
     summary TEXT              -- one redacted English sentence
 );
+CREATE TABLE IF NOT EXISTS attachments (
+    id TEXT PRIMARY KEY,
+    created_at TEXT,
+    conversation_id TEXT,
+    report_ref TEXT DEFAULT '',
+    filename TEXT,            -- original name (redacted of numbers)
+    mime TEXT,
+    size INTEGER              -- the file itself is ENCRYPTED on disk in uploads/<id>.bin
+);
 CREATE TABLE IF NOT EXISTS conversations (
     id TEXT PRIMARY KEY,
     started_at TEXT, updated_at TEXT,
@@ -48,7 +57,7 @@ def conn():
         c.close()
 
 
-EXTRA_COLUMNS = {"reports": ["sender_enc", "sender_hash", "reporter", "staff_name_enc"], "conversations": ["sender_enc", "sender_hash"]}
+EXTRA_COLUMNS = {"reports": ["sender_enc", "sender_hash", "reporter", "staff_name_enc", "attachments"], "conversations": ["sender_enc", "sender_hash"]}
 
 
 def init():
@@ -65,13 +74,13 @@ def insert(r: dict):
     with conn() as c:
         c.execute(
             """INSERT INTO reports (ref, created_at, channel, lang, service, area, place, when_, staff_role,
-               harm_type, barriers, other_barrier, theme, outcome, needs, summary, sender_enc, sender_hash, reporter, staff_name_enc)
-               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+               harm_type, barriers, other_barrier, theme, outcome, needs, summary, sender_enc, sender_hash, reporter, staff_name_enc, attachments)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
             (r["ref"], r["created_at"], r["channel"], r.get("lang", "en"), r["service"], r["area"],
              r.get("place", ""), r["when"], r.get("staff_role", "unknown"), r.get("harm_type", "unknown"),
              json.dumps(r["barriers"]), r.get("other_barrier", ""), r.get("theme", ""), r["outcome"],
              json.dumps(r.get("needs", [])), r.get("summary", ""), r.get("sender_enc", ""),
-             r.get("sender_hash", ""), r.get("reporter", "unknown"), r.get("staff_name_enc", "")),
+             r.get("sender_hash", ""), r.get("reporter", "unknown"), r.get("staff_name_enc", ""), str(r.get("attachments", 0))),
         )
 
 
@@ -86,6 +95,7 @@ def all_reports() -> list[dict]:
         d["needs"] = json.loads(d["needs"] or "[]")
         d.pop("sender_enc", None)  # never leaves the database layer
         d["staff_name_given"] = bool(d.pop("staff_name_enc", ""))  # the name itself stays locked
+        d["attachments"] = int(d.get("attachments") or 0)
         out.append(d)
     return out
 
@@ -151,3 +161,27 @@ def reports_from_sender(sender_hash: str) -> int:
         return 0
     with conn() as c:
         return c.execute("SELECT COUNT(*) FROM reports WHERE sender_hash = ?", (sender_hash,)).fetchone()[0]
+
+
+def add_attachment(a: dict):
+    with conn() as c:
+        c.execute("INSERT INTO attachments (id, created_at, conversation_id, filename, mime, size) VALUES (?,?,?,?,?,?)",
+                  (a["id"], a["created_at"], "", a["filename"], a["mime"], a["size"]))
+
+
+def link_attachment(att_id: str, conversation_id: str, report_ref: str = ""):
+    with conn() as c:
+        c.execute("UPDATE attachments SET conversation_id=?, report_ref=COALESCE(NULLIF(?, ''), report_ref) WHERE id=?",
+                  (conversation_id, report_ref, att_id))
+
+
+def attachments_for(conversation_id: str) -> list[dict]:
+    with conn() as c:
+        return [dict(r) for r in c.execute("SELECT * FROM attachments WHERE conversation_id=? ORDER BY created_at",
+                                           (conversation_id,))]
+
+
+def get_attachment(att_id: str) -> dict | None:
+    with conn() as c:
+        r = c.execute("SELECT * FROM attachments WHERE id=?", (att_id,)).fetchone()
+        return dict(r) if r else None

@@ -36,7 +36,9 @@ Return ONLY a JSON object with these keys:
    reporter: one of {list(tx.REPORTER)}  (self = it happened to them; helper = they are helping someone;
              witness = they saw it happen to someone at a service)
    service: one of {list(tx.SERVICES)}  (tcc = Thuthuzela Care Centre; social_dev = social worker / DSD;
-            helpline = GBV Command Centre or a hotline; police = any SAPS station or police officer)
+            helpline = GBV Command Centre or a hotline; police = any SAPS station or police officer;
+            workplace = their office, work, boss, manager, HR or employer; school = school, teacher, college,
+            university, campus. Only use "other" if it fits none of these.)
    area: one of {tx.AREAS} or ""        (map townships/suburbs to their city: {tx.AREA_HINTS})
    place: specific station/clinic/court/office if named (e.g. "Khayelitsha police station"), else ""
    when: one of {list(tx.WHEN)}
@@ -46,7 +48,7 @@ Return ONLY a JSON object with these keys:
    barriers: list from {list(tx.BARRIERS)}
       ("come back tomorrow" -> come_back_later; refused because not South African / no SA ID -> foreign_national;
        no rape kit, no PEP, no ARVs -> no_exam; police would not open a case/docket -> case_not_opened;
-       nowhere private to talk -> no_private_room; if they just say "Other" without saying what, use ["other"]
+       nowhere private to talk -> no_private_room; a complaint/report that nobody acted on -> complaint_ignored; if they just say "Other" without saying what, use ["other"]
        and leave other_barrier "")
    other_barrier: short neutral ENGLISH phrase for a barrier not in the list, else ""
    other_theme: 2-4 word ENGLISH label for other_barrier (reuse one of THEMES if it fits), else ""

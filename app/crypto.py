@@ -77,3 +77,11 @@ def sender_hash(number: str) -> str:
 def mask(number: str) -> str:
     d = normalise(number)
     return f"•••• {d[-2:]}" if d.isdigit() and len(d) >= 6 else number
+
+
+def encrypt_bytes(data: bytes) -> bytes:
+    return _F.encrypt(data)
+
+
+def decrypt_bytes(token: bytes) -> bytes:
+    return _F.decrypt(token)

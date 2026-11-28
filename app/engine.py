@@ -175,13 +175,14 @@ def _turn(s: dict, channel: str, text: str) -> dict:
 
     if stage == "confirm" and r["confirmed"] == "yes" and not miss:
         ref = _save_report(s)
-        reply = texts.pick(texts.ACK, s["lang"], ref=ref)
+        reply = _closing(s, ref, channel)
         _log(s, "line", reply)
         s["conv"]["report_ref"] = ref
         _persist(s, "saved")
         return {"reply": reply, "done": True, "options": [], "debug": _dbg(s, r, "saved")}
 
     extra = s.setdefault("asked_extra", [])
+    short = len(text.replace(";", " ").split()) <= 3   # e.g. just tapped "Other", nothing described yet
     if r.get("has_name_not_given") and not f.get("staff_name") and "ask_name" not in extra:
         action = "ask_name"
         extra.append(action)
@@ -191,10 +192,10 @@ def _turn(s: dict, channel: str, text: str) -> dict:
         action = "first"          # welcome + first question (who is this about?)
     elif r.get("wants_questions") and not s.get("questions_ack") and miss:
         action, s["questions_ack"] = "questions_ok", True
-    elif f["service"] == "other" and not f["place"] and "service_other" not in extra:
+    elif f["service"] == "other" and not f["place"] and short and "service_other" not in extra:
         action = "service_other"  # they tapped "Other": ask them to name the place
         extra.append(action)
-    elif "other" in f["barriers"] and not f["other_barrier"] and "barrier_other" not in extra:
+    elif "other" in f["barriers"] and not f["other_barrier"] and short and "barrier_other" not in extra:
         action = "barrier_other"  # they tapped "Other": ask what happened THERE (never the abuse)
         extra.append(action)
     elif miss:
@@ -240,10 +241,10 @@ OPTIONS = {  # answer buttons, translated to the person's language by the AI (ta
     "welcome": ["Yes, I'm safe", "Not right now", "I'm in danger"],
     "reporter": ["It happened to me", "I'm helping someone", "I saw it at a service"],
     "service": ["Police station", "Clinic or hospital", "Thuthuzela Care Centre", "Court (protection order)",
-                "Shelter or social worker", "Home Affairs", "Other"],
+                "Shelter or social worker", "Home Affairs", "Workplace / HR", "School / university", "Other"],
     "barriers": ["Sent away", "Told to come back later", "Not believed or blamed", "Refused to open a case",
-                 "Refused as a foreigner", "No one spoke my language", "No private place to talk",
-                 "Treated rudely", "Other"],
+                 "Refused as a foreigner", "Complaint ignored", "No one spoke my language",
+                 "No private place to talk", "Treated rudely", "Other"],
     "area": tx.AREAS + ["Somewhere else"],
     "outcome": ["I got help", "Partly", "I went somewhere else", "I gave up for now", "Still trying", "No help"],
     "when": ["This week", "This month", "This year", "Longer ago"],
@@ -311,6 +312,60 @@ def _say(action: str, s: dict, r: dict, channel: str, miss: list) -> tuple[str, 
     return text.format(summary=summary), options
 
 
+NEXT_FACTS = {  # fixed, checked wording; the AI only translates/joins it. Verify numbers with GRIT before launch.
+    "always": ("Your report is saved without your name. GRIT puts it together with other reports to find the places "
+               "where help keeps failing, and uses that to push for training, better rules and legal action. "
+               "Nobody will contact you because of this report."),
+    "complain": "To complain, the GBV Command Centre (0800 428 428, free, 24/7) can tell you where and how.",
+    "legal_action": "For free legal advice: Legal Aid South Africa, 0800 110 110.",
+    "help_now": "For help now: GBV Command Centre 0800 428 428 (free, 24/7). In danger: police 10111.",
+    "counselling": "To talk to someone: GBV Command Centre 0800 428 428 (free, 24/7).",
+    "no_exam": ("If this was a sexual assault in the last 72 hours, go to the nearest Thuthuzela Care Centre or "
+                "hospital: medicine to prevent HIV (PEP) works best when taken early."),
+}
+
+
+def _closing(s: dict, ref: str, channel: str) -> str:
+    f = s["fields"]
+    facts = [NEXT_FACTS["always"]]
+    for n in f.get("needs", []):
+        if n in NEXT_FACTS:
+            facts.append(NEXT_FACTS[n])
+    if "no_exam" in f["barriers"]:
+        facts.append(NEXT_FACTS["no_exam"])
+    if s.get("files"):
+        facts.append(f"Your {len(s['files'])} file(s) are stored locked with the report.")
+    facts = list(dict.fromkeys(facts))[:3]
+    head = texts.pick(texts.ACK, s["lang"], ref=ref)
+    instr = ("Say briefly what happens next, using ONLY these facts (keep every phone number exactly): "
+             + " ".join(facts) + " Do not start with thanks or the reference number; it is already shown.")
+    if channel != "sms":
+        try:
+            body, _ = ai.phrase(instr, s["lang"], channel, s["history"])
+            return f"{head}\n\n{body}"
+        except Exception:
+            pass
+    return f"{head}\n\n" + " ".join(facts)
+
+
+def attach(sender: str, channel: str, att_id: str, filename: str, sender_mask: str = "") -> dict:
+    """A document/photo was uploaded during a chat. Link it to the conversation (and later the report)."""
+    key = crypto.sender_hash(sender)
+    with _lock:
+        s = _sessions.get(key)
+    if not s:
+        return {"ok": False, "reply": "Please start a chat first, then add your file."}
+    s.setdefault("files", []).append(att_id)
+    s["updated"] = time.time()
+    db.link_attachment(att_id, s["conv"]["id"])
+    _log(s, "user", f"📎 {filename}")
+    reply = ("Thank you, your file is stored locked. Only GRIT's team can open it. "
+             "You can carry on where we were.")
+    _log(s, "line", reply)
+    _persist(s)
+    return {"ok": True, "reply": reply, "options": s.get("options", [])}
+
+
 def _save_report(s: dict) -> str:
     f = s["fields"]
     ref = _ref()
@@ -318,9 +373,12 @@ def _save_report(s: dict) -> str:
         **f, "ref": ref, "created_at": date.today().isoformat(), "channel": s["channel"], "lang": s["lang"],
         "sender_enc": s["conv"]["sender_enc"], "sender_hash": s["conv"]["sender_hash"],
         "staff_name_enc": crypto.encrypt_text(f.get("staff_name", "")),
+        "attachments": len(s.get("files", [])),
         "place": ai.canonical(f["place"], db.distinct("place")),
         "theme": ai.canonical(f["other_theme"], db.distinct("theme"), cutoff=0.75) if f["other_barrier"] else "",
     })
+    for att in s.get("files", []):
+        db.link_attachment(att, s["conv"]["id"], ref)
     return ref
 
 

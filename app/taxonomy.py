@@ -15,6 +15,8 @@ SERVICES = {
     "helpline": "GBV helpline / Command Centre",
     "legal": "Lawyer / Legal Aid",
     "community": "Community / faith / traditional leader",
+    "workplace": "Workplace / employer (HR, manager)",
+    "school": "School / university",
     "other": "Other",
     "unknown": "Not said",
 }
@@ -23,6 +25,7 @@ BARRIERS = {
     "come_back_later": "Told to come back later",
     "not_believed": "Not believed / blamed",
     "case_not_opened": "Case not opened / docket refused",
+    "complaint_ignored": "Complaint ignored / not acted on",
     "turned_away": "Turned away / not eligible",
     "foreign_national": "Refused as a foreign national",
     "asked_id": "Asked for ID / documents",

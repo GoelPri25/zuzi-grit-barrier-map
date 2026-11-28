@@ -13,17 +13,24 @@ import csv
 import hashlib
 import hmac
 import io
+import secrets
 import time
 
 import httpx
 from fastapi import BackgroundTasks, FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
 
-from . import ai, db, engine, stats
+from . import ai, crypto, db, engine, stats
 from . import config as C
 from . import taxonomy as tx
 
 app = FastAPI(title="GRIT barrier reporting — prototype")
+# Lets a separately built dashboard (another origin) read the JSON API.
+from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET"], allow_headers=["*"])
+UPLOADS = C.ROOT / "uploads"
+UPLOADS.mkdir(exist_ok=True)
+ALLOWED = {"image/jpeg", "image/png", "image/webp", "image/heic", "application/pdf"}
 STATIC = C.ROOT / "static"
 db.init()
 db.purge_conversations(C.TRANSCRIPT_DAYS)
@@ -271,6 +278,51 @@ def _app_out(out: dict, **extra) -> dict:
             "wipe": out.get("wipe", False), **extra}
 
 
+@app.post("/api/upload")
+async def upload(req: Request):
+    """A photo or PDF (e.g. police docket, medical form). Encrypted on disk; only GRIT's team can open it."""
+    form = await req.form()
+    f = form.get("file")
+    sender, mask = _app_sender(form.get("device_id", ""))
+    data = await f.read()
+    mime = (f.content_type or "").lower()
+    if mime not in ALLOWED:
+        return {"ok": False, "reply": "Sorry, please send a photo or a PDF."}
+    if len(data) > 10_000_000:
+        return {"ok": False, "reply": "Sorry, that file is too big (max 10 MB)."}
+    att_id = secrets.token_hex(8)
+    (UPLOADS / f"{att_id}.bin").write_bytes(crypto.encrypt_bytes(data))
+    name = ai.scrub((f.filename or "file")[:80])
+    db.add_attachment({"id": att_id, "created_at": time.strftime("%Y-%m-%d %H:%M"), "filename": name,
+                       "mime": mime, "size": len(data)})
+    out = engine.attach(sender, "app", att_id, name, sender_mask=mask)
+    if not out["ok"]:
+        (UPLOADS / f"{att_id}.bin").unlink(missing_ok=True)
+    return out
+
+
+@app.get("/api/attachments/{att_id}")
+def get_attachment(att_id: str, req: Request):
+    """GRIT team only: opens on this laptop, never through the public link."""
+    if "cf-connecting-ip" in req.headers:
+        return PlainTextResponse("Only available on the GRIT laptop.", status_code=403)
+    a = db.get_attachment(att_id)
+    path = UPLOADS / f"{att_id}.bin"
+    if not a or not path.exists():
+        return PlainTextResponse("Not found", status_code=404)
+    return Response(crypto.decrypt_bytes(path.read_bytes()), media_type=a["mime"],
+                    headers={"Content-Disposition": f'inline; filename="{a["filename"]}"'})
+
+
+@app.get("/api/reports")
+def api_reports(req: Request):
+    """All anonymous reports as JSON (same filters as /api/stats). No phone numbers, names or files."""
+    rows = _filtered(req)
+    for r in rows:
+        r.pop("sender_hash", None)
+    return {"count": len(rows), "reports": rows}
+
+
 @app.post("/api/voice")
 async def voice(req: Request):
     form = await req.form()
@@ -319,6 +371,8 @@ def live_one(cid: str):
     if not c:
         return JSONResponse({"error": "not found"}, status_code=404)
     c["reports_from_this_phone"] = db.reports_from_sender(c.pop("sender_hash", ""))
+    c["attachments"] = [{k: a[k] for k in ("id", "filename", "mime", "size", "created_at")}
+                        for a in db.attachments_for(cid)]
     return c
 
 
