@@ -84,7 +84,7 @@ def handle(sender: str, channel: str, text: str, sender_mask: str = "") -> dict:
         return {"reply": s["last"], "done": False, "debug": _dbg(s, {}, "repeat")}
     _log(s, "user", text)
 
-    if text.lower() in texts.STOP_WORDS:
+    if text.lower().removeprefix("🎤").strip(" .!") in texts.STOP_WORDS:
         reply = texts.pick(texts.EXIT, s["lang"])
         _log(s, "line", reply)
         _persist(s, "stopped")
@@ -175,23 +175,26 @@ def _turn(s: dict, channel: str, text: str) -> dict:
 # ---------------------------------------------------------------- what to say
 
 INSTRUCTIONS = {
-    "intro": ("Thank them. Say they do NOT need to tell us what happened to them. Then say they can either "
-              "tell us in their own words where they went for help and how it went, or we can ask a few short "
-              "questions instead, whichever is easier, in any language."),
+    "intro": ("Thank them. Say clearly they do NOT need to tell us what was done to them. Say we want to hear about "
+              "when they looked for help (police, clinic, court, an organisation...) and it went wrong, for example "
+              "being told to come back later, refused because of papers, or not taken seriously. Invite them to tell "
+              "it in their own words, by text or voice note, or to say 'ask me' and we will ask a few short questions."),
     "questions_ok": "Say: of course, a few short questions. Then ask the first one: {first}",
-    "service": "Ask which service or place they went to for help (for example the police, a doctor, Veilig Thuis, the asylum centre).",
-    "barriers": "Ask what went wrong or got in the way when they asked for help there.",
-    "area": "Ask which city or town that was in.",
+    "service": ("Gently ask where they went for help (for example a police station, clinic, Thuthuzela Care Centre, "
+                "court or an organisation). If they already hinted at it, refer to that."),
+    "barriers": "Ask what went wrong or got in the way when they asked for help there (what the staff did or didn't do).",
+    "area": "Ask which town or area that place was in, linking to what they told you.",
     "outcome": "Ask whether, in the end, they got the help they needed.",
-    "when": "Ask roughly when this was.",
-    "needs": "Gently ask what kind of help they need most now, and say it is fine to skip this question.",
+    "when": "Ask roughly when this was (this week, this month, longer ago is fine).",
+    "needs": ("Ask what they would like to happen next, for example: just record it, complain, take it further "
+              "legally, or get help now. Say it is fine to skip."),
     "change": "Ask what we should change or correct.",
     "readback": "Briefly read back this summary in their language, then ask if it is right: {summary}",
 }
 FALLBACK = {  # English wording if no AI is reachable
-    "intro": ("You don't need to tell us what happened to you. You can tell us in your own words where you went "
-              "for help and how it went, or say 'questions' and we'll ask a few short ones."),
-    "needs": "What kind of help do you need most now? (You can skip this.)",
+    "intro": ("You don't need to tell us what was done to you. Tell us where you went for help and what went wrong, "
+              "by text or voice note. Or say 'ask me' and we'll ask a few short questions."),
+    "needs": "What would you like to happen next? (Just record it, complain, legal action, help now.) You can skip this.",
     "change": "What should we change?",
     "readback": "So: {summary} Is that right?",
 }
@@ -212,6 +215,8 @@ def _readback_text(f: dict) -> str:
         out += " Problem: " + ", ".join(probs) + "."
     if f["outcome"] != "unknown":
         out += " Outcome: " + tx.OUTCOME[f["outcome"]].lower() + "."
+    if f.get("needs"):
+        out += " Next: " + ", ".join(tx.NEEDS[n].lower() for n in f["needs"]) + "."
     return out
 
 
@@ -220,8 +225,9 @@ def _say(action: str, s: dict, r: dict, channel: str, miss: list) -> str:
     first = INSTRUCTIONS.get(miss[0], "") if miss else ""
     instr = INSTRUCTIONS[action].format(summary=summary, first=first)
     if r.get("describing_abuse"):
-        instr = ("First, gently say they don't need to share what happened to them; we only want to know "
-                 "about when they asked for help. Then: " + instr)
+        instr = ("First, thank them for trusting us and gently say they don't need to share that part here; we only "
+                 "want to know about the place where they asked for help. Do NOT ask anything about the abuse. "
+                 "Then: " + instr)
     if "error" not in r:
         try:
             return ai.phrase(instr, s["lang"], channel, s["history"])

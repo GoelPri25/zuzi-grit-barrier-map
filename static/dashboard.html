@@ -194,11 +194,11 @@
   <div class="brand">
     <div>
       <h1>GRIT · Barrier Map</h1>
-      <div class="sub">Where survivors in the Netherlands are let down when they seek help: from anonymous texts</div>
+      <div class="sub">Where survivors in South Africa are let down when they seek help: from anonymous Zuzi chats</div>
     </div>
     <div class="actions">
       <span class="live-dot" title="This page updates by itself"><i></i>Live</span>
-      <a class="btn" href="/phone" target="_blank">Phone simulator ↗</a>
+      <a class="btn" href="/zuzi" target="_blank">Open Zuzi ↗</a> <a class="btn" href="/help" target="_blank">Public page ↗</a>
       <button class="btn" id="theme" title="Switch light/dark">◐</button>
     </div>
   </div>
@@ -215,7 +215,7 @@
     <div class="live">
       <div class="card clist">
         <div class="clist-h"><h2>Conversations</h2><span class="desc" style="margin:0" id="ccount"></span></div>
-        <div class="clist-b" id="clist"><div class="empty">No conversations yet.<br>Text the line, or open the phone simulator.</div></div>
+        <div class="clist-b" id="clist"><div class="empty">No conversations yet.<br>Open Zuzi to start a chat.</div></div>
       </div>
       <div class="card" id="cdetail"><div class="empty">Select a conversation. New messages appear here automatically.</div></div>
     </div>
@@ -251,13 +251,14 @@
 
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+function chan(ch, long) { const m = {app: ["💬", "Zuzi app"], whatsapp: ["🟢", "WhatsApp"], sms: ["📱", "SMS"], voice: ["📞", "Voice"]}[ch] || ["💬", "Zuzi app"]; return long ? m[0] + " " + m[1] : `<span title="${m[1]}">${m[0]}</span>`; }
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let META = {}, ST = {}, TAB = "live", SEL = null, LASTV = -1, LASTN = null;
 const svc = k => ((META.services||{})[k] || k || "—").replace(/ \(.*\)/, "");
 const bar = k => (META.barriers||{})[k] || k;
 const outc = k => (META.outcomes||{})[k] || k;
 const FAIL = new Set(["no_help","gave_up"]);
-const LANG = {nl:"Dutch",en:"English",ar:"Arabic",uk:"Ukrainian",tr:"Turkish",fa:"Persian",ti:"Tigrinya",so:"Somali"};
+const LANG = {en:"English",zu:"isiZulu",xh:"isiXhosa",af:"Afrikaans",st:"Sesotho",tn:"Setswana",nso:"Sepedi",ts:"Xitsonga",ve:"Tshivenda",ss:"siSwati",nr:"isiNdebele",sn:"Shona",pt:"Portuguese",fr:"French",sw:"Swahili",so:"Somali",ny:"Chichewa"};
 
 // ---------------------------------------------------------------- theme
 $("#theme").onclick = () => {
@@ -391,7 +392,7 @@ function renderPatterns(){
   // Outcomes / needs / who / languages
   const hb = (arr, labeler, n) => arr.map(x => `<div class="hbar" data-tv="${x.pct ?? Math.round(100*x.count/n)}%" data-tl="${esc(labeler(x))} · ${x.count} reports"><span>${esc(labeler(x))}</span><span class="track"><span class="fill" style="display:block;width:${x.pct ?? Math.round(100*x.count/n)}%"></span></span><span class="num">${x.pct ?? Math.round(100*x.count/n)}%</span></div>`).join("");
   html.push(`<div class="card c4"><h2>Outcome</h2><p class="desc">What happened in the end.</p>${hb(s.outcomes, x => x.label, s.n)}</div>`);
-  html.push(`<div class="card c4"><h2>What people need now</h2><p class="desc">Optional question at the end of each conversation.</p>${hb(s.needs.slice(0, 7), x => x.label, s.n)}</div>`);
+  html.push(`<div class="card c4"><h2>What they want to happen next</h2><p class="desc">Optional question at the end of each conversation.</p>${hb(s.needs.slice(0, 7), x => x.label, s.n)}</div>`);
   html.push(`<div class="card c4"><h2>Who they spoke to, when it failed</h2><p class="desc">Roles only, never names.</p>
     ${s.staff_fail.length ? hb(s.staff_fail, x => x.label, s.staff_fail.reduce((a, b) => a + b.count, 0)) : `<p class="empty">Not enough data.</p>`}
     <h2 style="margin-top:16px">Languages</h2><p class="desc">People wrote in their own language.</p>
@@ -479,7 +480,7 @@ async function loadLive(){
   if (!cs.length) return;
   if (!SEL || !cs.find(c => c.id === SEL)) SEL = cs[0].id;
   $("#clist").innerHTML = cs.map(c => `<div class="ci ${c.id === SEL ? "sel" : ""}" data-id="${c.id}" tabindex="0">
-      <div class="r1"><b>📱 ${esc(c.sender_mask)}</b>${stHtml(c.status)}</div>
+      <div class="r1"><b>${chan(c.channel)} ${esc(c.sender_mask)}</b>${stHtml(c.status)}</div>
       <div class="r2"><span>${esc(LANG[c.lang] || c.lang || "")} · ${mode(c.mode)}</span><span>${ago(c.updated_at)}</span></div>
       <div class="pv">${esc(c.preview)}</div></div>`).join("");
   $$(".ci").forEach(el => { const go = () => { SEL = el.dataset.id; loadLive(); }; el.onclick = go; el.onkeydown = e => { if (e.key === "Enter") go(); }; });
@@ -491,17 +492,17 @@ async function loadConv(id){
   if (c.error) return;
   const f = c.fields || {}, tags = (a, m) => (a||[]).map(x => `<span class="tag">${esc(m(x))}</span>`).join("") || "—";
   const rows = [
-    ["Status", stHtml(c.status)], ["Language", esc(LANG[c.lang] || c.lang || "—")], ["Way of telling", mode(c.mode)],
+    ["Status", stHtml(c.status)], ["Channel", chan(c.channel, true)], ["Language", esc(LANG[c.lang] || c.lang || "—")], ["Way of telling", mode(c.mode)],
     ["Service", esc(svc(f.service))], ["City", esc(f.area || "—")], ["Place", esc(f.place || "—")],
     ["When", esc((META.when||{})[f.when] || "—")], ["Spoke to", esc((META.staff||{})[f.staff_role] || "—")],
     ["Barriers", tags(f.barriers, bar)], ["Other issue", esc(f.other_barrier || "—")], ["Outcome", esc(outc(f.outcome))],
-    ["Needs", tags(f.needs, n => (META.needs||{})[n] || n)], ["Summary", esc(f.summary || "—")],
+    ["Wants next", tags(f.needs, n => (META.needs||{})[n] || n)], ["Summary", esc(f.summary || "—")],
     ["Report", c.report_ref ? `<b>Ref ${esc(c.report_ref)}</b> · counted in Patterns` : "Not saved yet"],
     ["Earlier reports from this phone", c.reports_from_this_phone > (c.report_ref ? 1 : 0) ? `${c.reports_from_this_phone - (c.report_ref ? 1 : 0)} (linked by encrypted ID)` : "None"],
   ];
   const chat = $("#chat"), atBottom = !chat || chat.scrollHeight - chat.scrollTop - chat.clientHeight < 40;
   $("#cdetail").innerHTML = `
-    <div class="card-h"><div><h2>📱 ${esc(c.sender_mask)}</h2><p class="desc" style="margin-bottom:0">Started ${ago(c.started_at)} · ${c.messages.length} messages</p></div>${stHtml(c.status)}</div>
+    <div class="card-h"><div><h2>${chan(c.channel)} ${esc(c.sender_mask)}</h2><p class="desc" style="margin-bottom:0">Started ${ago(c.started_at)} · ${c.messages.length} messages</p></div>${stHtml(c.status)}</div>
     <div class="conv" style="margin-top:14px">
       <div><div class="chat" id="chat">${c.messages.map(m => `<div class="b ${m.role}">${esc(m.text)}<span class="meta">${m.role === "user" ? "Survivor" : "GRIT agent"} · ${esc(m.at.slice(11, 16))}</span></div>`).join("")}</div></div>
       <div><h2>What the agent understood</h2><table class="kv" style="margin-top:8px">${rows.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</table>

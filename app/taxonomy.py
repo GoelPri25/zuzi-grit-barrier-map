@@ -1,48 +1,51 @@
 """Fixed categories every report is mapped to. Grouping and patterns depend on these.
-Netherlands version. Keys are stored in the database; labels are only for display.
-Ideally replace BARRIERS with GRIT's own list on the day.
+South Africa version. Keys are stored in the database; labels are only for display.
+Ideally refine BARRIERS with GRIT on the day.
 """
 
 SERVICES = {
-    "politie": "Politie (police)",
-    "huisarts": "Huisarts / hospital",
-    "veilig_thuis": "Veilig Thuis",
-    "csg": "Centrum Seksueel Geweld",
-    "slachtofferhulp": "Slachtofferhulp",
-    "opvang": "Shelter (vrouwenopvang)",
-    "gemeente": "Gemeente (municipality)",
-    "juridisch": "Lawyer / Juridisch Loket",
-    "coa": "COA / asylum centre",
-    "ind": "IND (immigration)",
-    "community": "Community / faith leader",
+    "police": "Police station (SAPS)",
+    "tcc": "Thuthuzela Care Centre",
+    "clinic": "Clinic / hospital",
+    "court": "Court / protection order",
+    "ngo": "NGO / nonprofit",
+    "shelter": "Shelter / safe house",
+    "social_dev": "Social worker (DSD)",
+    "home_affairs": "Home Affairs",
+    "helpline": "GBV helpline / Command Centre",
+    "legal": "Lawyer / Legal Aid",
+    "community": "Community / faith / traditional leader",
     "other": "Other",
     "unknown": "Not said",
 }
 
 BARRIERS = {
+    "come_back_later": "Told to come back later",
     "not_believed": "Not believed / blamed",
+    "case_not_opened": "Case not opened / docket refused",
     "turned_away": "Turned away / not eligible",
-    "asked_id": "Asked for ID / BSN / documents",
-    "language": "Language / no interpreter",
+    "foreign_national": "Refused as a foreign national",
+    "asked_id": "Asked for ID / documents",
+    "no_exam": "No forensic exam or medication (PEP/ARVs)",
     "long_wait": "Long wait / no reply",
-    "referred_on": "Passed between services",
-    "disrespect": "Rude or dismissive staff",
+    "referred_on": "Sent from place to place",
+    "disrespect": "Rude, humiliated or re-traumatised",
+    "discrimination": "Discriminated (sexuality, sex work, HIV)",
+    "language": "Language / no interpreter",
     "privacy": "Information shared without consent",
-    "status_fear": "Fear about residence status",
-    "cost": "Cost or travel",
-    "childcare": "No childcare",
+    "bribe": "Asked for money / a bribe",
+    "cost": "Cost or transport",
     "other": "Other",
 }
 
 STAFF = {
     "police_officer": "Police officer",
     "front_desk": "Reception / front desk",
-    "doctor_nurse": "Doctor / nurse",
-    "caseworker": "Caseworker / social worker",
-    "lawyer": "Lawyer",
+    "nurse_doctor": "Nurse / doctor",
+    "social_worker": "Social worker",
+    "court_staff": "Court clerk / prosecutor",
     "call_handler": "Phone call handler",
-    "interpreter": "Interpreter",
-    "coa_staff": "COA staff",
+    "official": "Home Affairs official",
     "other": "Other",
     "unknown": "Not said",
 }
@@ -68,24 +71,29 @@ HARM = {
     "sexual": "Sexual harm",
     "threats_control": "Threats / control",
     "financial": "Money taken or withheld",
-    "exploitation": "Exploitation / forced work",
+    "online": "Tech-facilitated / online",
     "other": "Other",
     "prefer_not": "Prefer not to say",
     "unknown": "Not said",
 }
 
+# "What would you like to happen next?" (stored in the 'needs' column)
 NEEDS = {
-    "safety": "Safety",
-    "health": "Health care",
-    "legal": "Legal help",
-    "housing": "Housing",
-    "money": "Money / food",
-    "status_advice": "Residence-status advice",
+    "just_record": "Just record it",
+    "complain": "Complain to the service",
+    "legal_action": "Take it further (legal)",
+    "help_now": "Get help now",
+    "safety": "A safe place",
+    "health": "Health care / medication",
     "counselling": "Someone to talk to",
-    "none": "Nothing now",
+    "contact_me": "GRIT may contact them",
 }
 
-AREAS = ["Amsterdam", "Rotterdam", "Den Haag", "Utrecht", "Eindhoven", "Groningen"]
+AREAS = ["Johannesburg", "Cape Town", "Durban", "Pretoria", "Gqeberha", "Bloemfontein"]
+# Townships / suburbs → city, so reports group properly
+AREA_HINTS = ("Soweto, Alexandra, Diepsloot, Hillbrow -> Johannesburg; Khayelitsha, Gugulethu, Mitchells Plain, "
+              "Nyanga -> Cape Town; Umlazi, KwaMashu, Inanda -> Durban; Mamelodi, Soshanguve, Atteridgeville -> "
+              "Pretoria; Motherwell, New Brighton, Port Elizabeth -> Gqeberha; Mangaung, Botshabelo -> Bloemfontein")
 
 # Must be known before we read back and save. Everything else is optional.
 REQUIRED = ["service", "barriers", "area", "outcome", "when"]  # also the order we ask in

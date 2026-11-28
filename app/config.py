@@ -32,7 +32,7 @@ DB_PATH = os.getenv("DB_PATH", str(ROOT / "reports.db"))
 MIN_CELL = int(os.getenv("MIN_CELL", "5"))
 EMERGENCY_TEXT = os.getenv(
     "EMERGENCY_TEXT",
-    "In danger now? Call 112. Veilig Thuis (free, 24/7): 0800-2000.",
+    "In danger now? Police 10111, from a cell phone 112. GBV Command Centre (free, 24/7): 0800 428 428.",
 )
 
 # Redacted conversations are shown live to GRIT staff and deleted after this many days.
@@ -47,4 +47,12 @@ SMSGATE_USER = os.getenv("SMSGATE_USER", "")
 SMSGATE_PASS = os.getenv("SMSGATE_PASS", "")
 SMSGATE_SIGNING_KEY = os.getenv("SMSGATE_SIGNING_KEY", "")  # Settings → Webhooks → Signing Key
 # Comma-separated numbers allowed to use the line (protects your personal texts). Empty = everyone.
+# WhatsApp Cloud API (Meta). Free test number: developers.facebook.com → your app → WhatsApp → API Setup
+WHATSAPP_TOKEN = os.getenv("WHATSAPP_TOKEN", "")
+WHATSAPP_PHONE_ID = os.getenv("WHATSAPP_PHONE_ID", "")
+WHATSAPP_NUMBER = os.getenv("WHATSAPP_NUMBER", "")  # the number people message, digits only (for the click-to-chat button)
+WHATSAPP_VERIFY_TOKEN = os.getenv("WHATSAPP_VERIFY_TOKEN", "grit-verify-2026")
+WHATSAPP_APP_SECRET = os.getenv("WHATSAPP_APP_SECRET", "")  # optional: checks Meta's signature
+GRAPH = "https://graph.facebook.com/v21.0"
+
 SMS_ALLOWLIST = [n.strip() for n in os.getenv("SMS_ALLOWLIST", "").split(",") if n.strip()]

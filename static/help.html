@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zuzi by GRIT</title>
+<style>
+  :root { --bg:#f7f5f0; --card:#fff; --ink:#1d1b26; --muted:#5d5a6b; --brand:#5b3fc4; --wa:#5b3fc4; --wa-dark:#4a31a8; --line:#e6e2d8; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#15131c; --card:#201d2a; --ink:#f1eff7; --muted:#b2adc4; --brand:#a993ff; --line:#33304a; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { display:flex; justify-content:space-between; align-items:center; padding:14px 18px; }
+  .logo { font-weight:800; letter-spacing:.06em; color:var(--brand); }
+  .exit { background:#c62828; color:#fff; border:0; border-radius:999px; padding:9px 16px; font-weight:700; font-size:15px; cursor:pointer; }
+  main { max-width:640px; margin:0 auto; padding:10px 18px 120px; }
+  h1 { font-size:30px; line-height:1.2; margin:18px 0 10px; }
+  p.lead { font-size:19px; color:var(--muted); margin:0 0 22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 20px; margin:14px 0; }
+  .card h2 { font-size:18px; margin:0 0 8px; }
+  ol { margin:0; padding-left:20px; } li { margin:6px 0; }
+  .cta { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; background:var(--wa); color:#fff; text-decoration:none;
+         font-weight:700; font-size:19px; padding:16px; border-radius:14px; margin:8px 0 4px; }
+  .cta:hover { background:var(--wa-dark); }
+  .small { font-size:14px; color:var(--muted); }
+  .sos { border-left:4px solid #c62828; }
+  .sos b { white-space:nowrap; }
+  #qrbox { display:none; text-align:center; } #qr { display:inline-block; background:#fff; padding:10px; border-radius:10px; margin-top:8px; }
+  @media (hover:hover) and (pointer:fine) { #qrbox { display:block; } }
+  .fab { position:fixed; right:20px; bottom:20px; width:64px; height:64px; border-radius:50%; background:var(--wa); display:flex; align-items:center;
+         justify-content:center; box-shadow:0 6px 20px rgba(0,0,0,.25); z-index:10; transition:transform .15s; }
+  .fab:hover { transform:scale(1.07); background:var(--wa-dark); }
+  .fab svg { width:36px; height:36px; fill:#fff; }
+  .fab-label { position:fixed; right:94px; bottom:36px; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:999px;
+               padding:6px 12px; font-size:14px; font-weight:600; box-shadow:0 2px 10px rgba(0,0,0,.12); z-index:10; }
+  @media (max-width:420px) { .fab-label { display:none; } }
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">GRIT</span>
+  <button class="exit" onclick="quickExit()" title="Leaves this page and opens a weather site">✕ Leave quickly</button>
+</header>
+
+<main>
+  <h1>Were you turned away, delayed or treated badly when you asked for help?</h1>
+  <p class="lead">Tell us where it happened. <b>You don't need to tell us what happened to you.</b> Your report helps GRIT find the places where help keeps failing and push for change.</p>
+
+  <a class="cta wa-link" href="#" target="_blank" rel="noopener">
+    <svg viewBox="0 0 32 32" width="26" height="26" fill="#fff" aria-hidden="true"><path d="M16 4C9.4 4 4 8.6 4 14.3c0 3.2 1.7 6 4.4 7.9L7.5 28l5.6-3.1c.9.2 1.9.3 2.9.3 6.6 0 12-4.6 12-10.3S22.6 4 16 4zm-6 12a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm6 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm6 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
+    Chat with Zuzi
+  </a>
+  <p class="small" style="text-align:center">Type or send a voice note, in any language. Zuzi can read replies aloud. Type <b>STOP</b> any time.</p>
+  <div id="qrbox"><p class="small">On a computer? Scan this with your phone's camera:</p><div id="qr"></div></div>
+
+  <div class="card">
+    <h2>How it works</h2>
+    <ol>
+      <li>Say hi. We check it is safe for you to chat.</li>
+      <li>Tell us in your own words where you went for help and what went wrong, or ask us to ask you a few short questions.</li>
+      <li>We read it back to you, and you check it is right.</li>
+      <li>You get a short reference code. That's it.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Your safety and privacy</h2>
+    <ol>
+      <li>We never ask your name or what was done to you.</li>
+      <li>Your phone number is stored locked (encrypted). GRIT staff never see it.</li>
+      <li>Only patterns across many reports are shared, never your story.</li>
+      <li>Nothing is kept on your phone. Press <b>Exit</b> any time to close Zuzi quickly.</li>
+    </ol>
+  </div>
+
+  <div class="card sos">
+    <h2>In danger right now?</h2>
+    Police: <b>10111</b> · From a cell phone: <b>112</b> · GBV Command Centre (free, 24/7): <b>0800 428 428</b>
+  </div>
+</main>
+
+<a class="fab wa-link" href="#" target="_blank" rel="noopener" aria-label="Chat with Zuzi">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4C9.4 4 4 8.6 4 14.3c0 3.2 1.7 6 4.4 7.9L7.5 28l5.6-3.1c.9.2 1.9.3 2.9.3 6.6 0 12-4.6 12-10.3S22.6 4 16 4zm-6 12a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm6 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm6 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
+</a>
+<span class="fab-label">Chat with Zuzi</span>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  function quickExit() { window.open("https://www.weathersa.co.za", "_blank"); location.replace("https://www.google.com"); }
+  document.addEventListener("keydown", e => { if (e.key === "Escape") quickExit(); });
+  const url = location.origin + "/zuzi";
+  document.querySelectorAll(".wa-link").forEach(a => { a.href = "/zuzi"; a.removeAttribute("target"); });
+  if (window.QRCode) new QRCode(document.getElementById("qr"), { text: url, width: 150, height: 150 });
+</script>
+</body>
+</html>

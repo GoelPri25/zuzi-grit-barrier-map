@@ -38,12 +38,12 @@ _HMAC_KEY = hashlib.sha256(b"sender-hash:" + _KEY).digest()
 
 
 def normalise(number: str) -> str:
-    """+31 6 1234 5678, 0031612345678 and 0612345678 all become 31612345678."""
+    """+27 82 123 4567, 0027821234567 and 0821234567 all become 27821234567."""
     d = "".join(ch for ch in number if ch.isdigit())
-    if d.startswith("0031"):
+    if d.startswith("00"):
         d = d[2:]
-    elif d.startswith("06") and len(d) == 10:
-        d = "31" + d[1:]
+    elif d.startswith("0") and len(d) == 10:
+        d = "27" + d[1:]
     return d or number
 
 

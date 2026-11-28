@@ -11,49 +11,48 @@ from app import taxonomy as tx
 random.seed(7)
 
 PLACES = {
-    ("politie", "Amsterdam"): ["Politiebureau Zuidoost", "Politiebureau Nieuw-West"],
-    ("politie", "Rotterdam"): ["Politiebureau Zuid"],
-    ("politie", "Den Haag"): ["Politiebureau Centrum Den Haag"],
-    ("huisarts", "Rotterdam"): ["Huisartsenpraktijk Feijenoord"],
-    ("coa", "Groningen"): ["AZC Ter Apel"],
-    ("coa", "Utrecht"): ["AZC Utrecht"],
-    ("veilig_thuis", "Den Haag"): ["Veilig Thuis Haaglanden"],
-    ("gemeente", "Eindhoven"): ["Gemeente Eindhoven loket"],
+    ("police", "Cape Town"): ["Khayelitsha police station", "Nyanga police station"],
+    ("police", "Johannesburg"): ["Hillbrow police station", "Moroka police station (Soweto)"],
+    ("police", "Durban"): ["Umlazi police station"],
+    ("clinic", "Johannesburg"): ["Hillbrow clinic", "Diepsloot clinic"],
+    ("tcc", "Durban"): ["Prince Mshiyeni TCC (Umlazi)"],
+    ("tcc", "Cape Town"): ["Karl Bremer TCC"],
+    ("court", "Pretoria"): ["Pretoria Magistrate's Court"],
+    ("home_affairs", "Johannesburg"): ["Home Affairs Marabastad"],
 }
 
 # (service, area): (weight, barrier weights, fail probability, staff)
 PATTERNS = {
-    ("politie", "Amsterdam"): (40, {"not_believed": 6, "language": 4, "disrespect": 3, "status_fear": 2}, 0.7, "police_officer"),
-    ("politie", "Rotterdam"): (25, {"not_believed": 2, "long_wait": 2, "language": 2}, 0.4, "police_officer"),
-    ("politie", "Den Haag"): (18, {"long_wait": 2, "referred_on": 2}, 0.35, "front_desk"),
-    ("huisarts", "Rotterdam"): (30, {"asked_id": 7, "language": 3, "turned_away": 3}, 0.6, "front_desk"),
-    ("huisarts", "Amsterdam"): (15, {"language": 3, "long_wait": 2}, 0.3, "doctor_nurse"),
-    ("coa", "Groningen"): (35, {"privacy": 5, "status_fear": 4, "disrespect": 2, "other": 3}, 0.65, "coa_staff"),
-    ("coa", "Utrecht"): (14, {"long_wait": 2, "status_fear": 2}, 0.35, "coa_staff"),
-    ("veilig_thuis", "Den Haag"): (28, {"long_wait": 6, "referred_on": 5}, 0.5, "call_handler"),
-    ("veilig_thuis", "Utrecht"): (12, {"long_wait": 2, "language": 2}, 0.3, "call_handler"),
-    ("gemeente", "Eindhoven"): (22, {"turned_away": 5, "asked_id": 4, "other": 3}, 0.6, "front_desk"),
-    ("opvang", "Amsterdam"): (16, {"turned_away": 5, "childcare": 2}, 0.5, "caseworker"),
-    ("opvang", "Utrecht"): (10, {"turned_away": 2}, 0.3, "caseworker"),
-    ("csg", "Utrecht"): (10, {"long_wait": 1, "language": 1}, 0.15, "doctor_nurse"),
-    ("slachtofferhulp", "Rotterdam"): (10, {"long_wait": 2, "referred_on": 1}, 0.25, "caseworker"),
-    ("juridisch", "Den Haag"): (9, {"cost": 3, "long_wait": 2}, 0.35, "lawyer"),
-    ("ind", "Den Haag"): (8, {"status_fear": 3, "language": 2}, 0.5, "front_desk"),
-    ("community", "Eindhoven"): (8, {"not_believed": 3, "privacy": 2}, 0.5, "other"),
-    ("politie", "Utrecht"): (10, {"long_wait": 1, "language": 1}, 0.25, "police_officer"),
-    ("politie", "Groningen"): (8, {"language": 2, "not_believed": 1}, 0.3, "police_officer"),
-    ("huisarts", "Eindhoven"): (8, {"asked_id": 1, "long_wait": 1}, 0.25, "doctor_nurse"),
+    ("police", "Cape Town"): (40, {"come_back_later": 6, "case_not_opened": 4, "not_believed": 3, "disrespect": 2}, 0.7, "police_officer"),
+    ("police", "Johannesburg"): (30, {"case_not_opened": 3, "not_believed": 3, "bribe": 2, "foreign_national": 2}, 0.55, "police_officer"),
+    ("police", "Durban"): (20, {"come_back_later": 2, "long_wait": 2, "language": 1}, 0.4, "front_desk"),
+    ("clinic", "Johannesburg"): (32, {"foreign_national": 7, "asked_id": 4, "no_exam": 2}, 0.65, "nurse_doctor"),
+    ("clinic", "Cape Town"): (14, {"long_wait": 2, "disrespect": 2}, 0.3, "nurse_doctor"),
+    ("tcc", "Durban"): (24, {"no_exam": 5, "long_wait": 4, "come_back_later": 2}, 0.5, "nurse_doctor"),
+    ("tcc", "Cape Town"): (12, {"long_wait": 2, "referred_on": 1}, 0.25, "nurse_doctor"),
+    ("court", "Pretoria"): (22, {"referred_on": 5, "long_wait": 4, "come_back_later": 2}, 0.55, "court_staff"),
+    ("court", "Johannesburg"): (12, {"long_wait": 2, "language": 1}, 0.35, "court_staff"),
+    ("home_affairs", "Johannesburg"): (16, {"foreign_national": 4, "asked_id": 4, "bribe": 2}, 0.6, "official"),
+    ("shelter", "Cape Town"): (12, {"turned_away": 4, "discrimination": 2, "other": 2}, 0.5, "social_worker"),
+    ("shelter", "Gqeberha"): (10, {"turned_away": 3}, 0.4, "social_worker"),
+    ("social_dev", "Gqeberha"): (12, {"long_wait": 3, "referred_on": 2}, 0.45, "social_worker"),
+    ("helpline", "Pretoria"): (10, {"long_wait": 2, "language": 2}, 0.3, "call_handler"),
+    ("ngo", "Durban"): (8, {"cost": 2, "long_wait": 1}, 0.2, "social_worker"),
+    ("police", "Gqeberha"): (14, {"not_believed": 3, "discrimination": 2, "disrespect": 2}, 0.55, "police_officer"),
+    ("police", "Bloemfontein"): (10, {"come_back_later": 2, "case_not_opened": 2}, 0.45, "police_officer"),
+    ("clinic", "Bloemfontein"): (8, {"no_exam": 2, "long_wait": 1}, 0.35, "nurse_doctor"),
+    ("community", "Durban"): (8, {"not_believed": 3, "privacy": 2}, 0.5, "other"),
+    ("legal", "Pretoria"): (6, {"cost": 3}, 0.4, "other"),
 }
 
 OTHER = {
-    ("coa", "Groningen"): [("Staff told partner about the report", "info shared with partner"),
-                           ("Report not passed on to police", "report not passed on")],
-    ("gemeente", "Eindhoven"): [("Needed a BSN before any help", "no bsn, no help"),
-                                ("Not registered at an address", "no bsn, no help")],
-    ("politie", "Amsterdam"): [("Told to come back with a witness", "asked for a witness")],
+    ("police", "Cape Town"): [("Told to settle it at home with the partner", "told to settle at home"),
+                              ("Officer said it was a family matter", "told to settle at home")],
+    ("shelter", "Cape Town"): [("Shelter full, no space for children", "no space for children")],
+    ("home_affairs", "Johannesburg"): [("Threatened with deportation when asking for help", "threatened with deportation")],
 }
 
-LANGS = ["nl"] * 3 + ["en"] * 3 + ["ar"] * 3 + ["uk"] * 2 + ["ti"] * 2 + ["tr", "fa", "so"]
+LANGS = ["en"] * 4 + ["zu"] * 3 + ["xh"] * 3 + ["af"] * 2 + ["st"] * 2 + ["sn", "pt", "tn", "fr"]
 NEEDS = list(tx.NEEDS)
 
 
@@ -69,7 +68,7 @@ def main():
     db.clear()
     today = date.today()
     keys, weights = list(PATTERNS), [PATTERNS[k][0] for k in PATTERNS]
-    phones = [f"+3161{random.randint(1000000, 9999999)}" for _ in range(280)]  # fake numbers, some reused
+    phones = [f"+2782{random.randint(1000000, 9999999)}" for _ in range(280)]  # fake numbers, some reused
     for i in range(320):
         service, area = random.choices(keys, weights)[0]
         _, bw, p_fail, staff = PATTERNS[(service, area)]
@@ -82,24 +81,24 @@ def main():
             else:
                 barriers.remove("other")
                 barriers = barriers or ["long_wait"]
-        # Make Zuidoost police get noticeably worse in recent weeks (shows a trend)
+        # Make Cape Town police get noticeably worse in recent weeks (shows a trend)
         age = int(random.triangular(0, 84, 10))
-        pf = p_fail + (0.15 if (service, area) == ("politie", "Amsterdam") and age < 28 else 0)
+        pf = p_fail + (0.15 if (service, area) == ("police", "Cape Town") and age < 28 else 0)
         outcome = random.choice(["no_help", "gave_up"]) if random.random() < pf else random.choice(
             ["got_help", "partly", "got_help"])
         places = PLACES.get((service, area), [""])
         db.insert({
             "ref": "".join(secrets.choice("ABCDEFGHJKMNPQRSTUVWXYZ23456789") for _ in range(4)) + str(i),
             "created_at": (today - timedelta(days=age)).isoformat(),
-            "channel": random.choice(["sms", "sms", "sms", "voice"]),
+            "channel": random.choice(["app", "app", "app", "whatsapp"]),
             "lang": random.choice(LANGS),
             "service": service, "area": area, "place": random.choice(places),
             "when": random.choice(["this_week", "this_month", "this_month", "this_year"]),
             "staff_role": staff if random.random() < 0.7 else "unknown",
             "harm_type": random.choice(["unknown", "unknown", "prefer_not", "physical", "threats_control",
-                                        "sexual", "exploitation", "financial"]),
+                                        "sexual", "online", "financial"]),
             "barriers": barriers, "other_barrier": other_barrier, "theme": theme, "outcome": outcome,
-            "needs": random.sample(NEEDS[:-1], k=random.choice([0, 1, 1, 2])),
+            "needs": random.sample(NEEDS, k=random.choice([0, 1, 1, 2])),
             "summary": sentence(service, barriers, outcome),
             **({"sender_enc": crypto.encrypt(ph), "sender_hash": crypto.sender_hash(ph)}
                for ph in [random.choice(phones)]).__next__(),

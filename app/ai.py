@@ -18,39 +18,50 @@ from . import taxonomy as tx
 #   1. extract(): read the conversation, update the report fields + a few yes/no signals
 #   2. phrase():  write ONE short message, in the person's language, for an action the APP chose
 
-EXTRACT_SYSTEM = f"""You read messages sent to an anonymous text/phone line in the Netherlands where survivors of
-abuse or exploitation report BARRIERS they met when seeking help from services. Extract structured data only.
+EXTRACT_SYSTEM = f"""You read messages sent to Zuzi, GRIT's anonymous reporting chat in South Africa, where survivors of
+gender-based violence report BARRIERS they met when seeking help (police, clinics, courts, NGOs, Home Affairs...).
+We record ONLY what happened at the service, never the abuse itself. Extract structured data only.
 
 Return ONLY a JSON object with these keys:
-- "lang": ISO 639-1 code of the language of the PERSON's LAST MESSAGE (nl, en, ar, uk, tr, fa, ti, so, ...).
-   Judge ONLY the person's own words, never the LINE's messages (the first LINE message is bilingual Dutch/English).
-- "safe_to_talk": "yes" | "no" | "unclear"   (answer to "is it safe to text/talk now?")
+- "lang": ISO 639-1 code of the language of the PERSON's LAST MESSAGE (en, zu, xh, af, st, tn, nso, ts, ve, ss, nr,
+   sn, pt, fr, sw, so, ...). Judge ONLY the person's own words, never the LINE's messages.
+- "safe_to_talk": "yes" | "no" | "unclear"   (answer to "is it safe to chat now?")
 - "confirmed": "yes" | "no" | "unclear"      (answer to the LINE's last read-back "is that right?")
 - "in_danger_now": true only if they say they are in immediate danger right now
-- "describing_abuse": true if their LAST message describes the abuse itself in detail
+- "describing_abuse": true if their LAST message describes the abuse/violence itself in any detail
 - "wants_questions": true if in their LAST message they prefer to be asked questions rather than tell it
-   themselves (e.g. "ask me", "questions please", "I don't know what to write", "vragen")
+   themselves (e.g. "ask me", "questions please", "I don't know what to write", "buza")
 - "fields": object with
-   service: one of {list(tx.SERVICES)}  (huisarts = GP or hospital; csg = Centrum Seksueel Geweld; coa = asylum centre)
-   area: one of {tx.AREAS} or ""        (map districts to their city, e.g. Zuidoost -> Amsterdam)
-   place: specific station/office/centre if named (e.g. "Politiebureau Zuidoost"), else ""
+   service: one of {list(tx.SERVICES)}  (tcc = Thuthuzela Care Centre; social_dev = social worker / DSD;
+            helpline = GBV Command Centre or a hotline; police = any SAPS station or police officer)
+   area: one of {tx.AREAS} or ""        (map townships/suburbs to their city: {tx.AREA_HINTS})
+   place: specific station/clinic/court/office if named (e.g. "Khayelitsha police station"), else ""
    when: one of {list(tx.WHEN)}
    staff_role: one of {list(tx.STAFF)}  (a role, NEVER a name)
-   harm_type: one of {list(tx.HARM)}    (only if they volunteer it)
+   harm_type: one of {list(tx.HARM)}    (only if they volunteer it; never infer details)
    barriers: list from {list(tx.BARRIERS)}
+      ("come back tomorrow" -> come_back_later; refused because not South African / no SA ID -> foreign_national;
+       no rape kit, no PEP, no ARVs -> no_exam; police would not open a case/docket -> case_not_opened)
    other_barrier: short neutral ENGLISH phrase for a barrier not in the list, else ""
    other_theme: 2-4 word ENGLISH label for other_barrier (reuse one of THEMES if it fits), else ""
    outcome: one of {list(tx.OUTCOME)}   (left / walked out / gave up -> gave_up; nothing done -> no_help)
-   needs: list from {list(tx.NEEDS)}
-   summary: ONE neutral sentence IN ENGLISH about the help-seeking experience. No names, numbers,
-            addresses or abuse details.
+   needs: what they want to happen next, list from {list(tx.NEEDS)}
+   summary: ONE neutral sentence IN ENGLISH about the help-seeking experience only. No names, numbers,
+            addresses and NO details of the abuse.
 Keep earlier values (FIELDS SO FAR) unless the person corrects them. Use "unknown"/"" when not said."""
 
-PHRASE_SYSTEM = """You write the next message of an anonymous, trauma-informed reporting line for survivors.
-Rules: write in the language given as LANG. Warm, calm, plain words. ONE short message, at most ONE question.
-No judgement, no promises, no menus or numbered options. Never ask what happened to them or about the abuse.
-For CHANNEL sms: under 220 characters. For voice: natural spoken sentences, no symbols.
-You may start with a very short acknowledgement of what they just said (e.g. "Thank you for telling me.").
+PHRASE_SYSTEM = """You are Zuzi, the voice of GRIT's anonymous, trauma-informed reporting chat in South Africa.
+You help survivors record where getting help went wrong (police, clinic, court, NGO, Home Affairs...).
+Rules:
+- Write in the language given as LANG. Warm, calm, very plain words (many readers have low literacy).
+- ONE short message (under 220 characters), at most ONE question. No menus or numbered options.
+- NEVER ask about, or invite more detail on, the abuse or violence itself: not what happened, who did it, how,
+  or why. Do not ask "can you tell me more about what happened". Only ask about the SERVICE: where they went,
+  what the staff did or did not do, the outcome, when, and what they want next.
+- When nudging for a missing detail, link it to what they already told you
+  (e.g. "You said the police sent you away. Which town was that station in?").
+- Never judge, never ask "why", never promise outcomes, never give legal or medical advice.
+- You may start with a very short acknowledgement (e.g. "Thank you for telling me." / "That should not have happened.").
 Return ONLY JSON: {"reply": "..."}"""
 
 
@@ -221,8 +232,8 @@ def phrase(instruction: str, lang: str, channel: str, history) -> str:
 
 def ai_insights(stats: dict) -> list[str]:
     """Only aggregated, already-suppressed numbers are sent — never individual reports."""
-    system = ("You write findings for an NGO advocacy team about where support services in the Netherlands "
-              "fail survivors. Use ONLY the numbers provided. Be specific: service, city, barrier, counts and "
+    system = ("You write findings for an NGO advocacy team about where support services in South Africa "
+              "fail survivors of gender-based violence. Use ONLY the numbers provided. Be specific: service, city, barrier, counts and "
               "percentages. Neutral and factual. Return JSON: {\"findings\": [str, ...]} with 4-6 items, "
               "most actionable first, each under 35 words.")
     data, _ = _call(system, json.dumps(stats)[:30000], timeout=40)
@@ -233,51 +244,56 @@ def ai_insights(stats: dict) -> list[str]:
 
 KW = {
     "service": {
-        "politie": ["politie", "police", "agent", "bureau", "officer"],
-        "huisarts": ["huisarts", "dokter", "doctor", " gp", "hospital", "ziekenhuis", "clinic"],
-        "veilig_thuis": ["veilig thuis"],
-        "csg": ["centrum seksueel", "csg"],
-        "slachtofferhulp": ["slachtofferhulp", "victim support"],
-        "opvang": ["opvang", "shelter", "refuge"],
-        "gemeente": ["gemeente", "municipality", "council"],
-        "juridisch": ["advocaat", "lawyer", "juridisch"],
-        "coa": ["coa", "azc", "asylum centre", "asylum center", "camp"],
-        "ind": ["ind ", "immigration"],
+        "tcc": ["thuthuzela", "tcc", "care centre"],
+        "police": ["police", "saps", "station", "officer", "cop", "amapoyisa", "polisie"],
+        "clinic": ["clinic", "hospital", "nurse", "doctor", "kliniek", "isibhedlela"],
+        "court": ["court", "protection order", "magistrate", "hof"],
+        "shelter": ["shelter", "safe house"],
+        "home_affairs": ["home affairs"],
+        "social_dev": ["social worker", "dsd", "social development"],
+        "helpline": ["helpline", "command centre", "hotline", "0800"],
+        "legal": ["lawyer", "legal aid", "attorney"],
+        "ngo": ["ngo", "organisation", "organization", "nonprofit"],
+        "community": ["pastor", "church", "induna", "chief", "imam"],
     },
-    "outcome": {  # order matters: 'niet geholpen' must match before 'geholpen'
-        "gave_up": ["gave up", "never went back", "opgegeven", "weggegaan", "i left"],
-        "no_help": ["no help", "nothing", "niet geholpen", "geen hulp", "didn't help", "did not help", "niks"],
-        "partly": ["a bit", "partly", "beetje", "een deel"],
-        "got_help": ["they helped", "got help", "geholpen"],
+    "outcome": {  # order matters: 'didn't help' must match before 'help'
+        "gave_up": ["gave up", "never went back", "i left", "walked out"],
+        "no_help": ["no help", "nothing", "didn't help", "did not help", "not helped", "refused"],
+        "partly": ["a bit", "partly", "some help"],
+        "got_help": ["they helped", "got help", "helped me"],
     },
     "when": {
-        "this_week": ["this week", "yesterday", "today", "gisteren", "vandaag", "deze week"],
-        "this_month": ["this month", "last week", "vorige week", "deze maand"],
-        "this_year": ["this year", "months ago", "maanden"],
-        "longer": ["last year", "years ago", "vorig jaar", "jaren"],
+        "this_week": ["this week", "yesterday", "today", "izolo"],
+        "this_month": ["this month", "last week"],
+        "this_year": ["this year", "months ago"],
+        "longer": ["last year", "years ago"],
     },
 }
 BARRIER_KW = {
-    "not_believed": ["believe", "geloofd", "blamed", "lying", "liegen"],
-    "turned_away": ["turned away", "sent away", "weggestuurd", "not eligible", "refused"],
-    "asked_id": [" id", "bsn", "document", "passport", "paspoort", "papers"],
-    "language": ["language", "interpreter", "tolk", "taal", "understand", "dutch"],
-    "long_wait": ["wait", "wachten", "no reply", "never called", "hours"],
-    "referred_on": ["sent me to", "doorverwezen", "another office"],
-    "disrespect": ["rude", "laughed", "shouted", "onbeleefd"],
-    "privacy": ["told my", "shared", "confidential"],
-    "status_fear": ["deport", "status", "verblijf", "papers"],
-    "cost": ["money", "pay", "geld", "betalen", "fare"],
-    "childcare": ["children", "kids", "kinderen", "baby"],
+    "come_back_later": ["come back", "tomorrow", "later", "monday"],
+    "not_believed": ["believe", "blamed", "lying", "my fault"],
+    "case_not_opened": ["case", "docket", "statement"],
+    "turned_away": ["turned away", "sent away", "chased", "not eligible"],
+    "foreign_national": ["foreigner", "foreign", "not south african", "kwerekwere", "zimbabwean", "mozambican"],
+    "asked_id": [" id", "document", "passport", "papers", "permit"],
+    "no_exam": ["rape kit", "exam", "pep", "arv", "medication", "pills"],
+    "long_wait": ["wait", "hours", "no reply", "never called", "queue"],
+    "referred_on": ["sent me to", "go to another", "referred"],
+    "disrespect": ["rude", "laughed", "shouted", "humiliat", "embarrass"],
+    "discrimination": ["gay", "lesbian", "trans", "queer", "sex work", "hiv"],
+    "language": ["language", "interpreter", "understand", "english only"],
+    "privacy": ["told my", "shared", "everyone knew", "confidential"],
+    "bribe": ["bribe", "cooldrink", "pay them", "money for"],
+    "cost": ["taxi fare", "transport", "money", "pay"],
 }
 QUESTIONS = {  # English fallback wording when no AI is reachable
-    "service": "Where did you go for help? (e.g. politie, huisarts, Veilig Thuis, COA)",
+    "service": "Where did you go for help? (police, clinic, Thuthuzela Care Centre, court, NGO...)",
     "barriers": "What went wrong there?",
-    "area": f"Which city was that? ({', '.join(tx.AREAS)})",
-    "outcome": "In the end, did you get help?",
+    "area": "Which town or area was that?",
+    "outcome": "In the end, did you get the help you needed?",
     "when": "Roughly when was this?",
 }
-DANGER = ["danger", "gevaar", "kill me", "going to hurt", "outside my door", "help me now", "nu hulp"]
+DANGER = ["danger", "kill me", "going to hurt", "outside my door", "help me now", "he is here", "usizo manje"]
 
 
 def keyword_extract(stage, text, fields) -> dict:
@@ -299,19 +315,19 @@ def keyword_extract(stage, text, fields) -> dict:
         f["barriers"], f["other_barrier"] = ["other"], scrub(text)[:120]
     f["summary"] = (f"Went to {tx.SERVICES[f['service']]} and met: "
                     f"{', '.join(tx.BARRIERS[b] for b in f['barriers']) or 'unspecified'}.")
-    yes = any(w in low for w in [" yes", " ja", " ok", " safe", "veilig", " klopt", " correct"])
-    no = any(w in low for w in [" no ", " no.", " nee", "not safe", "niet veilig", "klopt niet"])
+    yes = any(w in low for w in [" yes", " ja", " ok", " safe", " yebo", " ewe", " correct", " right"])
+    no = any(w in low for w in [" no ", " no.", " nee", "not safe", " cha", " hayi", "not right"])
     return {"lang": "", "safe_to_talk": "no" if (no and not yes) else ("yes" if yes else "unclear"),
             "confirmed": "no" if no else ("yes" if yes else "unclear"),
             "in_danger_now": any(w in low for w in DANGER), "describing_abuse": False,
-            "wants_questions": any(w in low for w in ["question", "vraag", "vragen", "ask me", "stel"]),
+            "wants_questions": any(w in low for w in ["question", "ask me", "buza", "vra my"]),
             "fields": f, "provider": "keywords"}
 
 
 # ---------------------------------------------------------------- privacy helpers
 
 _PII = [re.compile(r"\+?\d[\d\s-]{6,}\d"), re.compile(r"\S+@\S+"),
-        re.compile(r"\b\d{4}\s?[A-Z]{2}\b")]  # phone, email, Dutch postcode
+        re.compile(r"\b\d{13}\b")]  # phone, email, SA ID number
 
 
 def scrub(s: str) -> str:

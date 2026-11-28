@@ -114,6 +114,145 @@ async def smsgate_webhook(req: Request, bg: BackgroundTasks):
     return {"ok": True}
 
 
+# ------------------------------------------------------------------ WhatsApp (Meta Cloud API)
+
+@app.get("/whatsapp/webhook")
+def whatsapp_verify(req: Request):
+    """Meta calls this once when you save the webhook in the app settings."""
+    q = req.query_params
+    if q.get("hub.mode") == "subscribe" and q.get("hub.verify_token") == C.WHATSAPP_VERIFY_TOKEN:
+        return PlainTextResponse(q.get("hub.challenge", ""))
+    return PlainTextResponse("wrong verify token", status_code=403)
+
+
+def _wa_send(to: str, text: str):
+    try:
+        r = httpx.post(f"{C.GRAPH}/{C.WHATSAPP_PHONE_ID}/messages", timeout=20,
+                       headers={"Authorization": f"Bearer {C.WHATSAPP_TOKEN}"},
+                       json={"messaging_product": "whatsapp", "to": to, "type": "text", "text": {"body": text}})
+        print(f"[wa] reply sent ({r.status_code})" + ("" if r.is_success else f": {r.text[:200]}"))
+    except Exception as e:
+        print(f"[wa] send failed: {e}")
+
+
+def _wa_voice_to_text(media_id: str) -> str:
+    """Voice note → text with Groq's free Whisper. The audio is not stored."""
+    h = {"Authorization": f"Bearer {C.WHATSAPP_TOKEN}"}
+    meta = httpx.get(f"{C.GRAPH}/{media_id}", headers=h, timeout=20).json()
+    audio = httpx.get(meta["url"], headers=h, timeout=60).content
+    r = httpx.post("https://api.groq.com/openai/v1/audio/transcriptions", timeout=60,
+                   headers={"Authorization": f"Bearer {C.GROQ_API_KEY}"},
+                   data={"model": "whisper-large-v3"},
+                   files={"file": ("voice.ogg", audio, meta.get("mime_type", "audio/ogg"))})
+    r.raise_for_status()
+    return r.json().get("text", "").strip()
+
+
+def _process_wa(sender: str, kind: str, payload: str):
+    try:
+        text = payload
+        if kind == "audio":
+            text = _wa_voice_to_text(payload)
+            print(f"[wa] voice note transcribed ({len(text)} chars)")
+        if not text:
+            _wa_send(sender, "Sorry, we could only read text or voice messages. / Ons kan net teks of stemboodskappe lees.")
+            return
+        out = engine.handle(sender, "whatsapp", text)
+        _wa_send(sender, out["reply"])
+    except Exception as e:
+        print(f"[wa] failed: {e}")
+        _wa_send(sender, "Sorry, something went wrong. Please try again.")
+
+
+@app.post("/whatsapp/webhook")
+async def whatsapp_webhook(req: Request, bg: BackgroundTasks):
+    raw = await req.body()
+    if C.WHATSAPP_APP_SECRET:
+        sig = req.headers.get("x-hub-signature-256", "").removeprefix("sha256=")
+        good = hmac.new(C.WHATSAPP_APP_SECRET.encode(), raw, hashlib.sha256).hexdigest()
+        if not hmac.compare_digest(sig, good):
+            return JSONResponse({"error": "bad signature"}, status_code=401)
+    data = await req.json()
+    for entry in data.get("entry", []):
+        for ch in entry.get("changes", []):
+            for m in ch.get("value", {}).get("messages", []) or []:  # status updates have no "messages"
+                mid = m.get("id", "")
+                if mid in _seen:
+                    continue
+                _seen[mid] = time.time()
+                sender, kind = m.get("from", ""), m.get("type")
+                if kind == "text":
+                    bg.add_task(_process_wa, sender, "text", m["text"].get("body", ""))
+                elif kind == "audio":
+                    bg.add_task(_process_wa, sender, "audio", m["audio"]["id"])
+                elif kind == "interactive":
+                    i = m["interactive"]
+                    title = (i.get("button_reply") or i.get("list_reply") or {}).get("title", "")
+                    bg.add_task(_process_wa, sender, "text", title)
+                else:
+                    bg.add_task(_process_wa, sender, "other", "")
+    return {"ok": True}  # Meta needs a fast 200, the reply is sent in the background
+
+
+@app.get("/help")
+def help_page():
+    return FileResponse(STATIC / "help.html")
+
+
+# ------------------------------------------------------------------ Zuzi: our own chat app (text + voice notes)
+
+@app.get("/zuzi")
+def zuzi_page():
+    return FileResponse(STATIC / "zuzi.html")
+
+
+def _app_sender(device_id: str) -> tuple[str, str]:
+    d = "".join(ch for ch in str(device_id) if ch.isalnum())[:32] or "anon"
+    return "app-" + d, "Zuzi •• " + d[-2:]
+
+
+def _transcribe(audio: bytes, filename: str, mime: str) -> str:
+    """Voice note → text with Groq's free Whisper. The audio is never stored."""
+    r = httpx.post("https://api.groq.com/openai/v1/audio/transcriptions", timeout=60,
+                   headers={"Authorization": f"Bearer {C.GROQ_API_KEY}"},
+                   data={"model": "whisper-large-v3"},
+                   files={"file": (filename, audio, mime or "audio/webm")})
+    r.raise_for_status()
+    return r.json().get("text", "").strip()
+
+
+@app.post("/api/chat")
+async def chat(req: Request):
+    d = await req.json()
+    sender, mask = _app_sender(d.get("device_id", ""))
+    out = engine.handle(sender, "app", str(d.get("text", ""))[:2000], sender_mask=mask)
+    return {"reply": out["reply"], "done": out["done"], "lang": out["debug"].get("lang", "en")}
+
+
+@app.post("/api/voice")
+async def voice(req: Request):
+    form = await req.form()
+    f = form.get("audio")
+    sender, mask = _app_sender(form.get("device_id", ""))
+    audio = await f.read()
+    if len(audio) > 20_000_000:
+        return JSONResponse({"error": "too long"}, status_code=413)
+    try:
+        heard = _transcribe(audio, f.filename or "voice.webm", f.content_type)
+    except Exception as e:
+        print(f"[voice] transcription failed: {e}")
+        return {"heard": "", "reply": "Sorry, I couldn't hear that. Please try again or type.", "done": False, "lang": "en"}
+    if not heard:
+        return {"heard": "", "reply": "Sorry, I couldn't hear that. Please try again or type.", "done": False, "lang": "en"}
+    out = engine.handle(sender, "app", "🎤 " + heard, sender_mask=mask)
+    return {"heard": heard, "reply": out["reply"], "done": out["done"], "lang": out["debug"].get("lang", "en")}
+
+
+@app.get("/api/public")
+def public_info():
+    return {"whatsapp": C.WHATSAPP_NUMBER}
+
+
 # ------------------------------------------------------------------ GRIT website API
 
 @app.get("/api/version")

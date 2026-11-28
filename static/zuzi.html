@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5b3fc4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Zuzi · GRIT</title>
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Zuzi%22%2C%22short_name%22%3A%22Zuzi%22%2C%22start_url%22%3A%22%2Fzuzi%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23efe9e1%22%2C%22theme_color%22%3A%22%235b3fc4%22%7D">
+<style>
+  :root {
+    --bar:#5b3fc4; --bar-ink:#fff; --bg:#efe9e1; --me:#e3dcff; --them:#ffffff; --ink:#1d1b26; --muted:#6b6780;
+    --input:#ffffff; --line:#ddd6cc; --accent:#5b3fc4; --rec:#d32f2f; --dots:rgba(91,63,196,.06);
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bar:#2a2147; --bg:#121018; --me:#3b2f6e; --them:#221f2c; --ink:#eeeaf8; --muted:#a8a2bd; --input:#221f2c;
+    --line:#332f40; --accent:#a993ff; --dots:rgba(169,147,255,.05); } }
+  * { box-sizing:border-box; }
+  html, body { height:100%; margin:0; }
+  body { background:var(--bg); color:var(--ink); font:16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         display:flex; flex-direction:column; max-width:560px; margin:0 auto; overflow-x:hidden; }
+  header { background:var(--bar); color:var(--bar-ink); display:flex; align-items:center; gap:12px; padding:10px 12px;
+           padding-top:max(10px, env(safe-area-inset-top)); position:sticky; top:0; z-index:2; }
+  .av { width:40px; height:40px; border-radius:50%; background:#fff; color:var(--bar); display:grid; place-items:center;
+        font-weight:800; font-size:20px; flex:none; }
+  .who { flex:1; min-width:0; } .who b { display:block; font-size:17px; } .who span { font-size:13px; opacity:.85; }
+  .hbtn { background:transparent; border:0; color:var(--bar-ink); font-size:20px; cursor:pointer; padding:6px; border-radius:8px; }
+  .hbtn[aria-pressed="true"] { background:rgba(255,255,255,.2); }
+  .exit { background:#d32f2f; color:#fff; border:0; border-radius:999px; padding:7px 12px; font-weight:700; font-size:14px; cursor:pointer; }
+  #chat { flex:1; overflow-y:auto; padding:14px 10px 8px; background-image:radial-gradient(var(--dots) 1.2px, transparent 1.2px);
+          background-size:18px 18px; }
+  .note { text-align:center; margin:4px auto 12px; max-width:88%; background:var(--them); color:var(--muted); font-size:13px;
+          padding:7px 12px; border-radius:10px; box-shadow:0 1px 1px rgba(0,0,0,.06); }
+  .msg { display:flex; margin:4px 0; } .msg.me { justify-content:flex-end; }
+  .b { max-width:82%; padding:8px 11px 6px; border-radius:12px; background:var(--them); box-shadow:0 1px 1px rgba(0,0,0,.08);
+       white-space:pre-wrap; overflow-wrap:anywhere; }
+  .me .b { background:var(--me); border-top-right-radius:3px; } .them .b { border-top-left-radius:3px; }
+  .meta { display:flex; justify-content:flex-end; align-items:center; gap:6px; font-size:11px; color:var(--muted); margin-top:2px; }
+  .play { border:0; background:transparent; color:var(--accent); cursor:pointer; font-size:13px; padding:0 2px; }
+  .vn { font-size:13px; color:var(--muted); display:block; margin-bottom:2px; }
+  .typing .b { color:var(--muted); font-style:italic; }
+  footer { display:flex; gap:8px; align-items:flex-end; padding:8px; padding-bottom:max(8px, env(safe-area-inset-bottom)); }
+  #box { flex:1; min-width:0; display:flex; align-items:center; background:var(--input); border-radius:24px; padding:4px 6px 4px 14px;
+         border:1px solid var(--line); min-height:48px; }
+  #txt { flex:1; min-width:0; width:100%; border:0; background:transparent; color:var(--ink); font:inherit; resize:none; max-height:120px; outline:none; padding:8px 0; }
+  #rec { display:none; flex:1; color:var(--rec); font-weight:600; align-items:center; gap:8px; }
+  #rec i { width:10px; height:10px; border-radius:50%; background:var(--rec); animation:pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity:.3; } }
+  #cancel { display:none; border:0; background:transparent; color:var(--muted); font-size:14px; cursor:pointer; }
+  #act { width:48px; height:48px; border-radius:50%; border:0; background:var(--accent); color:#fff; display:grid; place-items:center;
+         cursor:pointer; flex:none; }
+  #act svg { width:22px; height:22px; fill:currentColor; }
+  #act.recording { background:var(--rec); }
+  #act:disabled { opacity:.5; }
+  .done-bar { text-align:center; padding:10px; } .done-bar button { background:var(--accent); color:#fff; border:0; border-radius:999px; padding:10px 18px; font-weight:600; cursor:pointer; }
+  :focus-visible { outline:3px solid #ffb300; outline-offset:2px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="av" aria-hidden="true">Z</div>
+  <div class="who"><b>Zuzi</b><span id="status">GRIT · private chat 🔒</span></div>
+  <button class="hbtn" id="speak" aria-pressed="false" title="Read Zuzi's messages aloud" aria-label="Read messages aloud">🔈</button>
+  <button class="exit" onclick="quickExit()" title="Close and go to a weather site">✕ Exit</button>
+</header>
+
+<main id="chat" aria-live="polite">
+  <div class="note">🔒 Private. We never ask your name or what was done to you. Nothing is kept on this phone.</div>
+</main>
+
+<div id="donebar" class="done-bar" hidden><button onclick="restart()">Start a new report</button></div>
+
+<footer id="foot">
+  <div id="box">
+    <textarea id="txt" rows="1" placeholder="Type, or tap 🎤 to talk" aria-label="Message"></textarea>
+    <div id="rec" aria-live="assertive"><i></i><span id="rect">0:00</span> Recording… tap ➤ to send</div>
+    <button id="cancel" title="Cancel recording">Cancel</button>
+  </div>
+  <button id="act" aria-label="Record voice note"></button>
+</footer>
+
+<script>
+const ICON_MIC = '<svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12h-2z"/></svg>';
+const ICON_SEND = '<svg viewBox="0 0 24 24"><path d="M3 20.5 21 12 3 3.5 3 10l12 2-12 2z"/></svg>';
+const chat = document.getElementById("chat"), txt = document.getElementById("txt"), act = document.getElementById("act");
+const recBox = document.getElementById("rec"), recT = document.getElementById("rect"), cancelBtn = document.getElementById("cancel");
+const speakBtn = document.getElementById("speak");
+let deviceId = newId(), busy = false, lang = "en", speakOn = false, recorder = null, chunks = [], recTimer = null, recStart = 0, cancelled = false;
+
+function newId() { return Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, "0")).join(""); }
+function now() { return new Date().toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}); }
+
+function bubble(who, text, opts = {}) {
+  const row = document.createElement("div"); row.className = "msg " + who + (opts.typing ? " typing" : "");
+  const b = document.createElement("div"); b.className = "b";
+  if (opts.voice) { const v = document.createElement("span"); v.className = "vn"; v.textContent = "🎤 Voice note"; b.appendChild(v); }
+  b.appendChild(document.createTextNode(text));
+  if (!opts.typing) {
+    const meta = document.createElement("div"); meta.className = "meta";
+    if (who === "them") {
+      const p = document.createElement("button"); p.className = "play"; p.textContent = "▶ Listen"; p.title = "Read this message aloud";
+      p.onclick = () => say(text); meta.appendChild(p);
+    }
+    const t = document.createElement("span"); t.textContent = now() + (who === "me" ? " ✓✓" : ""); meta.appendChild(t);
+    b.appendChild(meta);
+  }
+  row.appendChild(b); chat.appendChild(row); chat.scrollTop = chat.scrollHeight; return row;
+}
+
+// ---- voice out: the phone's own text-to-speech (free, nothing leaves the phone)
+const LANGMAP = {en:"en-ZA", af:"af-ZA", zu:"zu-ZA", xh:"xh-ZA", st:"st-ZA", tn:"tn-ZA", pt:"pt-PT", fr:"fr-FR", sw:"sw-KE", sn:"en-ZA"};
+function say(text) {
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/[🔒🎤✓]/gu, ""));
+  const want = LANGMAP[lang] || lang;
+  const voices = speechSynthesis.getVoices();
+  const v = voices.find(v => v.lang === want) || voices.find(v => v.lang.startsWith(want.slice(0, 2))) ||
+            voices.find(v => v.lang.startsWith("en"));
+  if (v) { u.voice = v; u.lang = v.lang; }
+  u.rate = 0.95; speechSynthesis.speak(u);
+}
+function setSpeak(on) { speakOn = on; speakBtn.setAttribute("aria-pressed", on); speakBtn.textContent = on ? "🔊" : "🔈"; }
+speakBtn.onclick = () => setSpeak(!speakOn);
+
+// ---- talking to the agent
+async function handle(res, wasVoice) {
+  const d = await res.json();
+  lang = d.lang || lang;
+  if (wasVoice) setSpeak(true);  // they spoke to us, so we speak back
+  return d;
+}
+async function send(text) {
+  if (busy) return; busy = true;
+  if (text) bubble("me", text);
+  const typing = bubble("them", "Zuzi is typing…", {typing: true});
+  try {
+    const d = await handle(await fetch("/api/chat", {method: "POST", headers: {"Content-Type": "application/json"},
+                                                     body: JSON.stringify({device_id: deviceId, text})}), false);
+    typing.remove(); reply(d);
+  } catch { typing.remove(); bubble("them", "Connection problem. Please try again."); }
+  busy = false; updateAct();
+}
+async function sendVoice(blob) {
+  busy = true; updateAct();
+  const mine = bubble("me", "…", {voice: true});
+  const typing = bubble("them", "Zuzi is listening…", {typing: true});
+  const fd = new FormData(); fd.append("device_id", deviceId);
+  fd.append("audio", blob, blob.type.includes("mp4") ? "voice.mp4" : "voice.webm");
+  try {
+    const d = await handle(await fetch("/api/voice", {method: "POST", body: fd}), true);
+    mine.querySelector(".b").childNodes[1].textContent = d.heard ? `“${d.heard}”` : "(could not hear)";
+    typing.remove(); reply(d);
+  } catch { typing.remove(); bubble("them", "Connection problem. Please try again."); }
+  busy = false; updateAct();
+}
+function reply(d) {
+  bubble("them", d.reply);
+  if (speakOn) say(d.reply);
+  if (d.done) { document.getElementById("foot").hidden = true; document.getElementById("donebar").hidden = false; }
+}
+function restart() {
+  chat.querySelectorAll(".msg").forEach(m => m.remove());
+  deviceId = newId(); document.getElementById("foot").hidden = false; document.getElementById("donebar").hidden = true;
+  send("");
+}
+
+// ---- input: send button when there's text, mic when empty (like WhatsApp)
+function updateAct() {
+  const rec = recorder && recorder.state === "recording";
+  act.innerHTML = (txt.value.trim() || rec) ? ICON_SEND : ICON_MIC;
+  act.setAttribute("aria-label", rec ? "Send voice note" : txt.value.trim() ? "Send" : "Record voice note");
+  act.classList.toggle("recording", !!rec); act.disabled = busy && !rec;
+}
+txt.addEventListener("input", () => { txt.style.height = "auto"; txt.style.height = txt.scrollHeight + "px"; updateAct(); });
+txt.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); act.click(); } });
+act.onclick = async () => {
+  if (recorder && recorder.state === "recording") { cancelled = false; recorder.stop(); return; }
+  const t = txt.value.trim();
+  if (t) { txt.value = ""; txt.style.height = "auto"; updateAct(); send(t); return; }
+  startRec();
+};
+cancelBtn.onclick = () => { cancelled = true; recorder && recorder.stop(); };
+
+async function startRec() {
+  if (!navigator.mediaDevices || !window.MediaRecorder) { alert("Voice notes are not supported in this browser. Please type."); return; }
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({audio: true}); }
+  catch { alert("Please allow the microphone to send a voice note, or type instead."); return; }
+  chunks = []; recorder = new MediaRecorder(stream);
+  recorder.ondataavailable = e => e.data.size && chunks.push(e.data);
+  recorder.onstop = () => {
+    stream.getTracks().forEach(t => t.stop()); clearInterval(recTimer);
+    txt.style.display = ""; recBox.style.display = "none"; cancelBtn.style.display = "none";
+    const blob = new Blob(chunks, {type: recorder.mimeType || "audio/webm"});
+    recorder = null; updateAct();
+    if (!cancelled && blob.size > 1000) sendVoice(blob);
+  };
+  recorder.start(); recStart = Date.now();
+  txt.style.display = "none"; recBox.style.display = "flex"; cancelBtn.style.display = "block";
+  recTimer = setInterval(() => { const s = Math.floor((Date.now() - recStart) / 1000);
+    recT.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    if (s >= 120) act.click(); }, 250);
+  updateAct();
+}
+
+function quickExit() {
+  try { speechSynthesis.cancel(); } catch {}
+  chat.innerHTML = ""; location.replace("https://www.google.com/search?q=weather+today");
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape") quickExit(); });
+if ("speechSynthesis" in window) speechSynthesis.getVoices();
+updateAct();
+send("");   // Zuzi says hello first
+</script>
+</body>
+</html>

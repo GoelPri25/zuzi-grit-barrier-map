@@ -4,37 +4,39 @@ Non-English lines were drafted by AI: have a native speaker check them before re
 
 # First reply, before we know their language. No menu: they just answer in any language.
 WELCOME = (
-    "Privé lijn / Private line. Is het nu veilig om te sms'en? Is it safe to text now? "
-    "Schrijf in je eigen taal / Write in any language. STOP = einde/end"
+    "Hi, this is Zuzi from GRIT 🔒 A private chat. Is it safe for you to chat right now? "
+    "Type or send a voice note, in any language. Send STOP any time."
 )
 
-# Deliberately neutral: a shared phone may be read by someone else.
+# Deliberately neutral: a shared phone may be read by someone else. Non-English lines: have a native speaker check.
 ACK = {
-    "nl": "Dank je. Ref {ref}",
-    "en": "Thank you. Ref {ref}",
-    "ar": "شكرًا. المرجع {ref}",
-    "uk": "Дякуємо. Номер {ref}",
-    "tr": "Teşekkürler. Ref {ref}",
-    "fa": "سپاس. شماره {ref}",
+    "en": "Thank you. Ref {ref}. Tip: you can delete this chat now.",
+    "zu": "Ngiyabonga. Inombolo {ref}.",
+    "xh": "Enkosi. Inombolo {ref}.",
+    "af": "Dankie. Verw {ref}.",
+    "st": "Kea leboha. Nomoro {ref}.",
+    "pt": "Obrigada. Ref {ref}.",
+    "fr": "Merci. Réf {ref}.",
+    "sn": "Ndatenda. Ref {ref}.",
 }
 EXIT = {
-    "nl": "Gestopt. Er is niets opgeslagen.",
     "en": "Stopped. Nothing was saved.",
-    "ar": "توقف. لم يتم حفظ أي شيء.",
-    "uk": "Зупинено. Нічого не збережено.",
-    "tr": "Durduruldu. Hiçbir şey kaydedilmedi.",
-    "fa": "متوقف شد. چیزی ذخیره نشد.",
+    "zu": "Kumisiwe. Akukho okugciniwe.",
+    "xh": "Kumisiwe. Akukho nto igciniweyo.",
+    "af": "Gestop. Niks is gestoor nie.",
+    "pt": "Parado. Nada foi guardado.",
+    "fr": "Arrêté. Rien n'a été enregistré.",
 }
 UNSAFE = {
-    "nl": "Oké. Er is niets opgeslagen. Stuur later gerust een bericht.",
     "en": "OK. Nothing was saved. Message us again any time.",
-    "ar": "حسنًا. لم يتم حفظ أي شيء. راسلنا في أي وقت.",
-    "uk": "Добре. Нічого не збережено. Пишіть будь-коли.",
-    "tr": "Tamam. Hiçbir şey kaydedilmedi. İstediğin zaman yaz.",
-    "fa": "باشه. چیزی ذخیره نشد. هر وقت خواستی پیام بده.",
+    "zu": "Kulungile. Akukho okugciniwe. Sibhalele noma nini.",
+    "xh": "Kulungile. Akukho nto igciniweyo. Sibhalele nanini na.",
+    "af": "Reg so. Niks is gestoor nie. Stuur weer enige tyd.",
+    "pt": "Está bem. Nada foi guardado. Escreva quando quiser.",
+    "fr": "D'accord. Rien n'a été enregistré. Écrivez quand vous voulez.",
 }
 
-STOP_WORDS = {"stop", "stoppen", "0", "exit", "einde", "klaar", "quit"}
+STOP_WORDS = {"stop", "0", "exit", "quit", "end", "yima", "misa", "stopp"}
 
 
 def pick(table: dict, lang: str, **kw) -> str:
