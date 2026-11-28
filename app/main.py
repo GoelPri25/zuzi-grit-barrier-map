@@ -268,7 +268,8 @@ def _transcribe(audio: bytes, filename: str, mime: str) -> str:
 async def chat(req: Request):
     d = await req.json()
     sender, mask = _app_sender(d.get("device_id", ""))
-    out = engine.handle(sender, "app", str(d.get("text", ""))[:2000], sender_mask=mask)
+    lang = str(d.get("lang") or "")[:3] or None
+    out = engine.handle(sender, "app", str(d.get("text", ""))[:2000], sender_mask=mask, lang=lang)
     return _app_out(out)
 
 

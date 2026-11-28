@@ -9,6 +9,43 @@ WELCOME = (
     "Tap an answer, type, or send a voice note, in any language. Type 0 anytime to leave."
 )
 
+# The same welcome, pre-written per language so it is instant and always the same.
+# AI-drafted: have native speakers check before real use.
+WELCOME_T = {
+    "en": WELCOME,
+    "zu": ("Sawubona, ngingu-Zuzi 🌻 Ngilapha ukuze ngilalele, angahluleli. Le ngxoxo iyimfihlo.\n"
+           "Okokuqala, ingabe uphephile ukuxoxa manje?\n"
+           "Thinta impendulo, bhala, noma uthumele umyalezo wezwi. Bhala 0 noma nini ukuze uphume."),
+    "xh": ("Molo, ndinguZuzi 🌻 Ndilapha ukuze ndimamele, andigwebi. Le ncoko iyimfihlo.\n"
+           "Okokuqala, ingaba ukhuselekile ukuncokola ngoku?\n"
+           "Cofa impendulo, bhala, okanye uthumele umyalezo wezwi. Bhala u-0 nanini na ukuze uphume."),
+    "af": ("Hallo, ek is Zuzi 🌻 Ek is hier om te luister, sonder om te oordeel. Hierdie gesprek is privaat.\n"
+           "Eerstens, is dit veilig vir jou om nou te gesels?\n"
+           "Tik 'n antwoord, skryf, of stuur 'n stemboodskap. Tik 0 enige tyd om te verlaat."),
+    "st": ("Dumela, ke nna Zuzi 🌻 Ke mona ho mamela, ntle le kahlolo. Moqoqo ona ke lekunutu.\n"
+           "Pele, na o bolokehile ho qoqa hona joale?\n"
+           "Tobetsa karabo, ngola, kapa o romele molaetsa wa lentswe. Ngola 0 neng kapa neng ho tswa."),
+    "tn": ("Dumela, ke nna Zuzi 🌻 Ke fano go reetsa, kwa ntle ga go atlhola. Puisano e ke sephiri.\n"
+           "Sa ntlha, a o babalesegile go tlotla jaanong?\n"
+           "Tobetsa karabo, kwala, kgotsa o romele molaetsa wa lentswe. Kwala 0 nako nngwe le nngwe go tswa."),
+    "nso": ("Thobela, ke nna Zuzi 🌻 Ke fa go theetša, ka ntle le go ahlola. Poledišano ye ke sephiri.\n"
+            "Sa pele, na o bolokegile go boledišana bjale?\n"
+            "Kgotla karabo, ngwala, goba o romele molaetša wa lentšu. Ngwala 0 nako efe goba efe go tšwa."),
+    "ts": ("Avuxeni, hi mina Zuzi 🌻 Ndzi kona ku yingisela, handzi avanyisi. Mbulavurisano lowu i xihundla.\n"
+           "Xo sungula, xana u hlayisekile ku vulavula sweswi?\n"
+           "Khoma nhlamulo, tsala, kumbe u rhumela rungula ra rito. Tsala 0 nkarhi wun'wana ni wun'wana ku huma."),
+}
+WELCOME_OPTIONS_T = {
+    "en": ["Yes, I'm safe", "Not right now", "I'm in danger"],
+    "zu": ["Yebo, ngiphephile", "Hhayi manje", "Ngisengozini"],
+    "xh": ["Ewe, ndikhuselekile", "Hayi ngoku", "Ndisengozini"],
+    "af": ["Ja, ek is veilig", "Nie nou nie", "Ek is in gevaar"],
+    "st": ["E, ke bolokehile", "Eseng hona joale", "Ke kotsing"],
+    "tn": ["Ee, ke babalesegile", "E seng jaanong", "Ke mo kotsing"],
+    "nso": ["Ee, ke bolokegile", "Aowa bjale", "Ke kotsing"],
+    "ts": ["Ina, ndzi hlayisekile", "Ku nga ri sweswi", "Ndzi le khombyeni"],
+}
+
 EMERGENCY = (
     "I'm worried about you. Please get help now 💛\n"
     "Police: 10111 (from a cell phone: 112)\n"

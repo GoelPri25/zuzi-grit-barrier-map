@@ -75,8 +75,9 @@ def _log(s: dict, role: str, text: str):
 
 # ---------------------------------------------------------------- main entry
 
-def handle(sender: str, channel: str, text: str, sender_mask: str = "") -> dict:
-    """sender = the phone number (or simulator id). Returns {"reply", "done", "debug"}."""
+def handle(sender: str, channel: str, text: str, sender_mask: str = "", lang: str | None = None) -> dict:
+    """sender = the phone number (or simulator id). lang = language the person picked (optional).
+    Returns {"reply", "done", "options", "debug"}."""
     text = (text or "").strip()
     key = crypto.sender_hash(sender)
     with _lock:
@@ -85,15 +86,20 @@ def handle(sender: str, channel: str, text: str, sender_mask: str = "") -> dict:
 
         if not s:
             s = _new_session(key, channel, sender, sender_mask)
+            if lang and lang in texts.WELCOME_T:
+                s["lang"], s["lang_known"] = lang, True
             if text:
                 _log(s, "user", text)
-            welcome = texts.WELCOME_SMS if channel == "sms" else texts.WELCOME
+            welcome = texts.WELCOME_SMS if channel == "sms" else texts.WELCOME_T.get(s["lang"], texts.WELCOME)
             _log(s, "line", welcome)
-            s["last"], s["options"] = welcome, OPTIONS["welcome"]
+            s["last"], s["options_en"] = welcome, OPTIONS["welcome"]
+            s["options"] = texts.WELCOME_OPTIONS_T.get(s["lang"], OPTIONS["welcome"])
             _persist(s)
             return {"reply": welcome, "done": False, "options": s["options"], "debug": _dbg(s, {}, "welcome")}
 
     s["updated"], s["channel"] = time.time(), channel
+    if lang and not text and lang != s["lang"]:
+        return _switch_language(s, lang, channel)
     if not text:
         return {"reply": s["last"], "done": False, "options": s.get("options", []), "debug": _dbg(s, {}, "repeat")}
 
@@ -115,6 +121,26 @@ def handle(sender: str, channel: str, text: str, sender_mask: str = "") -> dict:
     if out["done"]:
         _sessions.pop(key, None)
     return out
+
+
+def _switch_language(s: dict, lang: str, channel: str) -> dict:
+    """The person picked another language mid-chat: say the last message again in that language."""
+    s["lang"], s["lang_known"] = lang, True
+    if s["last"] in texts.WELCOME_T.values() or not s["history"] or s["stage"] == "safety":
+        reply = texts.WELCOME_T.get(lang)
+        options = texts.WELCOME_OPTIONS_T.get(lang)
+        if reply:
+            s["last"], s["options"] = reply, options
+            _persist(s)
+            return {"reply": reply, "done": False, "options": options, "debug": _dbg(s, {}, "language")}
+    try:
+        reply, options = ai.phrase("Say this message again, in LANG, same meaning: " + s["last"], lang, channel,
+                                   s["history"][-2:], s.get("options_en") or [])
+    except Exception:
+        reply, options = s["last"], s.get("options", [])
+    s["last"], s["options"] = reply, options
+    _persist(s)
+    return {"reply": reply, "done": False, "options": options, "debug": _dbg(s, {}, "language")}
 
 
 def _new_session(key, channel, sender, sender_mask):
@@ -210,6 +236,7 @@ def _turn(s: dict, channel: str, text: str) -> dict:
     reply, options = _say(action, s, r, channel, miss)
     _log(s, "line", reply)
     s["last"], s["options"] = reply, options
+    s["options_en"] = OPTIONS.get(miss[0] if action in ("questions_ok",) and miss else action, [])
     _persist(s, "confirming" if action == "readback" else "active")
     return {"reply": reply, "done": False, "options": options, "debug": _dbg(s, r, action)}
 
