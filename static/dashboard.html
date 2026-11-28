@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barrier Map</title>
+<style>
+  :root { --bg:#f5f6f8; --card:#fff; --ink:#1c2330; --muted:#677385; --line:#e2e6ec; --accent:#2f6f5e;
+          --bad:#b5443b; --warn:#d9822b; --ok:#3c8d6a; --cool:#eef2f6; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14181e; --card:#1c222b; --ink:#e6e9ee; --muted:#98a3b3; --line:#2c343f; --cool:#232a34; --accent:#6cc0a3; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:18px 24px 6px; display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:10px; }
+  h1 { margin:0; font-size:22px; } .sub { color:var(--muted); font-size:13px; margin-top:3px; }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; padding:8px 24px 14px; position:sticky; top:0; background:var(--bg); z-index:2; border-bottom:1px solid var(--line); }
+  select, .btn { font:inherit; font-size:13px; padding:6px 10px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink); }
+  .btn { cursor:pointer; text-decoration:none; } .btn.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  main { padding:16px 24px 40px; display:grid; grid-template-columns:repeat(12, 1fr); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; min-width:0; }
+  .card h2 { font-size:15px; margin:0 0 2px; } .card .hint { color:var(--muted); font-size:12px; margin:0 0 12px; }
+  .s12{grid-column:span 12} .s8{grid-column:span 8} .s7{grid-column:span 7} .s6{grid-column:span 6} .s5{grid-column:span 5} .s4{grid-column:span 4} .s3{grid-column:span 3}
+  @media (max-width: 900px){ .s8,.s7,.s6,.s5,.s4{grid-column:span 12} .s3{grid-column:span 6} main,header,.filters{padding-left:16px;padding-right:16px} }
+  .kpi .v { font-size:30px; font-weight:650; } .kpi .l { color:var(--muted); font-size:12px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:6px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:500; font-size:12px; }
+  .heat td.c { text-align:center; font-weight:600; cursor:pointer; border:2px solid var(--card); border-radius:6px; min-width:58px; }
+  .heat td.c small { display:block; font-weight:400; font-size:10px; opacity:.8; }
+  .heat-wrap { overflow-x:auto; }
+  .bar { display:flex; align-items:center; gap:8px; margin:5px 0; font-size:13px; }
+  .bar .name { width:44%; flex:none; } .bar .track { flex:1; background:var(--cool); border-radius:4px; height:12px; }
+  .bar .fill { height:100%; border-radius:4px; background:var(--accent); } .bar .num { width:42px; text-align:right; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .hot { border-left:4px solid var(--bad); padding:8px 12px; margin:0 0 10px; background:var(--cool); border-radius:0 8px 8px 0; }
+  .hot b { font-size:14px; } .hot .meta { color:var(--muted); font-size:12px; margin-top:2px; }
+  .cluster { padding:9px 0; border-bottom:1px solid var(--line); font-size:13px; }
+  .cluster .ex { color:var(--muted); font-size:12px; margin-top:3px; }
+  .tag { display:inline-block; font-size:11px; padding:1px 7px; border-radius:99px; background:var(--cool); margin:1px; }
+  .tag.bad { background:#b5443b22; color:var(--bad); }
+  ul.find { margin:0; padding-left:18px; } ul.find li { margin:0 0 8px; font-size:14px; line-height:1.4; }
+  .count { font-variant-numeric:tabular-nums; font-weight:600; }
+  .empty { color:var(--muted); font-size:13px; }
+  svg text { fill: var(--muted); font-size:10px; }
+  .privacy { font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Barrier Map</h1>
+    <div class="sub">Where survivors in the Netherlands are let down when they seek help: from anonymous texts and calls.</div>
+  </div>
+  <div style="display:flex;gap:8px"><a class="btn" href="/phone" target="_blank">Open phone simulator</a><a class="btn" id="csv" href="/api/export.csv">Export CSV</a></div>
+</header>
+<div class="filters">
+  <select id="f-area"><option value="">All cities</option></select>
+  <select id="f-service"><option value="">All services</option></select>
+  <select id="f-barrier"><option value="">All barriers</option></select>
+  <select id="f-days"><option value="0">All time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select>
+  <button class="btn" id="reset">Reset</button>
+  <span class="privacy" id="priv"></span>
+</div>
+<main id="main"><div class="card s12 empty">Loading…</div></main>
+
+<script>
+const $ = s => document.querySelector(s);
+let META = {}, ST = {};
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const svc = k => (META.services||{})[k] || k, bar = k => (META.barriers||{})[k] || k, out = k => (META.outcomes||{})[k] || k;
+
+function params(){ const p = new URLSearchParams();
+  [["area","#f-area"],["service","#f-service"],["barrier","#f-barrier"],["days","#f-days"]].forEach(([k,s]) => { if($(s).value && $(s).value!=="0") p.set(k,$(s).value); });
+  return p; }
+
+async function init(){
+  META = await (await fetch("/api/meta")).json();
+  META.areas.forEach(a => $("#f-area").insertAdjacentHTML("beforeend", `<option>${a}</option>`));
+  Object.entries(META.services).filter(([k])=>k!=="unknown").forEach(([k,v]) => $("#f-service").insertAdjacentHTML("beforeend", `<option value="${k}">${v}</option>`));
+  Object.entries(META.barriers).forEach(([k,v]) => $("#f-barrier").insertAdjacentHTML("beforeend", `<option value="${k}">${v}</option>`));
+  $("#priv").textContent = `🔒 Groups with fewer than ${META.min_cell} reports are hidden. No names or phone numbers are stored.`;
+  ["#f-area","#f-service","#f-barrier","#f-days"].forEach(s => $(s).onchange = load);
+  $("#reset").onclick = () => { ["#f-area","#f-service","#f-barrier"].forEach(s=>$(s).value=""); $("#f-days").value="0"; load(); };
+  load();
+}
+
+async function load(){
+  const p = params(); $("#csv").href = "/api/export.csv?" + p;
+  ST = await (await fetch("/api/stats?" + p)).json();
+  render();
+}
+
+function heatColor(p){ // green → amber → red by failure %
+  const t = Math.min(1, p/80); const h = 140 - 135*t; return `hsl(${h} 55% ${46 + (1-t)*10}%)`;
+}
+
+function render(){
+  const s = ST;
+  if(!s.n){ $("#main").innerHTML = `<div class="card s12 empty">No reports match these filters.</div>`; return; }
+  const top = s.barriers[0];
+  const kpis = `
+    <div class="card s3 kpi"><div class="v">${s.n}</div><div class="l">reports</div></div>
+    <div class="card s3 kpi"><div class="v" style="color:var(--bad)">${s.fail_pct}%</div><div class="l">got no help or gave up</div></div>
+    <div class="card s3 kpi"><div class="v">${top ? top.pct+"%" : "—"}</div><div class="l">top barrier: ${top ? esc(top.label) : "—"}</div></div>
+    <div class="card s3 kpi"><div class="v">${s.hotspots.length}</div><div class="l">hotspots flagged</div></div>`;
+
+  const findings = `<div class="card s12"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <div><h2>Key findings</h2><p class="hint" style="margin:0">Written by AI from the aggregated numbers only. Never from individual messages.</p></div>
+      <button class="btn primary" id="gen">Generate findings</button></div><div id="findings" style="margin-top:12px" class="empty">Press “Generate findings” for a plain-language summary an advocate can quote.</div></div>`;
+
+  // heatmap
+  const heat = `<div class="card s7"><h2>Where help fails: city × service</h2><p class="hint">% who got no help or gave up. Click a cell to filter. Grey = fewer than ${s.min_cell} reports (hidden).</p>
+    <div class="heat-wrap"><table class="heat"><tr><th></th>${s.services.filter(x=>x!=="unknown").map(x=>`<th style="font-size:11px">${esc(svc(x).split(" (")[0].split(" /")[0])}</th>`).join("")}</tr>
+    ${s.heatmap.map(r => `<tr><th>${esc(r.area)}</th>${r.cells.filter(c=>c.service!=="unknown").map(c =>
+      c.n===0 ? `<td></td>` :
+      c.suppressed ? `<td class="c" style="background:var(--cool);color:var(--muted)" title="Too few reports to show">&lt;${s.min_cell}</td>` :
+      `<td class="c" data-a="${esc(r.area)}" data-s="${c.service}" style="background:${heatColor(c.fail_pct)};color:#fff" title="${c.n} reports · top barrier: ${esc(bar(c.top_barrier))}">${c.fail_pct}%<small>n=${c.n}</small></td>`
+    ).join("")}</tr>`).join("")}</table></div></div>`;
+
+  const barriers = `<div class="card s5"><h2>Barriers reported</h2><p class="hint">% of reports mentioning each (a report can have several).</p>
+    ${s.barriers.map(b => `<div class="bar"><span class="name">${esc(b.label)}</span><span class="track"><span class="fill" style="display:block;width:${b.pct}%"></span></span><span class="num">${b.pct}%</span></div>`).join("")}</div>`;
+
+  const hotspots = `<div class="card s6"><h2>Hotspots</h2><p class="hint">Service + city clearly worse than everywhere else (z ≥ 2, at least ${s.min_cell} reports).</p>
+    ${s.hotspots.length ? s.hotspots.map(h => `<div class="hot"><b>${esc(svc(h.service))} · ${esc(h.area)}</b>
+      <div>${h.pct}% ${esc(h.label.toLowerCase())} <span class="meta">vs ${h.baseline_pct}% overall</span></div>
+      <div class="meta">${h.count} of ${h.n} reports · z = ${h.z}</div></div>`).join("") : `<p class="empty">No hotspots for this selection.</p>`}</div>`;
+
+  const clusters = `<div class="card s6"><h2>Similar complaints</h2><p class="hint">Reports about the same place and the same problem, grouped automatically.</p>
+    ${s.clusters.length ? s.clusters.map(c => `<div class="cluster"><span class="count">${c.count}×</span> <b>${esc(bar(c.barrier))}</b> at ${esc(c.where)}
+      <span class="tag ${c.fail_pct>=50?"bad":""}">${c.fail_pct}% no help / gave up</span>
+      ${c.examples.length ? `<div class="ex">e.g. “${esc(c.examples[0])}”</div>` : ""}</div>`).join("") : `<p class="empty">No groups large enough yet.</p>`}
+    ${s.themes.length ? `<h2 style="margin-top:16px">New issues not on our list</h2><p class="hint">AI groups “other” answers into themes. These may need a new category.</p>
+      ${s.themes.map(t => `<div class="cluster"><span class="count">${t.count}×</span> <b>${esc(t.theme)}</b><div class="ex">${t.examples.map(esc).join(" · ")}</div></div>`).join("")}` : ""}</div>`;
+
+  // trend svg
+  const W = 560, H = 140, max = Math.max(1, ...s.trend.map(w=>w.n)), bw = W / s.trend.length;
+  const trend = `<div class="card s8"><h2>Reports per week</h2><p class="hint">Bars = number of reports · line = % no help or gave up.</p>
+    <svg viewBox="0 0 ${W} ${H+18}" width="100%" role="img" aria-label="weekly reports">
+      ${s.trend.map((w,i) => `<rect x="${i*bw+4}" y="${H - (w.n/max)*(H-10)}" width="${bw-8}" height="${(w.n/max)*(H-10)}" rx="3" fill="var(--accent)" opacity=".55"><title>${w.week}: ${w.n} reports, ${w.fail_pct}% failed</title></rect>
+        <text x="${i*bw+bw/2}" y="${H+13}" text-anchor="middle">${w.week.slice(5)}</text>`).join("")}
+      <polyline fill="none" stroke="var(--bad)" stroke-width="2" points="${s.trend.map((w,i)=>`${i*bw+bw/2},${H - (w.fail_pct/100)*(H-10)}`).join(" ")}"/>
+    </svg></div>`;
+
+  const staff = `<div class="card s4"><h2>Who people spoke to (failed cases)</h2><p class="hint">Roles only, never names.</p>
+    ${s.staff_fail.length ? s.staff_fail.map(x => `<div class="bar"><span class="name">${esc(x.label)}</span><span class="num">${x.count}</span></div>`).join("") : `<p class="empty">Not enough data.</p>`}
+    <h2 style="margin-top:14px">What people need now</h2>
+    ${s.needs.slice(0,6).map(x => `<div class="bar"><span class="name">${esc(x.label)}</span><span class="track"><span class="fill" style="display:block;width:${x.pct}%"></span></span><span class="num">${x.pct}%</span></div>`).join("")}
+    <h2 style="margin-top:14px">Languages · channels</h2>
+    <div>${s.langs.map(l=>`<span class="tag">${esc(l.key)} ${l.count}</span>`).join("")}</div>
+    <div style="margin-top:4px">${s.channels.map(l=>`<span class="tag">${esc(l.key)} ${l.count}</span>`).join("")}</div></div>`;
+
+  const recent = `<div class="card s12"><h2>Latest reports (anonymised)</h2><p class="hint">One-line summaries only. No names, numbers, addresses or abuse details are kept.</p>
+    <div style="overflow-x:auto"><table><tr><th>Month</th><th>Service</th><th>City</th><th>Barriers</th><th>Outcome</th><th>Summary</th><th>Lang</th></tr>
+    ${s.recent.map(r => `<tr><td>${esc(r.week)}</td><td>${esc(svc(r.service))}</td><td>${esc(r.area)}</td><td>${r.barriers.map(b=>`<span class="tag">${esc(bar(b))}</span>`).join("")}</td><td>${esc(out(r.outcome))}</td><td>${esc(r.summary)}</td><td>${esc(r.lang)}</td></tr>`).join("")}
+    </table></div></div>`;
+
+  $("#main").innerHTML = kpis + findings + heat + barriers + hotspots + clusters + trend + staff + recent;
+  document.querySelectorAll(".heat td.c[data-a]").forEach(td => td.onclick = () => { $("#f-area").value = td.dataset.a; $("#f-service").value = td.dataset.s; load(); });
+  $("#gen").onclick = genFindings;
+}
+
+async function genFindings(){
+  $("#findings").innerHTML = `<span class="empty">Thinking…</span>`;
+  const d = await (await fetch("/api/insights?" + params())).json();
+  $("#findings").innerHTML = `<ul class="find">${d.findings.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>` +
+    (d.source === "rules" ? `<p class="hint">AI unavailable, so these are rule-based findings.</p>` : "");
+}
+init();
+</script>
+</body>
+</html>

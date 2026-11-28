@@ -1,0 +1,45 @@
+import os
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+# Minimal .env loader (no extra dependency).
+_env = ROOT / ".env"
+if _env.exists():
+    for line in _env.read_text().splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            k, v = line.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip())
+
+# ---- AI providers, tried in this order. Remove one to skip it. ----
+LLM_ORDER = [p.strip() for p in os.getenv("LLM_ORDER", "groq,ollama").split(",") if p.strip()]
+
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
+GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+
+OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:7b")
+
+ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")  # optional, if organisers give credits
+CLAUDE_MODEL = os.getenv("CLAUDE_MODEL", "claude-opus-5-5")
+
+# ---- Storage & privacy ----
+DB_PATH = os.getenv("DB_PATH", str(ROOT / "reports.db"))
+# Hide any dashboard group smaller than this, so no individual can be recognised.
+MIN_CELL = int(os.getenv("MIN_CELL", "5"))
+EMERGENCY_TEXT = os.getenv(
+    "EMERGENCY_TEXT",
+    "In danger now? Call 112. Veilig Thuis (free, 24/7): 0800-2000.",
+)
+
+# ---- SMS Gateway for Android (sms-gate.app) ----
+# mode: cloud  -> https://api.sms-gate.app/3rdparty/v1/messages
+#       local  -> http://<phone-ip>:8080/message
+SMSGATE_MODE = os.getenv("SMSGATE_MODE", "cloud")
+SMSGATE_URL = os.getenv("SMSGATE_URL", "")  # override full send URL if you like
+SMSGATE_USER = os.getenv("SMSGATE_USER", "")
+SMSGATE_PASS = os.getenv("SMSGATE_PASS", "")
+SMSGATE_SIGNING_KEY = os.getenv("SMSGATE_SIGNING_KEY", "")  # Settings → Webhooks → Signing Key
+# Comma-separated numbers allowed to use the line (protects your personal texts). Empty = everyone.
+SMS_ALLOWLIST = [n.strip() for n in os.getenv("SMS_ALLOWLIST", "").split(",") if n.strip()]
