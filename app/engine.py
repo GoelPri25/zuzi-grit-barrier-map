@@ -46,12 +46,26 @@ def _gc():
 def _persist(s: dict, status: str | None = None):
     if status:
         s["status"] = status
+    name = s["fields"].get("staff_name", "")
+    if name:  # lock the name out of the stored transcript and fields
+        for m in s["conv"]["messages"]:
+            m["text"] = _lock_name(m["text"], name)
     s["conv"].update({
         "updated_at": _now(), "channel": s["channel"], "lang": s["lang"], "status": s["status"],
-        "mode": s["mode"], "fields": s["fields"],
+        "mode": s["mode"], "fields": {**s["fields"], "staff_name": "🔒 given" if name else ""},
     })
     db.save_conversation(s["conv"])
     VERSION["n"] += 1
+
+
+def _lock_name(text: str, name: str) -> str:
+    import re as _re
+    titles = {"officer", "sergeant", "constable", "captain", "nurse", "sister", "doctor", "dr", "mr", "mrs", "ms",
+              "miss", "the", "police", "clerk", "warrant", "badge", "number"}
+    parts = [p for p in _re.split(r"[\s.,]+", name) if len(p) >= 3 and p.lower() not in titles]
+    for p in [name] + parts:
+        text = _re.sub(_re.escape(p), "[name 🔒]", text, flags=_re.I)
+    return text
 
 
 def _log(s: dict, role: str, text: str):
@@ -168,8 +182,11 @@ def _turn(s: dict, channel: str, text: str) -> dict:
         return {"reply": reply, "done": True, "options": [], "debug": _dbg(s, r, "saved")}
 
     extra = s.setdefault("asked_extra", [])
-    if stage == "confirm" and r["confirmed"] == "no" and f == before:
-        action = "change"
+    if r.get("has_name_not_given") and not f.get("staff_name") and "ask_name" not in extra:
+        action = "ask_name"
+        extra.append(action)
+    elif stage == "confirm" and r["confirmed"] != "yes" and f == before:
+        action = "change"         # they want a change (or said something else): never repeat the same summary
     elif stage == "safety" and miss and miss[0] == "reporter":
         action = "first"          # welcome + first question (who is this about?)
     elif r.get("wants_questions") and not s.get("questions_ack") and miss:
@@ -213,7 +230,9 @@ INSTRUCTIONS = {
     "outcome": "Ask whether, in the end, they got the help they needed.",
     "when": "Ask roughly when this was.",
     "needs": "Ask what they would like to happen next. Say it is fine to skip.",
-    "change": "Ask what we should change or correct.",
+    "change": "Respond briefly to what they just said, then ask what we should change or add.",
+    "ask_name": ("Thank them and ask them to write the name (or badge number) of the staff member. Say it will be "
+                 "kept locked: only GRIT's team can see it, never on any public page."),
     "readback": ("Briefly read back this summary in their language: {summary} Then say this is not a police report and "
                  "nothing here names them, and ask if it is right and if we may save it."),
 }
@@ -229,7 +248,7 @@ OPTIONS = {  # answer buttons, translated to the person's language by the AI (ta
     "outcome": ["I got help", "Partly", "I went somewhere else", "I gave up for now", "Still trying", "No help"],
     "when": ["This week", "This month", "This year", "Longer ago"],
     "needs": ["Just record it", "Make a complaint", "Take it further (legal)", "Get help now", "Skip"],
-    "readback": ["Yes, save it", "Change something"],
+    "readback": ["Yes, save it", "Change something", "Add the staff member's name"],
 }
 OPTIONS["first"] = OPTIONS["reporter"]
 FALLBACK = {  # English wording if no AI is reachable
@@ -241,7 +260,8 @@ FALLBACK = {  # English wording if no AI is reachable
     "intro": ("You don't need to tell us what was done to you. Tell us where you went for help and what went wrong, "
               "by text or voice note. Or say 'ask me' and we'll ask a few short questions."),
     "needs": "What would you like to happen next? (Just record it, complain, legal action, help now.) You can skip this.",
-    "change": "What should we change?",
+    "change": "What should we change or add?",
+    "ask_name": "Please write the name or badge number of the staff member. It is kept locked, only GRIT's team can see it.",
     "readback": "So: {summary} This is not a police report and nothing here names you. Is it right, and may I save it?",
 }
 
@@ -261,6 +281,8 @@ def _readback_text(f: dict) -> str:
         out += " Problem: " + ", ".join(probs) + "."
     if f["outcome"] != "unknown":
         out += " Outcome: " + tx.OUTCOME[f["outcome"]].lower() + "."
+    if f.get("staff_name"):
+        out += " You gave the staff member's name (kept locked)."
     if f.get("needs"):
         out += " Next: " + ", ".join(tx.NEEDS[n].lower() for n in f["needs"]) + "."
     return out
@@ -295,6 +317,7 @@ def _save_report(s: dict) -> str:
     db.insert({
         **f, "ref": ref, "created_at": date.today().isoformat(), "channel": s["channel"], "lang": s["lang"],
         "sender_enc": s["conv"]["sender_enc"], "sender_hash": s["conv"]["sender_hash"],
+        "staff_name_enc": crypto.encrypt_text(f.get("staff_name", "")),
         "place": ai.canonical(f["place"], db.distinct("place")),
         "theme": ai.canonical(f["other_theme"], db.distinct("theme"), cutoff=0.75) if f["other_barrier"] else "",
     })
@@ -303,5 +326,5 @@ def _save_report(s: dict) -> str:
 
 def _dbg(s, r, action=None):
     return {"stage": s.get("stage"), "action": action, "mode": s.get("mode"), "provider": r.get("provider"),
-            "fields": s["fields"], "lang": s.get("lang"), "conversation_id": s["conv"]["id"],
+            "fields": {**s["fields"], "staff_name": "🔒 given" if s["fields"].get("staff_name") else ""}, "lang": s.get("lang"), "conversation_id": s["conv"]["id"],
             "error": r.get("error")}

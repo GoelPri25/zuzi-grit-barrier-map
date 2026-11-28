@@ -51,6 +51,18 @@ def encrypt(number: str) -> str:
     return _F.encrypt(normalise(number).encode()).decode()
 
 
+def encrypt_text(text: str) -> str:
+    """For names of staff members: stored locked, like phone numbers."""
+    return _F.encrypt(text.encode()).decode() if text else ""
+
+
+def decrypt_text(token: str) -> str:
+    try:
+        return _F.decrypt(token.encode()).decode()
+    except Exception:
+        return "?"
+
+
 def decrypt(token: str) -> str | None:
     try:
         return _F.decrypt(token.encode()).decode()

@@ -114,7 +114,7 @@ FAIL_OUTCOMES = {"no_help", "gave_up"}
 def empty_fields() -> dict:
     return {
         "reporter": "unknown", "service": "unknown", "area": "", "place": "", "when": "unknown",
-        "staff_role": "unknown", "harm_type": "unknown", "barriers": [],
+        "staff_role": "unknown", "staff_name": "", "harm_type": "unknown", "barriers": [],
         "other_barrier": "", "other_theme": "", "outcome": "unknown",
         "needs": [], "summary": "",
     }

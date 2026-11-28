@@ -29,6 +29,7 @@ Return ONLY a JSON object with these keys:
 - "confirmed": "yes" | "no" | "unclear"      (answer to the LINE's last read-back "is that right?")
 - "in_danger_now": true only if they say they are in immediate danger right now
 - "describing_abuse": true if their LAST message describes the abuse/violence itself in any detail
+- "has_name_not_given": true if they say they know the staff member's name but have not written it yet
 - "wants_questions": true if in their LAST message they prefer to be asked questions rather than tell it
    themselves (e.g. "ask me", "questions please", "I don't know what to write", "buza")
 - "fields": object with
@@ -39,7 +40,8 @@ Return ONLY a JSON object with these keys:
    area: one of {tx.AREAS} or ""        (map townships/suburbs to their city: {tx.AREA_HINTS})
    place: specific station/clinic/court/office if named (e.g. "Khayelitsha police station"), else ""
    when: one of {list(tx.WHEN)}
-   staff_role: one of {list(tx.STAFF)}  (a role, NEVER a name)
+   staff_role: one of {list(tx.STAFF)}  (a role)
+   staff_name: the name (or badge number) of the staff member they dealt with, ONLY if the person gives it, else ""
    harm_type: one of {list(tx.HARM)}    (only if they volunteer it; never infer details)
    barriers: list from {list(tx.BARRIERS)}
       ("come back tomorrow" -> come_back_later; refused because not South African / no SA ID -> foreign_national;
@@ -51,7 +53,7 @@ Return ONLY a JSON object with these keys:
    outcome: one of {list(tx.OUTCOME)}   (left / walked out / gave up -> gave_up; nothing done -> no_help;
             went to another place -> went_elsewhere; still trying -> still_trying)
    needs: what they want to happen next ("skip" / nothing -> []), list from {list(tx.NEEDS)}
-   summary: ONE neutral sentence IN ENGLISH about the help-seeking experience only. No names, numbers,
+   summary: ONE neutral sentence IN ENGLISH about the help-seeking experience only. No names (not even staff), numbers,
             addresses and NO details of the abuse.
 Keep earlier values (FIELDS SO FAR) unless the person corrects them. Use "unknown"/"" when not said."""
 
@@ -65,6 +67,7 @@ Rules:
   what the staff did or did not do, the outcome, when, and what they want next.
 - When nudging for a missing detail, link it to what they already told you
   (e.g. "You said the police sent you away. Which town was that station in?").
+- Never repeat any person's name (including staff names) in your message; say "the staff member" instead.
 - Never judge, never ask "why", never promise outcomes, never give legal or medical advice.
 - You may start with a very short acknowledgement (e.g. "Thank you for telling me." / "That should not have happened.").
 - If answer buttons will be shown, do NOT list the options in your text; just ask the question
@@ -197,6 +200,7 @@ def clean_fields(f: dict, prev: dict) -> dict:
     out["place"] = scrub(str(f.get("place", prev["place"]) or ""))[:80]
     out["when"] = _one(f.get("when", prev["when"]), tx.WHEN)
     out["staff_role"] = _one(f.get("staff_role", prev["staff_role"]), tx.STAFF)
+    out["staff_name"] = scrub(str(f.get("staff_name", prev.get("staff_name", "")) or "")).strip()[:60]
     out["harm_type"] = _one(f.get("harm_type", prev["harm_type"]), tx.HARM)
     out["barriers"] = _many(f.get("barriers", prev["barriers"]), tx.BARRIERS)
     out["other_barrier"] = scrub(str(f.get("other_barrier", prev["other_barrier"]) or ""))[:120]
@@ -221,6 +225,7 @@ def extract(history, fields, themes) -> dict:
         "in_danger_now": bool(data.get("in_danger_now")),
         "describing_abuse": bool(data.get("describing_abuse")),
         "wants_questions": bool(data.get("wants_questions")),
+        "has_name_not_given": bool(data.get("has_name_not_given")),
         "fields": clean_fields(data.get("fields") or {}, fields),
         "provider": provider,
     }

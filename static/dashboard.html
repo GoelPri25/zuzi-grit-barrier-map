@@ -495,7 +495,7 @@ async function loadConv(id){
   const rows = [
     ["Status", stHtml(c.status)], ["Who", esc((META.reporter||{})[f.reporter] || "—")], ["Channel", chan(c.channel, true)], ["Language", esc(LANG[c.lang] || c.lang || "—")], ["Way of telling", mode(c.mode)],
     ["Service", esc(svc(f.service))], ["City", esc(f.area || "—")], ["Place", esc(f.place || "—")],
-    ["When", esc((META.when||{})[f.when] || "—")], ["Spoke to", esc((META.staff||{})[f.staff_role] || "—")],
+    ["When", esc((META.when||{})[f.when] || "—")], ["Spoke to", esc((META.staff||{})[f.staff_role] || "—")], ["Staff name", f.staff_name ? "🔒 Given (locked, GRIT team only)" : "—"],
     ["Barriers", tags(f.barriers, bar)], ["Other issue", esc(f.other_barrier || "—")], ["Outcome", esc(outc(f.outcome))],
     ["Wants next", tags(f.needs, n => (META.needs||{})[n] || n)], ["Summary", esc(f.summary || "—")],
     ["Report", c.report_ref ? `<b>Ref ${esc(c.report_ref)}</b> · counted in Patterns` : "Not saved yet"],

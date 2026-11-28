@@ -48,7 +48,7 @@ def conn():
         c.close()
 
 
-EXTRA_COLUMNS = {"reports": ["sender_enc", "sender_hash", "reporter"], "conversations": ["sender_enc", "sender_hash"]}
+EXTRA_COLUMNS = {"reports": ["sender_enc", "sender_hash", "reporter", "staff_name_enc"], "conversations": ["sender_enc", "sender_hash"]}
 
 
 def init():
@@ -65,13 +65,13 @@ def insert(r: dict):
     with conn() as c:
         c.execute(
             """INSERT INTO reports (ref, created_at, channel, lang, service, area, place, when_, staff_role,
-               harm_type, barriers, other_barrier, theme, outcome, needs, summary, sender_enc, sender_hash, reporter)
-               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+               harm_type, barriers, other_barrier, theme, outcome, needs, summary, sender_enc, sender_hash, reporter, staff_name_enc)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
             (r["ref"], r["created_at"], r["channel"], r.get("lang", "en"), r["service"], r["area"],
              r.get("place", ""), r["when"], r.get("staff_role", "unknown"), r.get("harm_type", "unknown"),
              json.dumps(r["barriers"]), r.get("other_barrier", ""), r.get("theme", ""), r["outcome"],
              json.dumps(r.get("needs", [])), r.get("summary", ""), r.get("sender_enc", ""),
-             r.get("sender_hash", ""), r.get("reporter", "unknown")),
+             r.get("sender_hash", ""), r.get("reporter", "unknown"), r.get("staff_name_enc", "")),
         )
 
 
@@ -85,6 +85,7 @@ def all_reports() -> list[dict]:
         d["barriers"] = json.loads(d["barriers"] or "[]")
         d["needs"] = json.loads(d["needs"] or "[]")
         d.pop("sender_enc", None)  # never leaves the database layer
+        d["staff_name_given"] = bool(d.pop("staff_name_enc", ""))  # the name itself stays locked
         out.append(d)
     return out
 
