@@ -22,7 +22,8 @@ EXTRACT_SYSTEM = f"""You read messages sent to an anonymous text/phone line in t
 abuse or exploitation report BARRIERS they met when seeking help from services. Extract structured data only.
 
 Return ONLY a JSON object with these keys:
-- "lang": ISO 639-1 code of the language the PERSON writes in (nl, en, ar, uk, tr, fa, ti, so, ...)
+- "lang": ISO 639-1 code of the language of the PERSON's LAST MESSAGE (nl, en, ar, uk, tr, fa, ti, so, ...).
+   Judge ONLY the person's own words, never the LINE's messages (the first LINE message is bilingual Dutch/English).
 - "safe_to_talk": "yes" | "no" | "unclear"   (answer to "is it safe to text/talk now?")
 - "confirmed": "yes" | "no" | "unclear"      (answer to the LINE's last read-back "is that right?")
 - "in_danger_now": true only if they say they are in immediate danger right now
@@ -176,8 +177,9 @@ def clean_fields(f: dict, prev: dict) -> dict:
 
 
 def extract(history, fields, themes) -> dict:
+    last = next((m["text"] for m in reversed(history) if m["role"] == "user"), "")
     user = (f"THEMES: {json.dumps(themes[:40])}\nFIELDS SO FAR: {json.dumps(fields, ensure_ascii=False)}\n\n"
-            f"CONVERSATION:\n{_convo(history)}")
+            f"CONVERSATION:\n{_convo(history)}\n\nPERSON'S LAST MESSAGE: {last}")
     data, provider = _call(EXTRACT_SYSTEM, user)
     return {
         "lang": str(data.get("lang") or "")[:2].lower(),

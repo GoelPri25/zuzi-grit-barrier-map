@@ -59,8 +59,7 @@ def meta():
 async def sim(req: Request):
     body = await req.json()
     sid = str(body.get("session_id", ""))
-    return engine.handle(engine.session_key("sim-" + sid), "sms", body.get("text", ""),
-                         sender_mask="Simulator " + sid[-3:])
+    return engine.handle("sim-" + sid, "sms", body.get("text", ""), sender_mask="Simulator " + sid[-3:])
 
 
 # ------------------------------------------------------------------ SMS via Android phone
@@ -90,7 +89,7 @@ def _send_sms(to: str, text: str):
 
 
 def _process_sms(sender: str, text: str):
-    out = engine.handle(engine.session_key(sender), "sms", text, sender_mask=engine.mask(sender))
+    out = engine.handle(sender, "sms", text)
     _send_sms(sender, out["reply"])
 
 
@@ -126,6 +125,7 @@ def version():
 def live():
     convs = db.list_conversations()
     for c in convs:  # list view: last message only
+        c.pop("sender_hash", None)
         c["preview"] = c["messages"][-1]["text"][:90] if c["messages"] else ""
         c["count"] = len(c["messages"])
         del c["messages"]
@@ -135,7 +135,10 @@ def live():
 @app.get("/api/live/{cid}")
 def live_one(cid: str):
     c = db.get_conversation(cid)
-    return c or JSONResponse({"error": "not found"}, status_code=404)
+    if not c:
+        return JSONResponse({"error": "not found"}, status_code=404)
+    c["reports_from_this_phone"] = db.reports_from_sender(c.pop("sender_hash", ""))
+    return c
 
 
 def _filtered(req: Request):

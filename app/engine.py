@@ -9,31 +9,21 @@ Flow (no menus — the person just writes, in any language):
 Each message: AI extracts facts -> the APP decides the next step -> AI phrases it in their language.
 Every change is written to the `conversations` table so the GRIT website updates live.
 """
-import hashlib
 import secrets
 import threading
 import time
 from datetime import date, datetime
 
-from . import ai, db, texts
+from . import ai, crypto, db, texts
 from . import taxonomy as tx
 from .config import EMERGENCY_TEXT
 
 TTL = 30 * 60                     # an idle conversation expires after 30 minutes
 _sessions: dict[str, dict] = {}
 _lock = threading.Lock()
-_SALT = secrets.token_hex(16)     # new each run: hashes can't be linked across restarts
 VERSION = {"n": 0}                # bumps on every change; the website polls it
 
 
-def session_key(sender: str) -> str:
-    digits = "".join(ch for ch in sender if ch.isdigit())[-9:] or sender  # +316… and 06… match
-    return hashlib.sha256(f"{_SALT}:{digits}".encode()).hexdigest()[:24]
-
-
-def mask(sender: str) -> str:
-    digits = "".join(ch for ch in sender if ch.isdigit())
-    return f"•••• {digits[-2:]}" if len(digits) >= 6 else (sender or "unknown")
 
 
 def _now() -> str:
@@ -72,15 +62,16 @@ def _log(s: dict, role: str, text: str):
 
 # ---------------------------------------------------------------- main entry
 
-def handle(key: str, channel: str, text: str, sender_mask: str = "") -> dict:
-    """Returns {"reply": str, "done": bool, "debug": {...}}"""
+def handle(sender: str, channel: str, text: str, sender_mask: str = "") -> dict:
+    """sender = the phone number (or simulator id). Returns {"reply", "done", "debug"}."""
     text = (text or "").strip()
+    key = crypto.sender_hash(sender)
     with _lock:
         _gc()
         s = _sessions.get(key)
 
         if not s:
-            s = _new_session(key, channel, sender_mask)
+            s = _new_session(key, channel, sender, sender_mask)
             if text:
                 _log(s, "user", text)
             _log(s, "line", texts.WELCOME)
@@ -106,11 +97,13 @@ def handle(key: str, channel: str, text: str, sender_mask: str = "") -> dict:
     return out
 
 
-def _new_session(key, channel, sender_mask):
+def _new_session(key, channel, sender, sender_mask):
     s = {"stage": "safety", "lang": "en", "mode": "unknown", "status": "active", "channel": channel,
          "fields": tx.empty_fields(), "history": [], "updated": time.time(), "last": "",
          "skipped": [], "asked": None, "asked_needs": False,
-         "conv": {"id": secrets.token_hex(4), "started_at": _now(), "sender_mask": sender_mask or "unknown",
+         "conv": {"id": secrets.token_hex(4), "started_at": _now(),
+                  "sender_mask": sender_mask or crypto.mask(sender),
+                  "sender_enc": crypto.encrypt(sender), "sender_hash": key,   # number stored encrypted only
                   "messages": [], "report_ref": ""}}
     _sessions[key] = s
     return s
@@ -124,7 +117,9 @@ def _turn(s: dict, channel: str, text: str) -> dict:
     except Exception as e:  # no AI reachable: keyword backup keeps the line working
         r = ai.keyword_extract(stage, text, s["fields"])
         r["error"] = str(e)[:200]
-    s["lang"] = r["lang"] or s["lang"]
+    # Language: follow the person, but don't flip on a one-word "ok"/"ja" once we know it.
+    if r["lang"] and (not s.get("lang_known") or len(text.split()) >= 3):
+        s["lang"], s["lang_known"] = r["lang"], True
     s["fields"] = f = r["fields"]
 
     # Story or questions? Decided by what they write, not by a menu.
@@ -243,6 +238,7 @@ def _save_report(s: dict) -> str:
     ref = _ref()
     db.insert({
         **f, "ref": ref, "created_at": date.today().isoformat(), "channel": s["channel"], "lang": s["lang"],
+        "sender_enc": s["conv"]["sender_enc"], "sender_hash": s["conv"]["sender_hash"],
         "place": ai.canonical(f["place"], db.distinct("place")),
         "theme": ai.canonical(f["other_theme"], db.distinct("theme"), cutoff=0.75) if f["other_barrier"] else "",
     })

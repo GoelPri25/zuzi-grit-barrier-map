@@ -5,7 +5,7 @@ import random
 import secrets
 from datetime import date, timedelta
 
-from app import db
+from app import crypto, db
 from app import taxonomy as tx
 
 random.seed(7)
@@ -69,6 +69,7 @@ def main():
     db.clear()
     today = date.today()
     keys, weights = list(PATTERNS), [PATTERNS[k][0] for k in PATTERNS]
+    phones = [f"+3161{random.randint(1000000, 9999999)}" for _ in range(280)]  # fake numbers, some reused
     for i in range(320):
         service, area = random.choices(keys, weights)[0]
         _, bw, p_fail, staff = PATTERNS[(service, area)]
@@ -100,6 +101,8 @@ def main():
             "barriers": barriers, "other_barrier": other_barrier, "theme": theme, "outcome": outcome,
             "needs": random.sample(NEEDS[:-1], k=random.choice([0, 1, 1, 2])),
             "summary": sentence(service, barriers, outcome),
+            **({"sender_enc": crypto.encrypt(ph), "sender_hash": crypto.sender_hash(ph)}
+               for ph in [random.choice(phones)]).__next__(),
         })
     print("Seeded", len(db.all_reports()), "fake reports")
 

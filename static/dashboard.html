@@ -3,258 +3,530 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Barrier Map</title>
+<title>GRIT Barrier Map</title>
 <style>
-  :root { --bg:#f5f6f8; --card:#fff; --ink:#1c2330; --muted:#677385; --line:#e2e6ec; --accent:#2f6f5e;
-          --bad:#b5443b; --warn:#d9822b; --ok:#3c8d6a; --cool:#eef2f6; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#14181e; --card:#1c222b; --ink:#e6e9ee; --muted:#98a3b3; --line:#2c343f; --cool:#232a34; --accent:#6cc0a3; } }
+  /* ---------- tokens (light / dark) ---------- */
+  :root {
+    color-scheme: light;
+    --page:#f6f7f9; --surface:#ffffff; --surface-2:#f1f3f6; --ink:#191919; --ink-2:#5f6672; --ink-3:#8a919c;
+    --line:#e7e7e7; --axis:#c2c2c2; --ring:rgba(11,11,11,.10);
+    --accent:#1b64be; --accent-ink:#ffffff; --accent-soft:#e6effb;
+    /* sequential blue ramp (magnitude) */
+    --s100:#cce3fd; --s200:#9dc8f7; --s300:#6aabf1; --s400:#338ced; --s500:#2370cd; --s600:#1757ac; --s700:#0e3d7e;
+    --series:#257de0;
+    /* status (always with icon + label) */
+    --good:#0aac23; --warning:#fbb315; --serious:#f18a59; --critical:#dc3c3d; --good-ink:#006c10;
+    --shadow:0 1px 2px rgba(16,24,40,.04), 0 1px 3px rgba(16,24,40,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --page:#0b0b0b; --surface:#191919; --surface-2:#222326; --ink:#efefef; --ink-2:#a3a8b0; --ink-3:#7d838c;
+      --line:#303030; --axis:#474747; --ring:rgba(255,255,255,.10);
+      --accent:#519ced; --accent-ink:#0b0b0b; --accent-soft:#1c2a3c; --series:#338ced; --good-ink:#53c556;
+      --shadow:none;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page:#0b0b0b; --surface:#191919; --surface-2:#222326; --ink:#efefef; --ink-2:#a3a8b0; --ink-3:#7d838c;
+    --line:#303030; --axis:#474747; --ring:rgba(255,255,255,.10);
+    --accent:#519ced; --accent-ink:#0b0b0b; --accent-soft:#1c2a3c; --series:#338ced; --good-ink:#53c556; --shadow:none;
+  }
+
   * { box-sizing:border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--ink); }
-  header { padding:18px 24px 6px; display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:10px; }
-  h1 { margin:0; font-size:22px; } .sub { color:var(--muted); font-size:13px; margin-top:3px; }
-  .filters { display:flex; gap:8px; flex-wrap:wrap; padding:8px 24px 14px; position:sticky; top:0; background:var(--bg); z-index:2; border-bottom:1px solid var(--line); }
-  select, .btn { font:inherit; font-size:13px; padding:6px 10px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink); }
-  .btn { cursor:pointer; text-decoration:none; } .btn.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
-  main { padding:16px 24px 40px; display:grid; grid-template-columns:repeat(12, 1fr); gap:16px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; min-width:0; }
-  .card h2 { font-size:15px; margin:0 0 2px; } .card .hint { color:var(--muted); font-size:12px; margin:0 0 12px; }
-  .s12{grid-column:span 12} .s8{grid-column:span 8} .s7{grid-column:span 7} .s6{grid-column:span 6} .s5{grid-column:span 5} .s4{grid-column:span 4} .s3{grid-column:span 3}
-  @media (max-width: 900px){ .s8,.s7,.s6,.s5,.s4{grid-column:span 12} .s3{grid-column:span 6} main,header,.filters{padding-left:16px;padding-right:16px} }
-  .kpi .v { font-size:30px; font-weight:650; } .kpi .l { color:var(--muted); font-size:12px; }
-  table { width:100%; border-collapse:collapse; font-size:13px; }
-  th, td { text-align:left; padding:6px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { color:var(--muted); font-weight:500; font-size:12px; }
-  .heat td.c { text-align:center; font-weight:600; cursor:pointer; border:2px solid var(--card); border-radius:6px; min-width:58px; }
-  .heat td.c small { display:block; font-weight:400; font-size:10px; opacity:.8; }
-  .heat-wrap { overflow-x:auto; }
-  .bar { display:flex; align-items:center; gap:8px; margin:5px 0; font-size:13px; }
-  .bar .name { width:44%; flex:none; } .bar .track { flex:1; background:var(--cool); border-radius:4px; height:12px; }
-  .bar .fill { height:100%; border-radius:4px; background:var(--accent); } .bar .num { width:42px; text-align:right; color:var(--muted); font-variant-numeric:tabular-nums; }
-  .hot { border-left:4px solid var(--bad); padding:8px 12px; margin:0 0 10px; background:var(--cool); border-radius:0 8px 8px 0; }
-  .hot b { font-size:14px; } .hot .meta { color:var(--muted); font-size:12px; margin-top:2px; }
-  .cluster { padding:9px 0; border-bottom:1px solid var(--line); font-size:13px; }
-  .cluster .ex { color:var(--muted); font-size:12px; margin-top:3px; }
-  .tag { display:inline-block; font-size:11px; padding:1px 7px; border-radius:99px; background:var(--cool); margin:1px; }
-  .tag.bad { background:#b5443b22; color:var(--bad); }
-  ul.find { margin:0; padding-left:18px; } ul.find li { margin:0 0 8px; font-size:14px; line-height:1.4; }
-  .count { font-variant-numeric:tabular-nums; font-weight:600; }
-  .empty { color:var(--muted); font-size:13px; }
-  svg text { fill: var(--muted); font-size:10px; }
-  .privacy { font-size:12px; color:var(--muted); }
-  .tabs { display:flex; gap:4px; padding:0 24px; border-bottom:1px solid var(--line); }
-  .tabs button { font:inherit; font-size:14px; padding:10px 14px; border:0; background:none; color:var(--muted); cursor:pointer; border-bottom:2px solid transparent; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--page); color:var(--ink); font-size:14px; }
+  a { color:var(--accent); }
+  button, select, input { font:inherit; color:inherit; }
+
+  /* ---------- top bar ---------- */
+  .top { background:var(--surface); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; }
+  .top-in { max-width:1400px; margin:0 auto; padding:12px 24px 0; }
+  .brand { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .brand h1 { margin:0; font-size:19px; letter-spacing:-.01em; }
+  .brand .sub { color:var(--ink-2); font-size:13px; margin-top:2px; }
+  .live-dot { display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--ink-2); }
+  .live-dot i { width:8px; height:8px; border-radius:50%; background:var(--good); box-shadow:0 0 0 0 rgba(10,172,35,.5); animation:pulse 2s infinite; }
+  @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(10,172,35,.45)} 70%{box-shadow:0 0 0 8px rgba(10,172,35,0)} 100%{box-shadow:0 0 0 0 rgba(10,172,35,0)} }
+  @media (prefers-reduced-motion: reduce){ .live-dot i { animation:none; } }
+  .actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .btn { display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border-radius:8px; border:1px solid var(--line); background:var(--surface); color:var(--ink); text-decoration:none; cursor:pointer; font-size:13px; }
+  .btn:hover { background:var(--surface-2); }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+  .tabs { display:flex; gap:2px; margin-top:10px; overflow-x:auto; }
+  .tabs button { border:0; background:none; padding:10px 14px; cursor:pointer; color:var(--ink-2); border-bottom:2px solid transparent; white-space:nowrap; font-size:14px; }
   .tabs button.on { color:var(--ink); border-bottom-color:var(--accent); font-weight:600; }
-  .badge { display:inline-block; min-width:18px; padding:0 6px; border-radius:99px; background:var(--bad); color:#fff; font-size:11px; margin-left:4px; }
-  .live { display:grid; grid-template-columns: 340px 1fr; gap:16px; padding:16px 24px 40px; }
-  @media (max-width: 900px){ .live { grid-template-columns:1fr; padding:16px; } .tabs{padding:0 16px} }
-  .clist { max-height: calc(100vh - 170px); overflow-y:auto; padding:0; }
-  .citem { padding:10px 14px; border-bottom:1px solid var(--line); cursor:pointer; }
-  .citem:hover, .citem.sel { background:var(--cool); }
-  .citem .top { display:flex; justify-content:space-between; font-size:13px; gap:8px; }
-  .citem .pv { color:var(--muted); font-size:12px; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .st { font-size:11px; padding:1px 7px; border-radius:99px; background:var(--cool); white-space:nowrap; }
-  .st.active { background:#2f6f5e22; color:var(--accent); } .st.confirming { background:#d9822b22; color:var(--warn); }
-  .st.saved { background:#3c8d6a; color:#fff; } .st.stopped, .st.unsafe, .st.expired { color:var(--muted); }
-  .chat { display:flex; flex-direction:column; gap:8px; max-height: calc(100vh - 260px); overflow-y:auto; padding:4px; }
-  .b { max-width:78%; padding:8px 11px; border-radius:12px; font-size:14px; line-height:1.4; white-space:pre-wrap; }
-  .b.user { background:var(--cool); align-self:flex-start; border-bottom-left-radius:3px; }
-  .b.line { background:var(--accent); color:#fff; align-self:flex-end; border-bottom-right-radius:3px; }
-  .b small { display:block; font-size:10px; opacity:.7; margin-top:3px; }
-  .detail { display:grid; grid-template-columns: 1fr 300px; gap:16px; }
-  @media (max-width: 1100px){ .detail { grid-template-columns:1fr; } }
-  .kv td:first-child { color:var(--muted); width:40%; }
-  .toast { position:fixed; right:16px; bottom:16px; background:var(--accent); color:#fff; padding:10px 14px; border-radius:10px; font-size:14px; box-shadow:0 6px 20px #0003; display:none; z-index:9; }
+  .count-badge { display:inline-block; min-width:18px; padding:0 6px; margin-left:4px; border-radius:99px; background:var(--accent); color:var(--accent-ink); font-size:11px; line-height:18px; text-align:center; }
+
+  .wrap { max-width:1400px; margin:0 auto; padding:18px 24px 48px; }
+  @media (max-width: 700px){ .top-in, .wrap { padding-left:16px; padding-right:16px; } }
+
+  /* ---------- filters ---------- */
+  .filters { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:16px; }
+  .filters select { padding:7px 10px; border-radius:8px; border:1px solid var(--line); background:var(--surface); min-width:140px; }
+  .filters .note { color:var(--ink-3); font-size:12px; margin-left:auto; }
+  .chip { display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:99px; background:var(--accent-soft); color:var(--accent); font-size:12px; }
+
+  /* ---------- grid & cards ---------- */
+  .grid { display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); gap:16px; }
+  .card { background:var(--surface); border:1px solid var(--ring); border-radius:14px; padding:18px; box-shadow:var(--shadow); min-width:0; }
+  .card h2 { font-size:15px; margin:0; letter-spacing:-.005em; }
+  .card .desc { color:var(--ink-2); font-size:12.5px; margin:4px 0 14px; line-height:1.45; }
+  .card-h { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; }
+  .c12{grid-column:span 12} .c8{grid-column:span 8} .c7{grid-column:span 7} .c6{grid-column:span 6} .c5{grid-column:span 5} .c4{grid-column:span 4} .c3{grid-column:span 3}
+  @media (max-width: 1100px){ .c8,.c7,.c5{grid-column:span 12} .c6,.c4{grid-column:span 6} .c3{grid-column:span 6} }
+  @media (max-width: 700px){ .c6,.c4,.c3{grid-column:span 12} }
+
+  /* ---------- KPI tiles ---------- */
+  .kpi .label { color:var(--ink-2); font-size:12.5px; }
+  .kpi .value { font-size:32px; font-weight:650; letter-spacing:-.02em; margin-top:6px; line-height:1.1; }
+  .kpi .foot { color:var(--ink-3); font-size:12px; margin-top:6px; }
+  .kpi .value.sm { font-size:20px; }
+
+  /* ---------- findings ---------- */
+  .findings ol { margin:0; padding-left:20px; } .findings li { margin:0 0 9px; line-height:1.5; }
+  .findings .placeholder { color:var(--ink-2); }
+
+  /* ---------- heatmap ---------- */
+  .heat-scroll { overflow-x:auto; }
+  table.heat { border-collapse:separate; border-spacing:3px; width:100%; min-width:620px; }
+  table.heat th { font-weight:500; color:var(--ink-2); font-size:12px; text-align:left; padding:4px 6px; }
+  table.heat thead th { text-align:center; vertical-align:bottom; font-size:11.5px; line-height:1.2; }
+  table.heat td { height:48px; border-radius:6px; text-align:center; font-size:13px; font-weight:600; cursor:default; position:relative; }
+  table.heat td.v { cursor:pointer; outline-offset:-2px; }
+  table.heat td.v:hover, table.heat td.v:focus { outline:2px solid var(--ink); }
+  table.heat td small { display:block; font-weight:400; font-size:10.5px; opacity:.85; }
+  table.heat td.none { background:transparent; }
+  table.heat td.sup { background:repeating-linear-gradient(135deg, var(--surface-2) 0 6px, transparent 6px 9px); color:var(--ink-3); font-weight:400; font-size:11px; }
+  .legend { display:flex; align-items:center; gap:10px; color:var(--ink-2); font-size:12px; margin-top:12px; flex-wrap:wrap; }
+  .ramp { display:flex; height:10px; width:180px; border-radius:3px; overflow:hidden; }
+  .ramp span { flex:1; }
+  .sw { display:inline-block; width:16px; height:10px; border-radius:2px; vertical-align:middle; }
+
+  /* ---------- bars ---------- */
+  .hbar { display:grid; grid-template-columns: minmax(120px, 42%) 1fr 44px; align-items:center; gap:10px; margin:7px 0; font-size:13px; }
+  .hbar .track { height:12px; background:transparent; position:relative; border-left:1px solid var(--axis); }
+  .hbar .fill { height:100%; background:var(--series); border-radius:0 4px 4px 0; min-width:2px; }
+  .hbar .num { text-align:right; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .hbar[data-tip] { cursor:default; } .hbar:hover .fill { filter:brightness(1.12); }
+
+  /* ---------- hotspots ---------- */
+  .hot { padding:12px 0; border-top:1px solid var(--line); }
+  .hot:first-of-type { border-top:0; padding-top:2px; }
+  .hot .t { display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
+  .hot .t b { font-size:14px; }
+  .hot .what { margin:3px 0 8px; }
+  .cmp { display:grid; grid-template-columns: 92px 1fr 40px; gap:8px; align-items:center; font-size:12px; color:var(--ink-2); margin:3px 0; }
+  .cmp .bar { height:8px; border-radius:0 4px 4px 0; background:var(--series); }
+  .cmp .bar.base { background:var(--axis); }
+  .cmp span:last-child { text-align:right; font-variant-numeric:tabular-nums; color:var(--ink); }
+  .sev { display:inline-flex; align-items:center; gap:4px; font-size:11.5px; padding:2px 8px; border-radius:99px; white-space:nowrap; }
+  .sev.critical { background:color-mix(in srgb, var(--critical) 14%, transparent); color:var(--critical); }
+  .sev.serious { background:color-mix(in srgb, var(--serious) 18%, transparent); color:var(--ink); }
+
+  /* ---------- clusters ---------- */
+  .cl { display:grid; grid-template-columns: 44px 1fr; gap:10px; padding:10px 0; border-top:1px solid var(--line); }
+  .cl:first-of-type { border-top:0; padding-top:2px; }
+  .cl .n { font-size:18px; font-weight:650; text-align:right; }
+  .cl .ex { color:var(--ink-2); font-size:12.5px; margin-top:3px; font-style:italic; }
+  .tag { display:inline-block; font-size:11.5px; padding:1px 8px; border-radius:99px; background:var(--surface-2); color:var(--ink-2); margin:2px 2px 0 0; }
+  .newtag { background:var(--accent-soft); color:var(--accent); }
+
+  /* ---------- small charts (svg) ---------- */
+  svg.chart { width:100%; height:auto; display:block; overflow:visible; }
+  svg.chart text { fill:var(--ink-2); font-size:11px; }
+  svg.chart .grid { stroke:var(--line); stroke-width:1; }
+  svg.chart .base { stroke:var(--axis); stroke-width:1; }
+  svg.chart .bar { fill:var(--series); }
+  svg.chart .bar:hover { filter:brightness(1.15); }
+  svg.chart .ln { fill:none; stroke:var(--series); stroke-width:2; stroke-linejoin:round; stroke-linecap:round; }
+  svg.chart .dot { fill:var(--series); stroke:var(--surface); stroke-width:2; }
+  svg.chart .hit { fill:transparent; cursor:default; }
+
+  /* ---------- tables ---------- */
+  table.t { width:100%; border-collapse:collapse; font-size:13px; }
+  table.t th { text-align:left; color:var(--ink-2); font-weight:500; font-size:12px; padding:8px; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--surface); }
+  table.t td { padding:9px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  table.t tr:hover td { background:var(--surface-2); }
+  .scroll { overflow:auto; max-height:640px; }
+  .out { display:inline-flex; align-items:center; gap:5px; white-space:nowrap; }
+  .out i { width:8px; height:8px; border-radius:50%; display:inline-block; }
+
+  /* ---------- live ---------- */
+  .live { display:grid; grid-template-columns: 360px minmax(0,1fr); gap:16px; }
+  @media (max-width: 950px){ .live { grid-template-columns:1fr; } }
+  .clist { padding:0; overflow:hidden; display:flex; flex-direction:column; max-height: calc(100vh - 170px); }
+  .clist-h { padding:14px 16px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; }
+  .clist-b { overflow-y:auto; }
+  .ci { padding:12px 16px; border-bottom:1px solid var(--line); cursor:pointer; border-left:3px solid transparent; }
+  .ci:hover { background:var(--surface-2); } .ci.sel { background:var(--accent-soft); border-left-color:var(--accent); }
+  .ci .r1, .ci .r2 { display:flex; justify-content:space-between; gap:8px; align-items:center; }
+  .ci .r2 { color:var(--ink-3); font-size:12px; margin-top:3px; }
+  .ci .pv { color:var(--ink-2); font-size:12.5px; margin-top:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .st { font-size:11px; padding:2px 8px; border-radius:99px; white-space:nowrap; display:inline-flex; align-items:center; gap:4px; }
+  .st.active { background:var(--accent-soft); color:var(--accent); }
+  .st.confirming { background:color-mix(in srgb, var(--warning) 22%, transparent); color:var(--ink); }
+  .st.saved { background:color-mix(in srgb, var(--good) 16%, transparent); color:var(--good-ink); }
+  .st.stopped, .st.unsafe, .st.expired { background:var(--surface-2); color:var(--ink-2); }
+  .conv { display:grid; grid-template-columns: minmax(0,1fr) 320px; gap:18px; }
+  @media (max-width: 1200px){ .conv { grid-template-columns:1fr; } }
+  .chat { display:flex; flex-direction:column; gap:10px; max-height: calc(100vh - 300px); min-height:240px; overflow-y:auto; padding:6px 2px; }
+  .b { max-width:80%; padding:9px 12px; border-radius:14px; line-height:1.45; white-space:pre-wrap; word-wrap:break-word; }
+  .b.user { background:var(--surface-2); align-self:flex-start; border-bottom-left-radius:4px; }
+  .b.line { background:var(--accent); color:var(--accent-ink); align-self:flex-end; border-bottom-right-radius:4px; }
+  .b .meta { display:block; font-size:10.5px; opacity:.7; margin-top:4px; }
+  .kv { width:100%; border-collapse:collapse; font-size:13px; }
+  .kv td { padding:7px 4px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .kv td:first-child { color:var(--ink-2); width:38%; }
+  .privacy { display:flex; gap:8px; align-items:flex-start; background:var(--surface-2); border-radius:10px; padding:10px 12px; color:var(--ink-2); font-size:12px; line-height:1.45; margin-top:14px; }
+  .empty { color:var(--ink-2); padding:28px; text-align:center; }
+
+  /* ---------- tooltip & toast ---------- */
+  #tip { position:fixed; pointer-events:none; z-index:20; background:var(--surface); color:var(--ink); border:1px solid var(--ring); box-shadow:0 6px 24px rgba(0,0,0,.14); border-radius:10px; padding:9px 11px; font-size:12.5px; max-width:280px; display:none; }
+  #tip .v { font-size:16px; font-weight:650; } #tip .l { color:var(--ink-2); margin-top:2px; }
+  #toast { position:fixed; right:18px; bottom:18px; background:var(--ink); color:var(--surface); padding:11px 15px; border-radius:10px; font-size:13.5px; display:none; z-index:20; box-shadow:0 8px 30px rgba(0,0,0,.2); }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  [hidden] { display:none !important; }
 </style>
 </head>
 <body>
-<header>
-  <div>
-    <h1>Barrier Map</h1>
-    <div class="sub">Where survivors in the Netherlands are let down when they seek help: from anonymous texts and calls.</div>
+<header class="top"><div class="top-in">
+  <div class="brand">
+    <div>
+      <h1>GRIT · Barrier Map</h1>
+      <div class="sub">Where survivors in the Netherlands are let down when they seek help: from anonymous texts</div>
+    </div>
+    <div class="actions">
+      <span class="live-dot" title="This page updates by itself"><i></i>Live</span>
+      <a class="btn" href="/phone" target="_blank">Phone simulator ↗</a>
+      <button class="btn" id="theme" title="Switch light/dark">◐</button>
+    </div>
   </div>
-  <div style="display:flex;gap:8px"><a class="btn" href="/phone" target="_blank">Open phone simulator</a><a class="btn" id="csv" href="/api/export.csv">Export CSV</a></div>
-</header>
-<nav class="tabs"><button id="t-live" class="on">Live conversations <span class="badge" id="nactive" hidden>0</span></button><button id="t-pat">Patterns</button></nav>
-<section id="tab-live">
-  <div class="live">
-    <div class="card clist" id="clist"><div class="empty" style="padding:14px">No conversations yet. Text the line, or use the phone simulator.</div></div>
-    <div class="card" id="cdetail"><p class="empty">Select a conversation. New messages appear here automatically.</p></div>
-  </div>
-</section>
-<section id="tab-pat" hidden>
-<div class="filters">
-  <select id="f-area"><option value="">All cities</option></select>
-  <select id="f-service"><option value="">All services</option></select>
-  <select id="f-barrier"><option value="">All barriers</option></select>
-  <select id="f-days"><option value="0">All time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select>
-  <button class="btn" id="reset">Reset</button>
-  <span class="privacy" id="priv"></span>
-</div>
-<main id="main"><div class="card s12 empty">Loading…</div></main>
-</section>
-<div class="toast" id="toast"></div>
+  <nav class="tabs" role="tablist">
+    <button data-tab="live" class="on">Live conversations<span class="count-badge" id="nactive" hidden>0</span></button>
+    <button data-tab="pat">Patterns</button>
+    <button data-tab="rep">Reports</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <!-- ================= LIVE ================= -->
+  <section id="tab-live">
+    <div class="live">
+      <div class="card clist">
+        <div class="clist-h"><h2>Conversations</h2><span class="desc" style="margin:0" id="ccount"></span></div>
+        <div class="clist-b" id="clist"><div class="empty">No conversations yet.<br>Text the line, or open the phone simulator.</div></div>
+      </div>
+      <div class="card" id="cdetail"><div class="empty">Select a conversation. New messages appear here automatically.</div></div>
+    </div>
+  </section>
+
+  <!-- ================= PATTERNS ================= -->
+  <section id="tab-pat" hidden>
+    <div class="filters" id="filters">
+      <select id="f-area" aria-label="City"><option value="">All cities</option></select>
+      <select id="f-service" aria-label="Service"><option value="">All services</option></select>
+      <select id="f-barrier" aria-label="Barrier"><option value="">All barriers</option></select>
+      <select id="f-days" aria-label="Period"><option value="0">All time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select>
+      <button class="btn" id="reset">Reset</button>
+      <span class="note" id="privnote"></span>
+    </div>
+    <div class="grid" id="pat"></div>
+  </section>
+
+  <!-- ================= REPORTS ================= -->
+  <section id="tab-rep" hidden>
+    <div class="card">
+      <div class="card-h">
+        <div><h2>All reports</h2><p class="desc">Anonymous, structured reports. No names, phone numbers or abuse details. Uses the filters from the Patterns tab.</p></div>
+        <a class="btn" id="csv" href="/api/export.csv">Download CSV</a>
+      </div>
+      <div class="scroll" id="rtable"></div>
+    </div>
+  </section>
+</main>
+
+<div id="tip" role="tooltip"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const $ = s => document.querySelector(s);
-let META = {}, ST = {};
-const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const svc = k => (META.services||{})[k] || k, bar = k => (META.barriers||{})[k] || k, out = k => (META.outcomes||{})[k] || k;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let META = {}, ST = {}, TAB = "live", SEL = null, LASTV = -1, LASTN = null;
+const svc = k => ((META.services||{})[k] || k || "—").replace(/ \(.*\)/, "");
+const bar = k => (META.barriers||{})[k] || k;
+const outc = k => (META.outcomes||{})[k] || k;
+const FAIL = new Set(["no_help","gave_up"]);
+const LANG = {nl:"Dutch",en:"English",ar:"Arabic",uk:"Ukrainian",tr:"Turkish",fa:"Persian",ti:"Tigrinya",so:"Somali"};
 
-function params(){ const p = new URLSearchParams();
-  [["area","#f-area"],["service","#f-service"],["barrier","#f-barrier"],["days","#f-days"]].forEach(([k,s]) => { if($(s).value && $(s).value!=="0") p.set(k,$(s).value); });
-  return p; }
+// ---------------------------------------------------------------- theme
+$("#theme").onclick = () => {
+  const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("theme", r.dataset.theme); } catch {}
+};
+try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
 
+// ---------------------------------------------------------------- tooltip (textContent only)
+const tip = $("#tip");
+function showTip(e, value, label){
+  tip.replaceChildren();
+  const v = document.createElement("div"); v.className = "v"; v.textContent = value;
+  const l = document.createElement("div"); l.className = "l"; l.textContent = label;
+  tip.append(v, l); tip.style.display = "block"; moveTip(e);
+}
+function moveTip(e){ const x = Math.min(innerWidth - tip.offsetWidth - 12, e.clientX + 14), y = Math.min(innerHeight - tip.offsetHeight - 12, e.clientY + 14); tip.style.left = x+"px"; tip.style.top = y+"px"; }
+function hideTip(){ tip.style.display = "none"; }
+function bindTips(root){
+  root.querySelectorAll("[data-tv]").forEach(el => {
+    el.addEventListener("pointermove", e => showTip(e, el.dataset.tv, el.dataset.tl));
+    el.addEventListener("pointerleave", hideTip);
+    el.addEventListener("focus", () => { const r = el.getBoundingClientRect(); showTip({clientX:r.right, clientY:r.top}, el.dataset.tv, el.dataset.tl); });
+    el.addEventListener("blur", hideTip);
+  });
+}
+
+// ---------------------------------------------------------------- tabs
+$$(".tabs button").forEach(b => b.onclick = () => setTab(b.dataset.tab));
+function setTab(t){
+  TAB = t; history.replaceState(null, "", "#" + t);
+  $$(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
+  ["live","pat","rep"].forEach(x => $("#tab-"+x).hidden = x !== t);
+  refresh();
+}
+function refresh(){ return TAB === "live" ? loadLive() : TAB === "pat" ? loadPatterns() : loadReports(); }
+
+// ---------------------------------------------------------------- filters
+function params(){
+  const p = new URLSearchParams();
+  [["area","#f-area"],["service","#f-service"],["barrier","#f-barrier"],["days","#f-days"]].forEach(([k,s]) => { const v = $(s).value; if (v && v !== "0") p.set(k, v); });
+  return p;
+}
 async function init(){
   META = await (await fetch("/api/meta")).json();
-  META.areas.forEach(a => $("#f-area").insertAdjacentHTML("beforeend", `<option>${a}</option>`));
-  Object.entries(META.services).filter(([k])=>k!=="unknown").forEach(([k,v]) => $("#f-service").insertAdjacentHTML("beforeend", `<option value="${k}">${v}</option>`));
-  Object.entries(META.barriers).forEach(([k,v]) => $("#f-barrier").insertAdjacentHTML("beforeend", `<option value="${k}">${v}</option>`));
-  $("#priv").textContent = `🔒 Groups with fewer than ${META.min_cell} reports are hidden. No names or phone numbers are stored.`;
-  ["#f-area","#f-service","#f-barrier","#f-days"].forEach(s => $(s).onchange = load);
-  $("#reset").onclick = () => { ["#f-area","#f-service","#f-barrier"].forEach(s=>$(s).value=""); $("#f-days").value="0"; load(); };
-  load();
+  META.areas.forEach(a => $("#f-area").add(new Option(a, a)));
+  Object.entries(META.services).filter(([k]) => k !== "unknown").forEach(([k,v]) => $("#f-service").add(new Option(v, k)));
+  Object.entries(META.barriers).forEach(([k,v]) => $("#f-barrier").add(new Option(v, k)));
+  $("#privnote").textContent = `🔒 Groups under ${META.min_cell} reports are hidden`;
+  ["#f-area","#f-service","#f-barrier","#f-days"].forEach(s => $(s).onchange = refresh);
+  $("#reset").onclick = () => { ["#f-area","#f-service","#f-barrier"].forEach(s => $(s).value = ""); $("#f-days").value = "0"; refresh(); };
+  const h = location.hash.slice(1); if (["live","pat","rep"].includes(h)) setTab(h); else refresh();
+  poll();
 }
 
-async function load(){
-  const p = params(); $("#csv").href = "/api/export.csv?" + p;
-  ST = await (await fetch("/api/stats?" + p)).json();
-  render();
+// ================================================================= PATTERNS
+async function loadPatterns(){
+  ST = await (await fetch("/api/stats?" + params())).json();
+  renderPatterns();
 }
 
-function heatColor(p){ // green → amber → red by failure %
-  const t = Math.min(1, p/80); const h = 140 - 135*t; return `hsl(${h} 55% ${46 + (1-t)*10}%)`;
+function seq(p){ // sequential blue ramp for % (0..100); returns [bg, ink]
+  const steps = ["--s100","--s200","--s300","--s400","--s500","--s600","--s700"];
+  const i = Math.min(6, Math.floor(p / 100 * 7));
+  return [`var(${steps[i]})`, i >= 3 ? "#ffffff" : "#0b0b0b"];
 }
 
-function render(){
-  const s = ST;
-  if(!s.n){ $("#main").innerHTML = `<div class="card s12 empty">No reports match these filters.</div>`; return; }
-  const top = s.barriers[0];
-  const kpis = `
-    <div class="card s3 kpi"><div class="v">${s.n}</div><div class="l">reports</div></div>
-    <div class="card s3 kpi"><div class="v" style="color:var(--bad)">${s.fail_pct}%</div><div class="l">got no help or gave up</div></div>
-    <div class="card s3 kpi"><div class="v">${top ? top.pct+"%" : "—"}</div><div class="l">top barrier: ${top ? esc(top.label) : "—"}</div></div>
-    <div class="card s3 kpi"><div class="v">${s.hotspots.length}</div><div class="l">hotspots flagged</div></div>`;
+function renderPatterns(){
+  const s = ST, el = $("#pat");
+  if (!s.n){ el.innerHTML = `<div class="card c12 empty">No reports match these filters.</div>`; return; }
+  const topB = s.barriers.filter(b => b.key !== "other")[0];
+  const html = [];
 
-  const findings = `<div class="card s12"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-      <div><h2>Key findings</h2><p class="hint" style="margin:0">Written by AI from the aggregated numbers only. Never from individual messages.</p></div>
-      <button class="btn primary" id="gen">Generate findings</button></div><div id="findings" style="margin-top:12px" class="empty">Press “Generate findings” for a plain-language summary an advocate can quote.</div></div>`;
+  // KPI tiles
+  html.push(`
+    <div class="card c3 kpi"><div class="label">Reports</div><div class="value">${s.n}</div><div class="foot">${s.areas} cities · ${s.services.filter(x=>x!=="unknown").length} services</div></div>
+    <div class="card c3 kpi"><div class="label">Got no help or gave up</div><div class="value">${s.fail_pct}%</div><div class="foot">of all reports in this selection</div></div>
+    <div class="card c3 kpi"><div class="label">Most reported barrier</div><div class="value sm">${esc(topB ? topB.label : "—")}</div><div class="foot">${topB ? topB.pct + "% of reports" : ""}</div></div>
+    <div class="card c3 kpi"><div class="label">Hotspots flagged</div><div class="value">${s.hotspots.length}</div><div class="foot">service + city clearly worse than elsewhere</div></div>`);
 
-  // heatmap
-  const heat = `<div class="card s7"><h2>Where help fails: city × service</h2><p class="hint">% who got no help or gave up. Click a cell to filter. Grey = fewer than ${s.min_cell} reports (hidden).</p>
-    <div class="heat-wrap"><table class="heat"><tr><th></th>${s.services.filter(x=>x!=="unknown").map(x=>`<th style="font-size:11px">${esc(svc(x).split(" (")[0].split(" /")[0])}</th>`).join("")}</tr>
-    ${s.heatmap.map(r => `<tr><th>${esc(r.area)}</th>${r.cells.filter(c=>c.service!=="unknown").map(c =>
-      c.n===0 ? `<td></td>` :
-      c.suppressed ? `<td class="c" style="background:var(--cool);color:var(--muted)" title="Too few reports to show">&lt;${s.min_cell}</td>` :
-      `<td class="c" data-a="${esc(r.area)}" data-s="${c.service}" style="background:${heatColor(c.fail_pct)};color:#fff" title="${c.n} reports · top barrier: ${esc(bar(c.top_barrier))}">${c.fail_pct}%<small>n=${c.n}</small></td>`
-    ).join("")}</tr>`).join("")}</table></div></div>`;
+  // Findings
+  html.push(`<div class="card c12 findings"><div class="card-h"><div><h2>Key findings</h2>
+      <p class="desc" style="margin-bottom:0">Plain-language summary for advocacy. Written by AI from the aggregated numbers only, never from individual messages.</p></div>
+      <button class="btn primary" id="gen">✦ Generate findings</button></div>
+      <div id="findings" style="margin-top:14px"><p class="placeholder">Press “Generate findings” for 4–6 points an advocate can quote.</p></div></div>`);
 
-  const barriers = `<div class="card s5"><h2>Barriers reported</h2><p class="hint">% of reports mentioning each (a report can have several).</p>
-    ${s.barriers.map(b => `<div class="bar"><span class="name">${esc(b.label)}</span><span class="track"><span class="fill" style="display:block;width:${b.pct}%"></span></span><span class="num">${b.pct}%</span></div>`).join("")}</div>`;
+  // Heatmap
+  const svcs = s.services.filter(x => x !== "unknown");
+  html.push(`<div class="card c8"><h2>Where help fails: city × service</h2>
+    <p class="desc">Share of reports where the person got no help or gave up. Darker = worse. Click a cell to drill in. Hatched = fewer than ${s.min_cell} reports, hidden to protect identities.</p>
+    <div class="heat-scroll"><table class="heat"><thead><tr><th></th>${svcs.map(x => `<th>${esc(svc(x))}</th>`).join("")}</tr></thead><tbody>
+    ${s.heatmap.map(r => `<tr><th scope="row">${esc(r.area)}</th>${r.cells.filter(c => c.service !== "unknown").map(c => {
+      if (!c.n) return `<td class="none"></td>`;
+      if (c.suppressed) return `<td class="sup" data-tv="Hidden" data-tl="${esc(svc(c.service))} · ${esc(r.area)}: fewer than ${s.min_cell} reports">&lt;${s.min_cell}</td>`;
+      const [bg, ink] = seq(c.fail_pct);
+      return `<td class="v" tabindex="0" data-a="${esc(r.area)}" data-s="${c.service}" style="background:${bg};color:${ink}"
+        data-tv="${c.fail_pct}% no help or gave up" data-tl="${esc(svc(c.service))} · ${esc(r.area)} · ${c.n} reports · top barrier: ${esc(bar(c.top_barrier))}">${c.fail_pct}%<small>n=${c.n}</small></td>`;
+    }).join("")}</tr>`).join("")}
+    </tbody></table></div>
+    <div class="legend"><span>0%</span><span class="ramp">${["--s100","--s200","--s300","--s400","--s500","--s600","--s700"].map(v => `<span style="background:var(${v})"></span>`).join("")}</span><span>100% no help / gave up</span>
+      <span style="margin-left:12px"><span class="sw" style="background:repeating-linear-gradient(135deg, var(--surface-2) 0 4px, transparent 4px 6px);border:1px solid var(--line)"></span> hidden (&lt;${s.min_cell})</span></div></div>`);
 
-  const hotspots = `<div class="card s6"><h2>Hotspots</h2><p class="hint">Service + city clearly worse than everywhere else (z ≥ 2, at least ${s.min_cell} reports).</p>
-    ${s.hotspots.length ? s.hotspots.map(h => `<div class="hot"><b>${esc(svc(h.service))} · ${esc(h.area)}</b>
-      <div>${h.pct}% ${esc(h.label.toLowerCase())} <span class="meta">vs ${h.baseline_pct}% overall</span></div>
-      <div class="meta">${h.count} of ${h.n} reports · z = ${h.z}</div></div>`).join("") : `<p class="empty">No hotspots for this selection.</p>`}</div>`;
+  // Barriers
+  html.push(`<div class="card c4"><h2>Barriers reported</h2><p class="desc">% of reports mentioning each barrier. One report can name several.</p>
+    ${s.barriers.map(b => `<div class="hbar" data-tv="${b.pct}%" data-tl="${esc(b.label)} · ${b.count} reports"><span>${esc(b.label)}</span>
+      <span class="track"><span class="fill" style="display:block;width:${b.pct}%"></span></span><span class="num">${b.pct}%</span></div>`).join("")}</div>`);
 
-  const clusters = `<div class="card s6"><h2>Similar complaints</h2><p class="hint">Reports about the same place and the same problem, grouped automatically.</p>
-    ${s.clusters.length ? s.clusters.map(c => `<div class="cluster"><span class="count">${c.count}×</span> <b>${esc(bar(c.barrier))}</b> at ${esc(c.where)}
-      <span class="tag ${c.fail_pct>=50?"bad":""}">${c.fail_pct}% no help / gave up</span>
-      ${c.examples.length ? `<div class="ex">e.g. “${esc(c.examples[0])}”</div>` : ""}</div>`).join("") : `<p class="empty">No groups large enough yet.</p>`}
-    ${s.themes.length ? `<h2 style="margin-top:16px">New issues not on our list</h2><p class="hint">AI groups “other” answers into themes. These may need a new category.</p>
-      ${s.themes.map(t => `<div class="cluster"><span class="count">${t.count}×</span> <b>${esc(t.theme)}</b><div class="ex">${t.examples.map(esc).join(" · ")}</div></div>`).join("")}` : ""}</div>`;
+  // Hotspots
+  html.push(`<div class="card c6"><h2>Hotspots</h2><p class="desc">Places that are clearly worse than everywhere else (statistical test: z ≥ 2, at least ${s.min_cell} reports). These are where advocacy will have most effect.</p>
+    ${s.hotspots.length ? s.hotspots.slice(0, 7).map(h => `<div class="hot">
+      <div class="t"><b>${esc(svc(h.service))} · ${esc(h.area)}</b><span class="sev ${h.z >= 8 ? "critical" : "serious"}">${h.z >= 8 ? "▲▲ Severe" : "▲ Elevated"}</span></div>
+      <div class="what">${esc(h.label)}</div>
+      <div class="cmp"><span>Here</span><span><span class="bar" style="display:block;width:${h.pct}%"></span></span><span>${h.pct}%</span></div>
+      <div class="cmp"><span>Everywhere</span><span><span class="bar base" style="display:block;width:${h.baseline_pct}%"></span></span><span>${h.baseline_pct}%</span></div>
+      <div class="desc" style="margin:6px 0 0">${h.count} of ${h.n} reports · z = ${h.z}</div></div>`).join("") : `<p class="empty">No hotspots in this selection.</p>`}</div>`);
 
-  // trend svg
-  const W = 560, H = 140, max = Math.max(1, ...s.trend.map(w=>w.n)), bw = W / s.trend.length;
-  const trend = `<div class="card s8"><h2>Reports per week</h2><p class="hint">Bars = number of reports · line = % no help or gave up.</p>
-    <svg viewBox="0 0 ${W} ${H+18}" width="100%" role="img" aria-label="weekly reports">
-      ${s.trend.map((w,i) => `<rect x="${i*bw+4}" y="${H - (w.n/max)*(H-10)}" width="${bw-8}" height="${(w.n/max)*(H-10)}" rx="3" fill="var(--accent)" opacity=".55"><title>${w.week}: ${w.n} reports, ${w.fail_pct}% failed</title></rect>
-        <text x="${i*bw+bw/2}" y="${H+13}" text-anchor="middle">${w.week.slice(5)}</text>`).join("")}
-      <polyline fill="none" stroke="var(--bad)" stroke-width="2" points="${s.trend.map((w,i)=>`${i*bw+bw/2},${H - (w.fail_pct/100)*(H-10)}`).join(" ")}"/>
-    </svg></div>`;
+  // Similar complaints + new themes
+  html.push(`<div class="card c6"><h2>Similar complaints</h2><p class="desc">Reports about the same place and the same problem, grouped automatically. A pattern, not a one-off.</p>
+    ${s.clusters.length ? s.clusters.slice(0, 7).map(c => `<div class="cl"><div class="n">${c.count}×</div><div>
+      <b>${esc(bar(c.barrier))}</b> at ${esc(c.where)}
+      <div><span class="tag">${c.fail_pct}% no help / gave up</span></div>
+      ${c.examples[0] ? `<div class="ex">“${esc(c.examples[0])}”</div>` : ""}</div></div>`).join("") : `<p class="empty">No groups large enough yet.</p>`}
+    ${s.themes.length ? `<h2 style="margin-top:18px">New issues not on our list</h2><p class="desc">“Other” answers that the AI grouped into themes. Consider adding them as a category.</p>
+      ${s.themes.map(t => `<div class="cl"><div class="n">${t.count}×</div><div><span class="tag newtag">new</span> <b>${esc(t.theme)}</b><div class="ex">${t.examples.map(esc).join(" · ")}</div></div></div>`).join("")}` : ""}</div>`);
 
-  const staff = `<div class="card s4"><h2>Who people spoke to (failed cases)</h2><p class="hint">Roles only, never names.</p>
-    ${s.staff_fail.length ? s.staff_fail.map(x => `<div class="bar"><span class="name">${esc(x.label)}</span><span class="num">${x.count}</span></div>`).join("") : `<p class="empty">Not enough data.</p>`}
-    <h2 style="margin-top:14px">What people need now</h2>
-    ${s.needs.slice(0,6).map(x => `<div class="bar"><span class="name">${esc(x.label)}</span><span class="track"><span class="fill" style="display:block;width:${x.pct}%"></span></span><span class="num">${x.pct}%</span></div>`).join("")}
-    <h2 style="margin-top:14px">Languages · channels</h2>
-    <div>${s.langs.map(l=>`<span class="tag">${esc(l.key)} ${l.count}</span>`).join("")}</div>
-    <div style="margin-top:4px">${s.channels.map(l=>`<span class="tag">${esc(l.key)} ${l.count}</span>`).join("")}</div></div>`;
+  // Trends: two separate charts (one axis each)
+  html.push(`<div class="card c6"><h2>Reports per week</h2><p class="desc">Last 12 weeks. Hover a bar for the exact number.</p>${barChart(s.trend)}</div>`);
+  html.push(`<div class="card c6"><h2>Got no help or gave up, per week</h2><p class="desc">Share of that week's reports (weeks with no reports are skipped).</p>${lineChart(s.trend)}</div>`);
 
-  const recent = `<div class="card s12"><h2>Latest reports (anonymised)</h2><p class="hint">One-line summaries only. No names, numbers, addresses or abuse details are kept.</p>
-    <div style="overflow-x:auto"><table><tr><th>Month</th><th>Service</th><th>City</th><th>Barriers</th><th>Outcome</th><th>Summary</th><th>Lang</th></tr>
-    ${s.recent.map(r => `<tr><td>${esc(r.week)}</td><td>${esc(svc(r.service))}</td><td>${esc(r.area)}</td><td>${r.barriers.map(b=>`<span class="tag">${esc(bar(b))}</span>`).join("")}</td><td>${esc(out(r.outcome))}</td><td>${esc(r.summary)}</td><td>${esc(r.lang)}</td></tr>`).join("")}
-    </table></div></div>`;
+  // Outcomes / needs / who / languages
+  const hb = (arr, labeler, n) => arr.map(x => `<div class="hbar" data-tv="${x.pct ?? Math.round(100*x.count/n)}%" data-tl="${esc(labeler(x))} · ${x.count} reports"><span>${esc(labeler(x))}</span><span class="track"><span class="fill" style="display:block;width:${x.pct ?? Math.round(100*x.count/n)}%"></span></span><span class="num">${x.pct ?? Math.round(100*x.count/n)}%</span></div>`).join("");
+  html.push(`<div class="card c4"><h2>Outcome</h2><p class="desc">What happened in the end.</p>${hb(s.outcomes, x => x.label, s.n)}</div>`);
+  html.push(`<div class="card c4"><h2>What people need now</h2><p class="desc">Optional question at the end of each conversation.</p>${hb(s.needs.slice(0, 7), x => x.label, s.n)}</div>`);
+  html.push(`<div class="card c4"><h2>Who they spoke to, when it failed</h2><p class="desc">Roles only, never names.</p>
+    ${s.staff_fail.length ? hb(s.staff_fail, x => x.label, s.staff_fail.reduce((a, b) => a + b.count, 0)) : `<p class="empty">Not enough data.</p>`}
+    <h2 style="margin-top:16px">Languages</h2><p class="desc">People wrote in their own language.</p>
+    <div>${s.langs.map(l => `<span class="tag">${esc(LANG[l.key] || l.key)} · ${l.count}</span>`).join("")}</div></div>`);
 
-  $("#main").innerHTML = kpis + findings + heat + barriers + hotspots + clusters + trend + staff + recent;
-  document.querySelectorAll(".heat td.c[data-a]").forEach(td => td.onclick = () => { $("#f-area").value = td.dataset.a; $("#f-service").value = td.dataset.s; load(); });
+  el.innerHTML = html.join("");
+  bindTips(el);
+  el.querySelectorAll("td.v").forEach(td => {
+    const go = () => { $("#f-area").value = td.dataset.a; $("#f-service").value = td.dataset.s; hideTip(); refresh(); };
+    td.onclick = go; td.onkeydown = e => { if (e.key === "Enter") go(); };
+  });
   $("#gen").onclick = genFindings;
 }
 
-async function genFindings(){
-  $("#findings").innerHTML = `<span class="empty">Thinking…</span>`;
-  const d = await (await fetch("/api/insights?" + params())).json();
-  $("#findings").innerHTML = `<ul class="find">${d.findings.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>` +
-    (d.source === "rules" ? `<p class="hint">AI unavailable, so these are rule-based findings.</p>` : "");
+function barChart(weeks){
+  const W = 560, H = 170, P = {l:30, r:6, t:10, b:22}, iw = W - P.l - P.r, ih = H - P.t - P.b;
+  const max = Math.max(4, ...weeks.map(w => w.n)), nice = Math.ceil(max / 4) * 4, bw = iw / weeks.length, gap = 4;
+  const y = v => P.t + ih - v / nice * ih;
+  let g = "";
+  for (let i = 0; i <= 4; i++){ const v = nice * i / 4; g += `<line class="grid" x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${P.l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`; }
+  weeks.forEach((w, i) => {
+    const x = P.l + i * bw + gap/2, h = ih - (y(w.n) - P.t), wd = bw - gap, r = Math.min(4, wd/2, h);
+    if (w.n) g += `<path class="bar" d="M${x},${P.t+ih} v${-(h-r)} q0,${-r} ${r},${-r} h${wd-2*r} q${r},0 ${r},${r} v${h-r} z"/>`;
+    g += `<rect class="hit" x="${P.l + i*bw}" y="${P.t}" width="${bw}" height="${ih}" tabindex="0" data-tv="${w.n} reports" data-tl="Week of ${w.week}"/>`;
+    if (i % 2 === 0) g += `<text x="${x + wd/2}" y="${H-6}" text-anchor="middle">${w.week.slice(5)}</text>`;
+  });
+  g += `<line class="base" x1="${P.l}" x2="${W-P.r}" y1="${P.t+ih}" y2="${P.t+ih}"/>`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Reports per week">${g}</svg>`;
 }
-// ---------------------------------------------------------------- live conversations
-let SEL = null, LASTV = -1, TAB = "live";
-const ago = iso => { const s = (Date.now() - new Date(iso)) / 1000; return s < 60 ? "just now" : s < 3600 ? Math.floor(s/60)+" min ago" : s < 86400 ? Math.floor(s/3600)+" h ago" : iso.slice(0,10); };
-const STATUS = {active:"in progress", confirming:"checking summary", saved:"report saved", stopped:"stopped by person", unsafe:"not safe to talk", expired:"timed out"};
 
-function tab(t){ TAB = t; $("#t-live").classList.toggle("on", t==="live"); $("#t-pat").classList.toggle("on", t==="pat");
-  $("#tab-live").hidden = t!=="live"; $("#tab-pat").hidden = t!=="pat"; if(t==="pat") load(); else loadLive(); }
-$("#t-live").onclick = () => tab("live"); $("#t-pat").onclick = () => tab("pat");
+function lineChart(weeks){
+  const W = 560, H = 170, P = {l:36, r:10, t:10, b:22}, iw = W - P.l - P.r, ih = H - P.t - P.b;
+  const step = iw / (weeks.length - 1), y = v => P.t + ih - v / 100 * ih, x = i => P.l + i * step;
+  let g = "";
+  [0, 25, 50, 75, 100].forEach(v => g += `<line class="grid" x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${P.l-6}" y="${y(v)+4}" text-anchor="end">${v}%</text>`);
+  const pts = weeks.map((w, i) => w.n ? [x(i), y(w.fail_pct), w, i] : null).filter(Boolean);
+  if (pts.length) g += `<polyline class="ln" points="${pts.map(p => p[0] + "," + p[1]).join(" ")}"/>`;
+  pts.forEach(([px, py]) => g += `<circle class="dot" cx="${px}" cy="${py}" r="4"/>`);
+  weeks.forEach((w, i) => {
+    g += `<rect class="hit" x="${x(i) - step/2}" y="${P.t}" width="${step}" height="${ih}" tabindex="0" data-tv="${w.n ? w.fail_pct + "%" : "no reports"}" data-tl="Week of ${w.week}${w.n ? " · " + w.n + " reports" : ""}"/>`;
+    if (i % 2 === 0) g += `<text x="${x(i)}" y="${H-6}" text-anchor="middle">${w.week.slice(5)}</text>`;
+  });
+  g += `<line class="base" x1="${P.l}" x2="${W-P.r}" y1="${P.t+ih}" y2="${P.t+ih}"/>`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Share with no help per week">${g}</svg>`;
+}
+
+async function genFindings(){
+  const box = $("#findings"); box.innerHTML = `<p class="placeholder">Writing findings…</p>`;
+  try {
+    const d = await (await fetch("/api/insights?" + params())).json();
+    box.innerHTML = `<ol>${d.findings.map(f => `<li>${esc(f)}</li>`).join("")}</ol>` +
+      (d.source === "rules" ? `<p class="desc">AI unavailable, so these are rule-based findings.</p>` : "");
+  } catch { box.innerHTML = `<p class="placeholder">Could not generate findings.</p>`; }
+}
+
+// ================================================================= REPORTS
+async function loadReports(){
+  $("#csv").href = "/api/export.csv?" + params();
+  const txt = await (await fetch("/api/export.csv?" + params())).text();
+  const rows = parseCSV(txt), head = rows.shift() || [];
+  const ix = k => head.indexOf(k);
+  if (!rows.length){ $("#rtable").innerHTML = `<p class="empty">No reports.</p>`; return; }
+  $("#rtable").innerHTML = `<table class="t"><thead><tr><th>Date</th><th>Ref</th><th>Service</th><th>City</th><th>Barriers</th><th>Outcome</th><th>Summary</th><th>Language</th></tr></thead><tbody>
+    ${rows.slice(0, 400).map(r => { const o = r[ix("outcome")]; return `<tr><td style="white-space:nowrap">${esc(r[ix("created_at")])}</td><td>${esc(r[ix("ref")].slice(0,4))}</td>
+      <td>${esc(svc(r[ix("service")]))}</td><td>${esc(r[ix("area")])}</td>
+      <td>${r[ix("barriers")].split(";").filter(Boolean).map(b => `<span class="tag">${esc(bar(b))}</span>`).join("")}</td>
+      <td><span class="out"><i style="background:${FAIL.has(o) ? "var(--critical)" : o === "got_help" ? "var(--good)" : "var(--axis)"}"></i>${esc(outc(o))}</span></td>
+      <td>${esc(r[ix("summary")])}</td><td>${esc(LANG[r[ix("lang")]] || r[ix("lang")])}</td></tr>`; }).join("")}</tbody></table>`;
+}
+function parseCSV(t){ const out = []; let row = [], f = "", q = false;
+  for (let i = 0; i < t.length; i++){ const c = t[i];
+    if (q){ if (c === '"' && t[i+1] === '"'){ f += '"'; i++; } else if (c === '"') q = false; else f += c; }
+    else if (c === '"') q = true; else if (c === ","){ row.push(f); f = ""; } else if (c === "\n"){ row.push(f); out.push(row); row = []; f = ""; } else if (c !== "\r") f += c; }
+  if (f || row.length){ row.push(f); out.push(row); } return out; }
+
+// ================================================================= LIVE
+const STATUS = {active:["●","In progress"], confirming:["◐","Checking summary"], saved:["✓","Report saved"], stopped:["■","Stopped by person"], unsafe:["!","Not safe to talk"], expired:["○","Timed out"]};
+const stHtml = s => `<span class="st ${s}">${(STATUS[s]||["",s])[0]} ${(STATUS[s]||["",s])[1]}</span>`;
+const ago = iso => { const s = (Date.now() - new Date(iso)) / 1000; return s < 45 ? "just now" : s < 3600 ? Math.round(s/60) + " min ago" : s < 86400 ? Math.round(s/3600) + " h ago" : iso.slice(0, 10); };
+const mode = m => m === "questions" ? "Answering questions" : m === "story" ? "In own words" : "—";
 
 async function loadLive(){
-  const d = await (await fetch("/api/live")).json();
-  const cs = d.conversations;
-  if(!cs.length) return;
-  if(!SEL) SEL = cs[0].id;
-  $("#clist").innerHTML = cs.map(c => `<div class="citem ${c.id===SEL?"sel":""}" data-id="${c.id}">
-    <div class="top"><b>📱 ${esc(c.sender_mask)}</b><span class="st ${c.status}">${STATUS[c.status]||c.status}</span></div>
-    <div class="top" style="color:var(--muted);font-size:12px;margin-top:2px"><span>${esc((c.lang||"").toUpperCase())} · ${c.mode==="questions"?"answering questions":c.mode==="story"?"own words":"—"} · ${c.count} msgs</span><span>${ago(c.updated_at)}</span></div>
-    <div class="pv">${esc(c.preview)}</div></div>`).join("");
-  document.querySelectorAll(".citem").forEach(el => el.onclick = () => { SEL = el.dataset.id; loadLive(); });
+  const d = await (await fetch("/api/live")).json(), cs = d.conversations;
+  $("#ccount").textContent = cs.length ? `${cs.length} total` : "";
+  if (!cs.length) return;
+  if (!SEL || !cs.find(c => c.id === SEL)) SEL = cs[0].id;
+  $("#clist").innerHTML = cs.map(c => `<div class="ci ${c.id === SEL ? "sel" : ""}" data-id="${c.id}" tabindex="0">
+      <div class="r1"><b>📱 ${esc(c.sender_mask)}</b>${stHtml(c.status)}</div>
+      <div class="r2"><span>${esc(LANG[c.lang] || c.lang || "")} · ${mode(c.mode)}</span><span>${ago(c.updated_at)}</span></div>
+      <div class="pv">${esc(c.preview)}</div></div>`).join("");
+  $$(".ci").forEach(el => { const go = () => { SEL = el.dataset.id; loadLive(); }; el.onclick = go; el.onkeydown = e => { if (e.key === "Enter") go(); }; });
   loadConv(SEL);
 }
 
 async function loadConv(id){
   const c = await (await fetch("/api/live/" + id)).json();
-  if(c.error) return;
-  const f = c.fields || {};
-  const rows = [["Status", `<span class="st ${c.status}">${STATUS[c.status]||c.status}</span>`], ["Language", (c.lang||"").toUpperCase()],
-    ["Way of telling", c.mode==="questions"?"Answering questions":c.mode==="story"?"In own words":"—"],
-    ["Service", svc(f.service)], ["City", f.area||"—"], ["Place", f.place||"—"], ["When", (META.when||{})[f.when]||"—"],
-    ["Spoke to", (META.staff||{})[f.staff_role]||"—"], ["Barriers", (f.barriers||[]).map(b=>`<span class="tag">${esc(bar(b))}</span>`).join(" ")||"—"],
-    ["Other issue", esc(f.other_barrier)||"—"], ["Outcome", out(f.outcome)], ["Needs", (f.needs||[]).map(n=>`<span class="tag">${esc((META.needs||{})[n]||n)}</span>`).join(" ")||"—"],
-    ["Summary", esc(f.summary)||"—"], ["Report", c.report_ref ? `<b>Ref ${esc(c.report_ref)}</b> · added to Patterns` : "not saved yet"]];
-  $("#cdetail").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
-      <h2>📱 ${esc(c.sender_mask)}</h2><span class="hint">started ${ago(c.started_at)} · numbers, emails and postcodes removed · deleted after ${META.transcript_days} days</span></div>
-    <div class="detail" style="margin-top:10px">
-      <div class="chat" id="chat">${c.messages.map(m => `<div class="b ${m.role}">${esc(m.text)}<small>${m.role==="user"?"Survivor":"Agent"} · ${m.at.slice(11,16)}</small></div>`).join("")}</div>
-      <div><h2>What the agent understood</h2><table class="kv">${rows.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</table></div>
+  if (c.error) return;
+  const f = c.fields || {}, tags = (a, m) => (a||[]).map(x => `<span class="tag">${esc(m(x))}</span>`).join("") || "—";
+  const rows = [
+    ["Status", stHtml(c.status)], ["Language", esc(LANG[c.lang] || c.lang || "—")], ["Way of telling", mode(c.mode)],
+    ["Service", esc(svc(f.service))], ["City", esc(f.area || "—")], ["Place", esc(f.place || "—")],
+    ["When", esc((META.when||{})[f.when] || "—")], ["Spoke to", esc((META.staff||{})[f.staff_role] || "—")],
+    ["Barriers", tags(f.barriers, bar)], ["Other issue", esc(f.other_barrier || "—")], ["Outcome", esc(outc(f.outcome))],
+    ["Needs", tags(f.needs, n => (META.needs||{})[n] || n)], ["Summary", esc(f.summary || "—")],
+    ["Report", c.report_ref ? `<b>Ref ${esc(c.report_ref)}</b> · counted in Patterns` : "Not saved yet"],
+    ["Earlier reports from this phone", c.reports_from_this_phone > (c.report_ref ? 1 : 0) ? `${c.reports_from_this_phone - (c.report_ref ? 1 : 0)} (linked by encrypted ID)` : "None"],
+  ];
+  const chat = $("#chat"), atBottom = !chat || chat.scrollHeight - chat.scrollTop - chat.clientHeight < 40;
+  $("#cdetail").innerHTML = `
+    <div class="card-h"><div><h2>📱 ${esc(c.sender_mask)}</h2><p class="desc" style="margin-bottom:0">Started ${ago(c.started_at)} · ${c.messages.length} messages</p></div>${stHtml(c.status)}</div>
+    <div class="conv" style="margin-top:14px">
+      <div><div class="chat" id="chat">${c.messages.map(m => `<div class="b ${m.role}">${esc(m.text)}<span class="meta">${m.role === "user" ? "Survivor" : "GRIT agent"} · ${esc(m.at.slice(11, 16))}</span></div>`).join("")}</div></div>
+      <div><h2>What the agent understood</h2><table class="kv" style="margin-top:8px">${rows.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</table>
+        <div class="privacy">🔒<span>The phone number is stored <b>encrypted</b>; only the last two digits are shown. Phone numbers, emails and postcodes inside messages are removed. This conversation is deleted after ${META.transcript_days} days. The report itself is anonymous.</span></div></div>
     </div>`;
-  const ch = $("#chat"); ch.scrollTop = ch.scrollHeight;
+  const ch = $("#chat"); if (atBottom) ch.scrollTop = ch.scrollHeight;
 }
 
-function toast(t){ const el = $("#toast"); el.textContent = t; el.style.display = "block"; clearTimeout(el._t); el._t = setTimeout(()=>el.style.display="none", 4000); }
-
-let LASTN = null;
+// ================================================================= live updates
+function toast(t){ const el = $("#toast"); el.textContent = t; el.style.display = "block"; clearTimeout(el._t); el._t = setTimeout(() => el.style.display = "none", 4500); }
 async function poll(){
-  try{
+  try {
     const v = await (await fetch("/api/version")).json();
     $("#nactive").hidden = !v.active; $("#nactive").textContent = v.active;
-    if(v.v !== LASTV){
+    if (v.v !== LASTV){
       LASTV = v.v;
-      if(TAB === "live") await loadLive(); else await load();
+      await refresh();
       const n = (await (await fetch("/api/stats")).json()).n;
-      if(LASTN !== null && n > LASTN) toast(`New report saved · ${n} reports in total`);
+      if (LASTN !== null && n > LASTN) toast(`✓ New report saved: ${n} reports in total`);
       LASTN = n;
     }
-  }catch(e){}
+  } catch {}
   setTimeout(poll, 2000);
 }
-init(); loadLive(); poll();
+init();
 </script>
 </body>
 </html>

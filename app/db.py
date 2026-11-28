@@ -1,7 +1,9 @@
 """SQLite storage.
 reports:        structured, anonymous. No phone number, name or transcript. Kept for analysis.
 conversations:  the chat, with phone numbers/emails/postcodes removed and the sender masked
-                (e.g. •••• 12). Shown live on the GRIT website. Deleted after TRANSCRIPT_DAYS."""
+                (e.g. •••• 12). Shown live on the GRIT website. Deleted after TRANSCRIPT_DAYS.
+Both tables keep the sender's number only ENCRYPTED (sender_enc) plus a keyed hash (sender_hash);
+see app/crypto.py. The key is in .env, never in this database."""
 import json
 import sqlite3
 from contextlib import contextmanager
@@ -46,21 +48,30 @@ def conn():
         c.close()
 
 
+EXTRA_COLUMNS = {"reports": ["sender_enc", "sender_hash"], "conversations": ["sender_enc", "sender_hash"]}
+
+
 def init():
     with conn() as c:
         c.executescript(SCHEMA)
+        for table, cols in EXTRA_COLUMNS.items():  # simple migration for older databases
+            have = {r[1] for r in c.execute(f"PRAGMA table_info({table})")}
+            for col in cols:
+                if col not in have:
+                    c.execute(f"ALTER TABLE {table} ADD COLUMN {col} TEXT DEFAULT ''")
 
 
 def insert(r: dict):
     with conn() as c:
         c.execute(
             """INSERT INTO reports (ref, created_at, channel, lang, service, area, place, when_, staff_role,
-               harm_type, barriers, other_barrier, theme, outcome, needs, summary)
-               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+               harm_type, barriers, other_barrier, theme, outcome, needs, summary, sender_enc, sender_hash)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
             (r["ref"], r["created_at"], r["channel"], r.get("lang", "en"), r["service"], r["area"],
              r.get("place", ""), r["when"], r.get("staff_role", "unknown"), r.get("harm_type", "unknown"),
              json.dumps(r["barriers"]), r.get("other_barrier", ""), r.get("theme", ""), r["outcome"],
-             json.dumps(r.get("needs", [])), r.get("summary", "")),
+             json.dumps(r.get("needs", [])), r.get("summary", ""), r.get("sender_enc", ""),
+             r.get("sender_hash", "")),
         )
 
 
@@ -73,6 +84,7 @@ def all_reports() -> list[dict]:
         d["when"] = d.pop("when_")
         d["barriers"] = json.loads(d["barriers"] or "[]")
         d["needs"] = json.loads(d["needs"] or "[]")
+        d.pop("sender_enc", None)  # never leaves the database layer
         out.append(d)
     return out
 
@@ -95,13 +107,14 @@ def save_conversation(cv: dict):
     with conn() as c:
         c.execute(
             """INSERT INTO conversations (id, started_at, updated_at, channel, lang, status, mode, sender_mask,
-               messages, fields, report_ref) VALUES (?,?,?,?,?,?,?,?,?,?,?)
+               messages, fields, report_ref, sender_enc, sender_hash) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)
                ON CONFLICT(id) DO UPDATE SET updated_at=excluded.updated_at, channel=excluded.channel,
                lang=excluded.lang, status=excluded.status, mode=excluded.mode, messages=excluded.messages,
                fields=excluded.fields, report_ref=excluded.report_ref""",
             (cv["id"], cv["started_at"], cv["updated_at"], cv["channel"], cv["lang"], cv["status"], cv["mode"],
              cv["sender_mask"], json.dumps(cv["messages"], ensure_ascii=False),
-             json.dumps(cv["fields"], ensure_ascii=False), cv.get("report_ref", "")),
+             json.dumps(cv["fields"], ensure_ascii=False), cv.get("report_ref", ""), cv.get("sender_enc", ""),
+             cv.get("sender_hash", "")),
         )
 
 
@@ -109,6 +122,7 @@ def _conv(row) -> dict:
     d = dict(row)
     d["messages"] = json.loads(d["messages"] or "[]")
     d["fields"] = json.loads(d["fields"] or "{}")
+    d.pop("sender_enc", None)  # never leaves the database layer
     return d
 
 
@@ -129,3 +143,10 @@ def purge_conversations(days: int):
     cutoff = (datetime.now() - timedelta(days=days)).isoformat(timespec="seconds")
     with conn() as c:
         c.execute("DELETE FROM conversations WHERE updated_at < ?", (cutoff,))
+
+
+def reports_from_sender(sender_hash: str) -> int:
+    if not sender_hash:
+        return 0
+    with conn() as c:
+        return c.execute("SELECT COUNT(*) FROM reports WHERE sender_hash = ?", (sender_hash,)).fetchone()[0]
