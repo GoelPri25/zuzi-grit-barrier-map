@@ -33,6 +33,9 @@ EMERGENCY_TEXT = os.getenv(
     "In danger now? Call 112. Veilig Thuis (free, 24/7): 0800-2000.",
 )
 
+# Redacted conversations are shown live to GRIT staff and deleted after this many days.
+TRANSCRIPT_DAYS = int(os.getenv("TRANSCRIPT_DAYS", "30"))
+
 # ---- SMS Gateway for Android (sms-gate.app) ----
 # mode: cloud  -> https://api.sms-gate.app/3rdparty/v1/messages
 #       local  -> http://<phone-ip>:8080/message

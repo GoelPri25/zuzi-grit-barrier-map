@@ -27,6 +27,8 @@ Return ONLY a JSON object with these keys:
 - "confirmed": "yes" | "no" | "unclear"      (answer to the LINE's last read-back "is that right?")
 - "in_danger_now": true only if they say they are in immediate danger right now
 - "describing_abuse": true if their LAST message describes the abuse itself in detail
+- "wants_questions": true if in their LAST message they prefer to be asked questions rather than tell it
+   themselves (e.g. "ask me", "questions please", "I don't know what to write", "vragen")
 - "fields": object with
    service: one of {list(tx.SERVICES)}  (huisarts = GP or hospital; csg = Centrum Seksueel Geweld; coa = asylum centre)
    area: one of {tx.AREAS} or ""        (map districts to their city, e.g. Zuidoost -> Amsterdam)
@@ -183,6 +185,7 @@ def extract(history, fields, themes) -> dict:
         "confirmed": data.get("confirmed", "unclear"),
         "in_danger_now": bool(data.get("in_danger_now")),
         "describing_abuse": bool(data.get("describing_abuse")),
+        "wants_questions": bool(data.get("wants_questions")),
         "fields": clean_fields(data.get("fields") or {}, fields),
         "provider": provider,
     }
@@ -285,6 +288,7 @@ def keyword_extract(stage, text, fields) -> dict:
     return {"lang": "", "safe_to_talk": "no" if (no and not yes) else ("yes" if yes else "unclear"),
             "confirmed": "no" if no else ("yes" if yes else "unclear"),
             "in_danger_now": any(w in low for w in DANGER), "describing_abuse": False,
+            "wants_questions": any(w in low for w in ["question", "vraag", "vragen", "ask me", "stel"]),
             "fields": f, "provider": "keywords"}
 
 

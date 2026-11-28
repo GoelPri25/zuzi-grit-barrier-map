@@ -2,20 +2,11 @@
 Non-English lines were drafted by AI: have a native speaker check them before real use.
 """
 
-# First reply, before we know their language. Short: one SMS.
+# First reply, before we know their language. No menu: they just answer in any language.
 WELCOME = (
-    "Privé lijn / Private line. Is het veilig om nu te sms'en? Is it safe to text now? "
-    "(STOP = einde/end)"
+    "Privé lijn / Private line. Is het nu veilig om te sms'en? Is it safe to text now? "
+    "Schrijf in je eigen taal / Write in any language. STOP = einde/end"
 )
-
-# First question on a phone call, once the caller has picked a language.
-SAFETY_VOICE = {
-    "nl": "Dit is een privélijn. Je hoeft ons niet te vertellen wat je is overkomen. Is het veilig om nu te praten?",
-    "en": "This is a private line. You don't need to tell us what happened to you. Is it safe for you to talk now?",
-    "ar": "هذا خط خاص. لا تحتاج أن تخبرنا بما حدث لك. هل من الآمن أن تتحدث الآن؟",
-    "uk": "Це приватна лінія. Вам не потрібно розповідати, що з вами сталося. Чи безпечно вам зараз говорити?",
-    "tr": "Bu özel bir hat. Başına geleni anlatmak zorunda değilsin. Şu an konuşmak senin için güvenli mi?",
-}
 
 # Deliberately neutral: a shared phone may be read by someone else.
 ACK = {

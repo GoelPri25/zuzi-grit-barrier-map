@@ -1,123 +1,189 @@
-"""The conversation. Same logic for SMS, phone calls and the browser simulator.
+"""The text agent. One conversation per phone number.
 
-Stages:  safety -> collect -> confirm -> (saved)
-Privacy: conversations live only in memory, keyed by a hash of the phone number, and are wiped
-the moment a report is saved, the person sends STOP, or 30 minutes pass.
+Flow (no menus — the person just writes, in any language):
+  safety   "Is it safe to text now?"
+  collect  they either TELL IT IN THEIR OWN WORDS (story mode) or ask to be ASKED QUESTIONS
+           (questions mode). Either way the AI pulls out the facts and the app asks only for what's missing.
+  confirm  short read-back -> they say yes -> anonymous report saved -> neutral "Thank you. Ref K7Q2".
+
+Each message: AI extracts facts -> the APP decides the next step -> AI phrases it in their language.
+Every change is written to the `conversations` table so the GRIT website updates live.
 """
 import hashlib
 import secrets
 import threading
 import time
-from datetime import date
+from datetime import date, datetime
 
 from . import ai, db, texts
 from . import taxonomy as tx
 from .config import EMERGENCY_TEXT
 
-TTL = 30 * 60
+TTL = 30 * 60                     # an idle conversation expires after 30 minutes
 _sessions: dict[str, dict] = {}
 _lock = threading.Lock()
-_SALT = secrets.token_hex(16)  # new each run: hashes can't be linked across restarts
+_SALT = secrets.token_hex(16)     # new each run: hashes can't be linked across restarts
+VERSION = {"n": 0}                # bumps on every change; the website polls it
 
 
 def session_key(sender: str) -> str:
-    """Keyed by phone number only, so a conversation can move between SMS and a call."""
     digits = "".join(ch for ch in sender if ch.isdigit())[-9:] or sender  # +316… and 06… match
     return hashlib.sha256(f"{_SALT}:{digits}".encode()).hexdigest()[:24]
 
 
-def _gc():
-    now = time.time()
-    for k in [k for k, s in _sessions.items() if now - s["updated"] > TTL]:
-        _sessions.pop(k, None)
+def mask(sender: str) -> str:
+    digits = "".join(ch for ch in sender if ch.isdigit())
+    return f"•••• {digits[-2:]}" if len(digits) >= 6 else (sender or "unknown")
+
+
+def _now() -> str:
+    return datetime.now().isoformat(timespec="seconds")
 
 
 def _ref() -> str:
     return "".join(secrets.choice("ABCDEFGHJKMNPQRSTUVWXYZ23456789") for _ in range(4))
 
 
-def handle(key: str, channel: str, text: str, lang: str | None = None) -> dict:
+def _gc():
+    now = time.time()
+    for k, s in list(_sessions.items()):
+        if now - s["updated"] > TTL:
+            _persist(s, "expired")
+            _sessions.pop(k, None)
+
+
+# ---------------------------------------------------------------- live record for the website
+
+def _persist(s: dict, status: str | None = None):
+    if status:
+        s["status"] = status
+    s["conv"].update({
+        "updated_at": _now(), "channel": s["channel"], "lang": s["lang"], "status": s["status"],
+        "mode": s["mode"], "fields": s["fields"],
+    })
+    db.save_conversation(s["conv"])
+    VERSION["n"] += 1
+
+
+def _log(s: dict, role: str, text: str):
+    s["history"].append({"role": role, "text": text})            # raw, memory only (for the AI)
+    s["conv"]["messages"].append({"role": role, "text": ai.scrub(text), "at": _now()})  # redacted, stored
+
+
+# ---------------------------------------------------------------- main entry
+
+def handle(key: str, channel: str, text: str, sender_mask: str = "") -> dict:
     """Returns {"reply": str, "done": bool, "debug": {...}}"""
     text = (text or "").strip()
     with _lock:
         _gc()
         s = _sessions.get(key)
 
-    if s and text.lower() in texts.STOP_WORDS:
+        if not s:
+            s = _new_session(key, channel, sender_mask)
+            if text:
+                _log(s, "user", text)
+            _log(s, "line", texts.WELCOME)
+            s["last"] = texts.WELCOME
+            _persist(s)
+            return {"reply": texts.WELCOME, "done": False, "debug": _dbg(s, {}, "welcome")}
+
+    s["updated"], s["channel"] = time.time(), channel
+    if not text:
+        return {"reply": s["last"], "done": False, "debug": _dbg(s, {}, "repeat")}
+    _log(s, "user", text)
+
+    if text.lower() in texts.STOP_WORDS:
+        reply = texts.pick(texts.EXIT, s["lang"])
+        _log(s, "line", reply)
+        _persist(s, "stopped")
         _sessions.pop(key, None)
-        return {"reply": texts.pick(texts.EXIT, s["lang"]), "done": True, "debug": {}}
+        return {"reply": reply, "done": True, "debug": _dbg(s, {}, "stopped")}
 
-    if s:
-        s["channel"] = channel  # may switch sms <-> voice mid-conversation
-    if not s:
-        s = {"stage": "safety", "lang": lang or "en", "fields": tx.empty_fields(), "history": [],
-             "updated": time.time(), "channel": channel, "last": texts.WELCOME, "silence": 0,
-             "skipped": [], "asked": None}
-        _sessions[key] = s
-        if text:
-            s["history"].append({"role": "user", "text": text})
-        first = texts.pick(texts.SAFETY_VOICE, lang) if lang else texts.WELCOME
-        s["history"].append({"role": "line", "text": first})
-        s["last"] = first
-        return {"reply": first, "done": False, "debug": {"stage": "safety"}}
+    out = _turn(s, channel, text)
+    if out["done"]:
+        _sessions.pop(key, None)
+    return out
 
-    s["updated"] = time.time()
-    if not text:  # silence on a call: repeat the last question, give up after 3
-        s["silence"] += 1
-        if s["silence"] >= 3:
-            _sessions.pop(key, None)
-            return {"reply": texts.pick(texts.EXIT, s["lang"]), "done": True, "debug": {}}
-        return {"reply": s["last"], "done": False, "debug": {"stage": s["stage"]}}
-    s["silence"] = 0
-    s["history"].append({"role": "user", "text": text})
 
+def _new_session(key, channel, sender_mask):
+    s = {"stage": "safety", "lang": "en", "mode": "unknown", "status": "active", "channel": channel,
+         "fields": tx.empty_fields(), "history": [], "updated": time.time(), "last": "",
+         "skipped": [], "asked": None, "asked_needs": False,
+         "conv": {"id": secrets.token_hex(4), "started_at": _now(), "sender_mask": sender_mask or "unknown",
+                  "messages": [], "report_ref": ""}}
+    _sessions[key] = s
+    return s
+
+
+def _turn(s: dict, channel: str, text: str) -> dict:
     stage = s["stage"]
     before = dict(s["fields"])
     try:
         r = ai.extract(s["history"], s["fields"], db.distinct("theme"))
-    except Exception as e:
+    except Exception as e:  # no AI reachable: keyword backup keeps the line working
         r = ai.keyword_extract(stage, text, s["fields"])
         r["error"] = str(e)[:200]
     s["lang"] = r["lang"] or s["lang"]
-    s["fields"] = r["fields"]
-    f = s["fields"]
+    s["fields"] = f = r["fields"]
 
-    # A question we asked is still unanswered? Don't ask it again: mark it skipped.
-    if stage == "collect" and s.get("asked") in tx.REQUIRED and s["asked"] in tx.missing(f, s["skipped"]):
+    # Story or questions? Decided by what they write, not by a menu.
+    if r.get("wants_questions"):
+        s["mode"] = "questions"
+    elif s["mode"] == "unknown" and f != before and stage != "safety":
+        s["mode"] = "story"
+
+    # A question we asked is still unanswered? Don't ask it again.
+    if stage == "collect" and s["asked"] in tx.REQUIRED and s["asked"] in tx.missing(f, s["skipped"]):
         s["skipped"].append(s["asked"])
     miss = tx.missing(f, s["skipped"])
 
-    # ---- the APP decides what happens next (not the AI)
-    action, done = None, False
+    # ---- the APP decides what happens next
     if stage == "safety" and r["safe_to_talk"] == "no":
-        _sessions.pop(key, None)
-        return {"reply": texts.pick(texts.UNSAFE, s["lang"]), "done": True, "debug": _dbg(s, r)}
+        reply = texts.pick(texts.UNSAFE, s["lang"])
+        _log(s, "line", reply)
+        _persist(s, "unsafe")
+        return {"reply": reply, "done": True, "debug": _dbg(s, r, "unsafe")}
+
     if stage == "confirm" and r["confirmed"] == "yes" and not miss:
-        ref = save(s)
-        _sessions.pop(key, None)
-        return {"reply": texts.pick(texts.ACK, s["lang"], ref=ref), "done": True, "debug": _dbg(s, r, "saved")}
+        ref = _save_report(s)
+        reply = texts.pick(texts.ACK, s["lang"], ref=ref)
+        _log(s, "line", reply)
+        s["conv"]["report_ref"] = ref
+        _persist(s, "saved")
+        return {"reply": reply, "done": True, "debug": _dbg(s, r, "saved")}
+
     if stage == "confirm" and r["confirmed"] == "no" and f == before:
-        action, s["stage"] = "change", "collect"
+        action = "change"
     elif stage == "safety" and f["service"] == "unknown":
-        action, s["stage"] = "intro", "collect"
+        action = "intro"
+    elif r.get("wants_questions") and s["asked"] != "questions_ok" and miss:
+        action = "questions_ok"
     elif miss:
-        action, s["stage"] = miss[0], "collect"
-    elif not s.get("asked_needs") and not f["needs"]:
-        action, s["stage"], s["asked_needs"] = "needs", "collect", True
+        action = miss[0]
+    elif not s["asked_needs"] and not f["needs"]:
+        action, s["asked_needs"] = "needs", True
     else:
-        action, s["stage"] = "readback", "confirm"
-    s["asked"] = action
+        action = "readback"
+    s["stage"] = "confirm" if action == "readback" else "collect"
+    s["asked"] = miss[0] if action == "questions_ok" and miss else action
 
-    reply = _say(action, s, r, channel)
-    if r["in_danger_now"]:
+    reply = _say(action, s, r, channel, miss)
+    if r.get("in_danger_now"):
         reply = f"{EMERGENCY_TEXT} {reply}"
-    s["history"].append({"role": "line", "text": reply})
+    _log(s, "line", reply)
     s["last"] = reply
-    return {"reply": reply, "done": done, "debug": _dbg(s, r, action)}
+    _persist(s, "confirming" if action == "readback" else "active")
+    return {"reply": reply, "done": False, "debug": _dbg(s, r, action)}
 
+
+# ---------------------------------------------------------------- what to say
 
 INSTRUCTIONS = {
-    "intro": "Thank them. Say they do NOT need to tell us what happened to them. Ask where they went for help, and how it went.",
+    "intro": ("Thank them. Say they do NOT need to tell us what happened to them. Then say they can either "
+              "tell us in their own words where they went for help and how it went, or we can ask a few short "
+              "questions instead, whichever is easier, in any language."),
+    "questions_ok": "Say: of course, a few short questions. Then ask the first one: {first}",
     "service": "Ask which service or place they went to for help (for example the police, a doctor, Veilig Thuis, the asylum centre).",
     "barriers": "Ask what went wrong or got in the way when they asked for help there.",
     "area": "Ask which city or town that was in.",
@@ -127,8 +193,9 @@ INSTRUCTIONS = {
     "change": "Ask what we should change or correct.",
     "readback": "Briefly read back this summary in their language, then ask if it is right: {summary}",
 }
-FALLBACK = {
-    "intro": "You don't need to tell us what happened to you. Where did you go for help, and how did it go?",
+FALLBACK = {  # English wording if no AI is reachable
+    "intro": ("You don't need to tell us what happened to you. You can tell us in your own words where you went "
+              "for help and how it went, or say 'questions' and we'll ask a few short ones."),
     "needs": "What kind of help do you need most now? (You can skip this.)",
     "change": "What should we change?",
     "readback": "So: {summary} Is that right?",
@@ -143,7 +210,8 @@ def _readback_text(f: dict) -> str:
         parts.append(f"in {f['area']}")
     if f["when"] != "unknown":
         parts.append(tx.WHEN[f["when"]].lower())
-    probs = [tx.BARRIERS[b].lower() for b in f["barriers"] if b != "other"] + ([f["other_barrier"]] if f["other_barrier"] else [])
+    probs = [tx.BARRIERS[b].lower() for b in f["barriers"] if b != "other"] + \
+            ([f["other_barrier"]] if f["other_barrier"] else [])
     out = " ".join(parts) + "."
     if probs:
         out += " Problem: " + ", ".join(probs) + "."
@@ -152,36 +220,36 @@ def _readback_text(f: dict) -> str:
     return out
 
 
-def _say(action: str, s: dict, r: dict, channel: str) -> str:
+def _say(action: str, s: dict, r: dict, channel: str, miss: list) -> str:
     summary = _readback_text(s["fields"])
-    instr = INSTRUCTIONS[action].format(summary=summary)
+    first = INSTRUCTIONS.get(miss[0], "") if miss else ""
+    instr = INSTRUCTIONS[action].format(summary=summary, first=first)
     if r.get("describing_abuse"):
         instr = ("First, gently say they don't need to share what happened to them; we only want to know "
                  "about when they asked for help. Then: " + instr)
-    if "error" not in r:  # AI reachable: let it phrase the message in their language
+    if "error" not in r:
         try:
             return ai.phrase(instr, s["lang"], channel, s["history"])
         except Exception:
             pass
+    if action == "questions_ok":
+        action = miss[0] if miss else "readback"
     text = FALLBACK.get(action) or ai.QUESTIONS.get(action, "Could you tell me a bit more?")
     return text.format(summary=summary)
 
 
-def _dbg(s, r, action=None):
-    return {"stage": s.get("stage"), "action": action, "provider": r.get("provider"), "fields": r["fields"],
-            "lang": s.get("lang"), "skipped": s.get("skipped"), "error": r.get("error")}
-
-
-def save(s: dict) -> str:
+def _save_report(s: dict) -> str:
     f = s["fields"]
     ref = _ref()
     db.insert({
-        **f,
-        "ref": ref,
-        "created_at": date.today().isoformat(),
-        "channel": s["channel"],
-        "lang": s["lang"],
+        **f, "ref": ref, "created_at": date.today().isoformat(), "channel": s["channel"], "lang": s["lang"],
         "place": ai.canonical(f["place"], db.distinct("place")),
         "theme": ai.canonical(f["other_theme"], db.distinct("theme"), cutoff=0.75) if f["other_barrier"] else "",
     })
     return ref
+
+
+def _dbg(s, r, action=None):
+    return {"stage": s.get("stage"), "action": action, "mode": s.get("mode"), "provider": r.get("provider"),
+            "fields": s["fields"], "lang": s.get("lang"), "conversation_id": s["conv"]["id"],
+            "error": r.get("error")}

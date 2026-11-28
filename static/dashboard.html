@@ -41,6 +41,29 @@
   .empty { color:var(--muted); font-size:13px; }
   svg text { fill: var(--muted); font-size:10px; }
   .privacy { font-size:12px; color:var(--muted); }
+  .tabs { display:flex; gap:4px; padding:0 24px; border-bottom:1px solid var(--line); }
+  .tabs button { font:inherit; font-size:14px; padding:10px 14px; border:0; background:none; color:var(--muted); cursor:pointer; border-bottom:2px solid transparent; }
+  .tabs button.on { color:var(--ink); border-bottom-color:var(--accent); font-weight:600; }
+  .badge { display:inline-block; min-width:18px; padding:0 6px; border-radius:99px; background:var(--bad); color:#fff; font-size:11px; margin-left:4px; }
+  .live { display:grid; grid-template-columns: 340px 1fr; gap:16px; padding:16px 24px 40px; }
+  @media (max-width: 900px){ .live { grid-template-columns:1fr; padding:16px; } .tabs{padding:0 16px} }
+  .clist { max-height: calc(100vh - 170px); overflow-y:auto; padding:0; }
+  .citem { padding:10px 14px; border-bottom:1px solid var(--line); cursor:pointer; }
+  .citem:hover, .citem.sel { background:var(--cool); }
+  .citem .top { display:flex; justify-content:space-between; font-size:13px; gap:8px; }
+  .citem .pv { color:var(--muted); font-size:12px; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .st { font-size:11px; padding:1px 7px; border-radius:99px; background:var(--cool); white-space:nowrap; }
+  .st.active { background:#2f6f5e22; color:var(--accent); } .st.confirming { background:#d9822b22; color:var(--warn); }
+  .st.saved { background:#3c8d6a; color:#fff; } .st.stopped, .st.unsafe, .st.expired { color:var(--muted); }
+  .chat { display:flex; flex-direction:column; gap:8px; max-height: calc(100vh - 260px); overflow-y:auto; padding:4px; }
+  .b { max-width:78%; padding:8px 11px; border-radius:12px; font-size:14px; line-height:1.4; white-space:pre-wrap; }
+  .b.user { background:var(--cool); align-self:flex-start; border-bottom-left-radius:3px; }
+  .b.line { background:var(--accent); color:#fff; align-self:flex-end; border-bottom-right-radius:3px; }
+  .b small { display:block; font-size:10px; opacity:.7; margin-top:3px; }
+  .detail { display:grid; grid-template-columns: 1fr 300px; gap:16px; }
+  @media (max-width: 1100px){ .detail { grid-template-columns:1fr; } }
+  .kv td:first-child { color:var(--muted); width:40%; }
+  .toast { position:fixed; right:16px; bottom:16px; background:var(--accent); color:#fff; padding:10px 14px; border-radius:10px; font-size:14px; box-shadow:0 6px 20px #0003; display:none; z-index:9; }
 </style>
 </head>
 <body>
@@ -51,6 +74,14 @@
   </div>
   <div style="display:flex;gap:8px"><a class="btn" href="/phone" target="_blank">Open phone simulator</a><a class="btn" id="csv" href="/api/export.csv">Export CSV</a></div>
 </header>
+<nav class="tabs"><button id="t-live" class="on">Live conversations <span class="badge" id="nactive" hidden>0</span></button><button id="t-pat">Patterns</button></nav>
+<section id="tab-live">
+  <div class="live">
+    <div class="card clist" id="clist"><div class="empty" style="padding:14px">No conversations yet. Text the line, or use the phone simulator.</div></div>
+    <div class="card" id="cdetail"><p class="empty">Select a conversation. New messages appear here automatically.</p></div>
+  </div>
+</section>
+<section id="tab-pat" hidden>
 <div class="filters">
   <select id="f-area"><option value="">All cities</option></select>
   <select id="f-service"><option value="">All services</option></select>
@@ -60,6 +91,8 @@
   <span class="privacy" id="priv"></span>
 </div>
 <main id="main"><div class="card s12 empty">Loading…</div></main>
+</section>
+<div class="toast" id="toast"></div>
 
 <script>
 const $ = s => document.querySelector(s);
@@ -163,7 +196,65 @@ async function genFindings(){
   $("#findings").innerHTML = `<ul class="find">${d.findings.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>` +
     (d.source === "rules" ? `<p class="hint">AI unavailable, so these are rule-based findings.</p>` : "");
 }
-init();
+// ---------------------------------------------------------------- live conversations
+let SEL = null, LASTV = -1, TAB = "live";
+const ago = iso => { const s = (Date.now() - new Date(iso)) / 1000; return s < 60 ? "just now" : s < 3600 ? Math.floor(s/60)+" min ago" : s < 86400 ? Math.floor(s/3600)+" h ago" : iso.slice(0,10); };
+const STATUS = {active:"in progress", confirming:"checking summary", saved:"report saved", stopped:"stopped by person", unsafe:"not safe to talk", expired:"timed out"};
+
+function tab(t){ TAB = t; $("#t-live").classList.toggle("on", t==="live"); $("#t-pat").classList.toggle("on", t==="pat");
+  $("#tab-live").hidden = t!=="live"; $("#tab-pat").hidden = t!=="pat"; if(t==="pat") load(); else loadLive(); }
+$("#t-live").onclick = () => tab("live"); $("#t-pat").onclick = () => tab("pat");
+
+async function loadLive(){
+  const d = await (await fetch("/api/live")).json();
+  const cs = d.conversations;
+  if(!cs.length) return;
+  if(!SEL) SEL = cs[0].id;
+  $("#clist").innerHTML = cs.map(c => `<div class="citem ${c.id===SEL?"sel":""}" data-id="${c.id}">
+    <div class="top"><b>📱 ${esc(c.sender_mask)}</b><span class="st ${c.status}">${STATUS[c.status]||c.status}</span></div>
+    <div class="top" style="color:var(--muted);font-size:12px;margin-top:2px"><span>${esc((c.lang||"").toUpperCase())} · ${c.mode==="questions"?"answering questions":c.mode==="story"?"own words":"—"} · ${c.count} msgs</span><span>${ago(c.updated_at)}</span></div>
+    <div class="pv">${esc(c.preview)}</div></div>`).join("");
+  document.querySelectorAll(".citem").forEach(el => el.onclick = () => { SEL = el.dataset.id; loadLive(); });
+  loadConv(SEL);
+}
+
+async function loadConv(id){
+  const c = await (await fetch("/api/live/" + id)).json();
+  if(c.error) return;
+  const f = c.fields || {};
+  const rows = [["Status", `<span class="st ${c.status}">${STATUS[c.status]||c.status}</span>`], ["Language", (c.lang||"").toUpperCase()],
+    ["Way of telling", c.mode==="questions"?"Answering questions":c.mode==="story"?"In own words":"—"],
+    ["Service", svc(f.service)], ["City", f.area||"—"], ["Place", f.place||"—"], ["When", (META.when||{})[f.when]||"—"],
+    ["Spoke to", (META.staff||{})[f.staff_role]||"—"], ["Barriers", (f.barriers||[]).map(b=>`<span class="tag">${esc(bar(b))}</span>`).join(" ")||"—"],
+    ["Other issue", esc(f.other_barrier)||"—"], ["Outcome", out(f.outcome)], ["Needs", (f.needs||[]).map(n=>`<span class="tag">${esc((META.needs||{})[n]||n)}</span>`).join(" ")||"—"],
+    ["Summary", esc(f.summary)||"—"], ["Report", c.report_ref ? `<b>Ref ${esc(c.report_ref)}</b> · added to Patterns` : "not saved yet"]];
+  $("#cdetail").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
+      <h2>📱 ${esc(c.sender_mask)}</h2><span class="hint">started ${ago(c.started_at)} · numbers, emails and postcodes removed · deleted after ${META.transcript_days} days</span></div>
+    <div class="detail" style="margin-top:10px">
+      <div class="chat" id="chat">${c.messages.map(m => `<div class="b ${m.role}">${esc(m.text)}<small>${m.role==="user"?"Survivor":"Agent"} · ${m.at.slice(11,16)}</small></div>`).join("")}</div>
+      <div><h2>What the agent understood</h2><table class="kv">${rows.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</table></div>
+    </div>`;
+  const ch = $("#chat"); ch.scrollTop = ch.scrollHeight;
+}
+
+function toast(t){ const el = $("#toast"); el.textContent = t; el.style.display = "block"; clearTimeout(el._t); el._t = setTimeout(()=>el.style.display="none", 4000); }
+
+let LASTN = null;
+async function poll(){
+  try{
+    const v = await (await fetch("/api/version")).json();
+    $("#nactive").hidden = !v.active; $("#nactive").textContent = v.active;
+    if(v.v !== LASTV){
+      LASTV = v.v;
+      if(TAB === "live") await loadLive(); else await load();
+      const n = (await (await fetch("/api/stats")).json()).n;
+      if(LASTN !== null && n > LASTN) toast(`New report saved · ${n} reports in total`);
+      LASTN = n;
+    }
+  }catch(e){}
+  setTimeout(poll, 2000);
+}
+init(); loadLive(); poll();
 </script>
 </body>
 </html>

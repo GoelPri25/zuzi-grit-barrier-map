@@ -1,4 +1,7 @@
-"""SQLite storage. A report holds NO phone number, name, or conversation transcript."""
+"""SQLite storage.
+reports:        structured, anonymous. No phone number, name or transcript. Kept for analysis.
+conversations:  the chat, with phone numbers/emails/postcodes removed and the sender masked
+                (e.g. •••• 12). Shown live on the GRIT website. Deleted after TRANSCRIPT_DAYS."""
 import json
 import sqlite3
 from contextlib import contextmanager
@@ -17,6 +20,17 @@ CREATE TABLE IF NOT EXISTS reports (
     other_barrier TEXT, theme TEXT, outcome TEXT,
     needs TEXT,               -- JSON list
     summary TEXT              -- one redacted English sentence
+);
+CREATE TABLE IF NOT EXISTS conversations (
+    id TEXT PRIMARY KEY,
+    started_at TEXT, updated_at TEXT,
+    channel TEXT, lang TEXT,
+    status TEXT,              -- active | confirming | saved | stopped | unsafe | expired
+    mode TEXT,                -- story | questions | unknown
+    sender_mask TEXT,
+    messages TEXT,            -- JSON [{role, text, at}]  (redacted)
+    fields TEXT,              -- JSON, what the AI has understood so far
+    report_ref TEXT
 );
 """
 
@@ -72,3 +86,46 @@ def distinct(col: str) -> list[str]:
 def clear():
     with conn() as c:
         c.execute("DELETE FROM reports")
+        c.execute("DELETE FROM conversations")
+
+
+# ---------------------------------------------------------------- conversations (live view)
+
+def save_conversation(cv: dict):
+    with conn() as c:
+        c.execute(
+            """INSERT INTO conversations (id, started_at, updated_at, channel, lang, status, mode, sender_mask,
+               messages, fields, report_ref) VALUES (?,?,?,?,?,?,?,?,?,?,?)
+               ON CONFLICT(id) DO UPDATE SET updated_at=excluded.updated_at, channel=excluded.channel,
+               lang=excluded.lang, status=excluded.status, mode=excluded.mode, messages=excluded.messages,
+               fields=excluded.fields, report_ref=excluded.report_ref""",
+            (cv["id"], cv["started_at"], cv["updated_at"], cv["channel"], cv["lang"], cv["status"], cv["mode"],
+             cv["sender_mask"], json.dumps(cv["messages"], ensure_ascii=False),
+             json.dumps(cv["fields"], ensure_ascii=False), cv.get("report_ref", "")),
+        )
+
+
+def _conv(row) -> dict:
+    d = dict(row)
+    d["messages"] = json.loads(d["messages"] or "[]")
+    d["fields"] = json.loads(d["fields"] or "{}")
+    return d
+
+
+def list_conversations(limit=60) -> list[dict]:
+    with conn() as c:
+        rows = c.execute("SELECT * FROM conversations ORDER BY updated_at DESC LIMIT ?", (limit,)).fetchall()
+    return [_conv(r) for r in rows]
+
+
+def get_conversation(cid: str) -> dict | None:
+    with conn() as c:
+        row = c.execute("SELECT * FROM conversations WHERE id = ?", (cid,)).fetchone()
+    return _conv(row) if row else None
+
+
+def purge_conversations(days: int):
+    from datetime import datetime, timedelta
+    cutoff = (datetime.now() - timedelta(days=days)).isoformat(timespec="seconds")
+    with conn() as c:
+        c.execute("DELETE FROM conversations WHERE updated_at < ?", (cutoff,))

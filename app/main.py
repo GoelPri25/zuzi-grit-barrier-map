@@ -1,31 +1,32 @@
 """Web server.
 
-Survivor side
-  POST /api/sim              browser phone simulator (text + voice)
-  POST /sms/smsgate          webhook from 'SMS Gateway for Android' (your Android phone = the SMS number)
-  POST /voice/twilio(/turn)  optional: Twilio trial number for live phone calls
-Analyst side
-  GET  /dashboard            the pattern dashboard
+Survivor side (text only for now)
+  POST /sms/smsgate        webhook from 'SMS Gateway for Android' (your Android phone = the SMS number)
+  POST /api/sim            browser phone simulator
+GRIT website
+  GET  /dashboard          live conversations + patterns
+  GET  /api/live           conversations (redacted, sender masked), /api/live/{id}
   GET  /api/stats | /api/insights | /api/export.csv
+  GET  /api/version        bumps on every change, so the website refreshes itself
 """
 import csv
 import hashlib
 import hmac
 import io
 import time
-from xml.sax.saxutils import escape
 
 import httpx
 from fastapi import BackgroundTasks, FastAPI, Request
-from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, RedirectResponse
 
 from . import ai, db, engine, stats
 from . import config as C
 from . import taxonomy as tx
 
-app = FastAPI(title="Safe barrier reporting — GRIT prototype")
+app = FastAPI(title="GRIT barrier reporting — prototype")
 STATIC = C.ROOT / "static"
 db.init()
+db.purge_conversations(C.TRANSCRIPT_DAYS)
 
 
 # ------------------------------------------------------------------ pages
@@ -48,7 +49,8 @@ def phone():
 @app.get("/api/meta")
 def meta():
     return {"services": tx.SERVICES, "barriers": tx.BARRIERS, "outcomes": tx.OUTCOME, "areas": tx.AREAS,
-            "staff": tx.STAFF, "needs": tx.NEEDS, "providers": ai.provider_status(), "min_cell": C.MIN_CELL}
+            "staff": tx.STAFF, "needs": tx.NEEDS, "when": tx.WHEN, "providers": ai.provider_status(),
+            "min_cell": C.MIN_CELL, "transcript_days": C.TRANSCRIPT_DAYS}
 
 
 # ------------------------------------------------------------------ simulator
@@ -56,9 +58,9 @@ def meta():
 @app.post("/api/sim")
 async def sim(req: Request):
     body = await req.json()
-    channel = "voice" if body.get("channel") == "voice" else "sms"
-    key = engine.session_key("sim-" + str(body.get("session_id", "")))
-    return engine.handle(key, channel, body.get("text", ""))
+    sid = str(body.get("session_id", ""))
+    return engine.handle(engine.session_key("sim-" + sid), "sms", body.get("text", ""),
+                         sender_mask="Simulator " + sid[-3:])
 
 
 # ------------------------------------------------------------------ SMS via Android phone
@@ -82,13 +84,13 @@ def _send_sms(to: str, text: str):
     try:
         r = httpx.post(url, auth=(C.SMSGATE_USER, C.SMSGATE_PASS), timeout=20,
                        json={"textMessage": {"text": text}, "phoneNumbers": [to]})
-        print(f"[sms] sent ({r.status_code})")
+        print(f"[sms] reply sent ({r.status_code})")
     except Exception as e:
         print(f"[sms] send failed: {e}")
 
 
 def _process_sms(sender: str, text: str):
-    out = engine.handle(engine.session_key(sender), "sms", text)
+    out = engine.handle(engine.session_key(sender), "sms", text, sender_mask=engine.mask(sender))
     _send_sms(sender, out["reply"])
 
 
@@ -101,80 +103,40 @@ async def smsgate_webhook(req: Request, bg: BackgroundTasks):
     if data.get("event") != "sms:received":
         return {"ok": True}
     eid = data.get("id", "")
-    if eid in _seen:  # the app retries; don't answer twice
+    if eid and eid in _seen:  # the app retries on slow answers; don't reply twice
         return {"ok": True}
     _seen[eid] = time.time()
     p = data.get("payload", {})
     sender, text = str(p.get("sender") or p.get("phoneNumber") or ""), str(p.get("message") or "")
-    if C.SMS_ALLOWLIST and not any(sender.endswith(n[-9:]) for n in C.SMS_ALLOWLIST):
+    if C.SMS_ALLOWLIST and not any(sender[-9:] == n[-9:] for n in C.SMS_ALLOWLIST):
         return {"ok": True, "ignored": True}  # e.g. your personal texts
-    # Reply in the background: the gateway wants a 2xx fast, the AI may take a few seconds.
+    # Answer the gateway at once; the AI reply goes out as a new SMS a few seconds later.
     bg.add_task(_process_sms, sender, text)
     return {"ok": True}
 
 
-# ------------------------------------------------------------------ phone calls via Twilio
-# Twilio does the listening (speech-to-text) and speaking (text-to-speech); our app only sees text.
-# Speech recognition needs to know the language, so calls start with ONE keypad choice.
+# ------------------------------------------------------------------ GRIT website API
 
-CALL_LANGS = {  # digit: (lang, speech-recognition code, Twilio voice, prompt in that language)
-    "1": ("nl", "nl-NL", "Polly.Lotte", "Voor Nederlands, druk 1."),
-    "2": ("en", "en-GB", "Polly.Amy", "For English, press 2."),
-    "3": ("ar", "ar-EG", "Polly.Zeina", "للعربية، اضغط 3."),
-    "4": ("uk", "uk-UA", "Google.uk-UA-Standard-A", "Українською — натисніть 4."),
-    "5": ("tr", "tr-TR", "Polly.Filiz", "Türkçe için 5'e basın."),
-}
-BY_LANG = {v[0]: v for v in CALL_LANGS.values()}
+@app.get("/api/version")
+def version():
+    return {"v": engine.VERSION["n"], "active": len(engine._sessions)}
 
 
-def _xml(body: str) -> Response:
-    return Response(f'<?xml version="1.0" encoding="UTF-8"?><Response>{body}</Response>', media_type="application/xml")
+@app.get("/api/live")
+def live():
+    convs = db.list_conversations()
+    for c in convs:  # list view: last message only
+        c["preview"] = c["messages"][-1]["text"][:90] if c["messages"] else ""
+        c["count"] = len(c["messages"])
+        del c["messages"]
+    return {"conversations": convs, "v": engine.VERSION["n"]}
 
 
-def _say(text: str, lang: str) -> str:
-    _, code, voice, _ = BY_LANG.get(lang, BY_LANG["nl"])
-    return f'<Say voice="{voice}" language="{code}">{escape(text)}</Say>'
+@app.get("/api/live/{cid}")
+def live_one(cid: str):
+    c = db.get_conversation(cid)
+    return c or JSONResponse({"error": "not found"}, status_code=404)
 
-
-def _listen(text: str, lang: str) -> Response:
-    _, code, _, _ = BY_LANG.get(lang, BY_LANG["nl"])
-    return _xml(f'<Gather input="speech" language="{code}" speechTimeout="auto" action="/voice/twilio/turn" '
-                f'method="POST">{_say(text, lang)}</Gather><Redirect method="POST">/voice/twilio/turn</Redirect>')
-
-
-@app.post("/voice/twilio")
-async def voice_start(req: Request):
-    menu = "".join(f'<Say voice="{v}" language="{c}">{escape(p)}</Say>' for _, c, v, p in CALL_LANGS.values())
-    return _xml(f'<Gather input="dtmf" numDigits="1" timeout="8" action="/voice/twilio/lang" method="POST">'
-                f'{menu}</Gather><Redirect method="POST">/voice/twilio</Redirect>')
-
-
-@app.post("/voice/twilio/lang")
-async def voice_lang(req: Request):
-    form = await req.form()
-    lang = CALL_LANGS.get(str(form.get("Digits", "")), CALL_LANGS["1"])[0]
-    key = engine.session_key(str(form.get("From", "")))
-    existing = engine._sessions.get(key)
-    if existing:  # they were texting before: carry on the same conversation by voice
-        existing["lang"], existing["channel"] = lang, "voice"
-        return _listen(existing["last"], lang)
-    out = engine.handle(key, "voice", "", lang=lang)
-    return _listen(out["reply"], lang)
-
-
-@app.post("/voice/twilio/turn")
-async def voice_turn(req: Request):
-    form = await req.form()
-    key = engine.session_key(str(form.get("From", "")))
-    lang = engine._sessions.get(key, {}).get("lang", "nl")
-    out = engine.handle(key, "voice", str(form.get("SpeechResult", "")))
-    lang = engine._sessions.get(key, {}).get("lang", lang)
-    if out["done"]:
-        return _xml(_say(out["reply"], lang) + "<Hangup/>")
-    return _listen(out["reply"], lang)
-
-
-# ------------------------------------------------------------------ analyst API
 
 def _filtered(req: Request):
     q = req.query_params
