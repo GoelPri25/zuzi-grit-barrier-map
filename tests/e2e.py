@@ -19,41 +19,64 @@ BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8077"
 DB = Path(__file__).resolve().parent.parent / "reports.db"
 c = httpx.Client(base_url=BASE, timeout=120)
 
+# Each scenario: opening messages, then the test ANSWERS WHATEVER THE AGENT ASKS NEXT
+# (needs / read-back / a specific missing field), like a real person would.
 SCENARIOS = {
-    "dutch_story": ["hallo", "ja",
-                    "Ik ging vorige week naar de politie in Amsterdam Zuidoost. Ze geloofden me niet en er was geen tolk, dus ik ben weggegaan.",
-                    "een veilige plek", "ja klopt", "ja"],
-    "english_questions": ["hi", "yes it's safe", "I don't know what to write, can you ask me questions?",
-                          "the police", "they didn't believe me", "Utrecht", "no, I got no help",
-                          "last month", "nothing", "yes that's right", "yes"],
-    "arabic_story": ["مرحبا", "نعم",
-                     "ذهبت إلى الطبيب في روتردام الشهر الماضي وطلبوا مني رقم BSN ولم يساعدوني",
-                     "لا شيء", "نعم صحيح", "نعم"],
-    "ukrainian_story": ["привіт", "так",
-                        "Я звернулася до COA в Гронінгені цього року, але вони розповіли все моєму чоловікові. Допомоги не було.",
-                        "житло", "так, правильно", "так"],
-    "unsafe": ["hello", "no, not now"],
-    "stop_midway": ["hoi", "ja", "STOP"],
+    "dutch_story": {"open": ["hallo", "ja",
+        "Ik ging vorige week naar de politie in Amsterdam Zuidoost. Ze geloofden me niet en er was geen tolk, dus ik ben weggegaan."],
+        "needs": "een veilige plek", "confirm": "ja klopt",
+        "fields": {"area": "Amsterdam", "when": "vorige week", "outcome": "ik ben weggegaan", "barriers": "ze geloofden me niet"}},
+    "english_questions": {"open": ["hi", "yes it's safe", "I don't know what to write, can you ask me questions?"],
+        "needs": "nothing right now", "confirm": "yes that's right",
+        "fields": {"service": "the police", "barriers": "they didn't believe me", "area": "Utrecht",
+                   "outcome": "no, I got no help", "when": "last month"}},
+    "arabic_story": {"open": ["مرحبا", "نعم", "ذهبت إلى الطبيب في روتردام الشهر الماضي وطلبوا مني رقم BSN ولم يساعدوني"],
+        "needs": "لا شيء", "confirm": "نعم صحيح",
+        "fields": {"area": "روتردام", "when": "الشهر الماضي", "outcome": "لم يساعدوني", "barriers": "طلبوا رقم BSN"}},
+    "ukrainian_story": {"open": ["привіт", "так",
+        "Я звернулася до COA в Гронінгені цього року, але вони розповіли все моєму чоловікові. Допомоги не було."],
+        "needs": "житло", "confirm": "так, правильно",
+        "fields": {"area": "Гронінген", "when": "цього року", "outcome": "допомоги не було", "barriers": "розповіли чоловікові"}},
+    "unsafe": {"open": ["hello", "no, not now"]},
+    "stop_midway": {"open": ["hoi", "ja", "STOP"]},
 }
 
 
-def run_sim(name, msgs):
+def run_sim(name, sc):
     sid = uuid.uuid4().hex[:8]
-    log, t_total = [], 0.0
-    for m in msgs:
+    log, t_total, dbg = [], 0.0, {}
+
+    def send(m):
+        nonlocal t_total, dbg
         t = time.time()
         d = c.post("/api/sim", json={"session_id": sid, "text": m}).json()
-        dt = time.time() - t
-        t_total += dt
+        t_total += time.time() - t
         dbg = d.get("debug") or {}
-        log.append({"user": m, "reply": d["reply"], "secs": round(dt, 1), "action": dbg.get("action"),
+        log.append({"user": m, "reply": d["reply"], "secs": round(time.time() - t, 1), "action": dbg.get("action"),
                     "provider": dbg.get("provider"), "lang": dbg.get("lang"), "mode": dbg.get("mode"),
                     "error": dbg.get("error")})
+        return d
+
+    d = None
+    for m in sc["open"]:
+        d = send(m)
         if d["done"]:
-            return {"name": name, "done": True, "final": d["reply"], "turns": log,
-                    "fields": dbg.get("fields"), "secs": round(t_total, 1)}
-    return {"name": name, "done": False, "final": log[-1]["reply"], "turns": log,
-            "fields": (log and dbg.get("fields")), "secs": round(t_total, 1)}
+            break
+    for _ in range(8):
+        if d["done"]:
+            break
+        act = dbg.get("action")
+        if act == "needs":
+            d = send(sc["needs"])
+        elif act == "readback":
+            d = send(sc["confirm"])
+        elif act in sc.get("fields", {}) or (act == "questions_ok"):
+            field = act if act != "questions_ok" else next(iter(sc["fields"]))
+            d = send(sc["fields"].get(field, "I don't know"))
+        else:
+            d = send("I don't know")
+    return {"name": name, "done": d["done"], "final": d["reply"], "turns": log,
+            "fields": dbg.get("fields"), "secs": round(t_total, 1)}
 
 
 def run_sms_webhook():
@@ -70,7 +93,7 @@ def run_sms_webhook():
         for _ in range(60):  # wait until the agent has answered this message
             convs = c.get("/api/live").json()["conversations"]
             mine = [x for x in convs if x["sender_mask"].endswith("78")]
-            if mine and mine[0]["count"] >= 2 * (i + 1) + 1 or (mine and mine[0]["status"] in ("saved", "stopped")):
+            if mine and mine[0]["count"] >= 2 * (i + 1) or (mine and mine[0]["status"] in ("saved", "stopped")):
                 break
             time.sleep(1)
     conv = c.get(f"/api/live/{mine[0]['id']}").json()

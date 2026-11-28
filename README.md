@@ -24,8 +24,15 @@ cp .env.example .env            # add GROQ_API_KEY (free at console.groq.com)
 - GRIT website: http://localhost:8077/dashboard
 - Phone simulator: http://localhost:8077/phone
 
-No AI key at all? It still runs, using keyword matching (English questions only).
+Groq's free tier allows about 8,000 tokens per minute per model, so when one model is busy the app moves on to
+`GROQ_EXTRA_MODELS`, then Ollama. No AI key at all? It still runs, using keyword matching (English questions only).
 For a fully offline, GDPR-friendly AI: `ollama pull qwen2.5:7b` and set `LLM_ORDER=ollama`.
+
+## Test end to end
+
+With the server running: `.venv/bin/python tests/e2e.py`. It runs Dutch, English (questions), Arabic and Ukrainian
+conversations, an "unsafe" one, a STOP one, and a fake SMS-gateway conversation. It checks that reports are saved,
+that conversations appear on the website, and that no phone number is stored in plain text.
 
 ## Connect a real phone number (free, Android)
 
@@ -55,7 +62,9 @@ The cloudflared address changes on every restart, so repeat step 4 each time.
 
 ## Privacy built in
 
-- Reports contain **no phone number, name or transcript**.
+- Phone numbers are stored **only encrypted** (Fernet) plus a keyed hash to link repeat reports. The key is in `.env`,
+  not in the database. Back up `.env`; without the key the numbers can't be read.
+- Reports contain **no name or transcript**.
 - Live conversations are stored **redacted**: phone numbers, emails and postcodes are removed and the sender is masked
   (`•••• 12`). They are **deleted after 30 days** (`TRANSCRIPT_DAYS`).
 - Dashboard groups with fewer than 5 reports are hidden (`MIN_CELL`).

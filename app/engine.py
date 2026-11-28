@@ -118,7 +118,7 @@ def _turn(s: dict, channel: str, text: str) -> dict:
         r = ai.keyword_extract(stage, text, s["fields"])
         r["error"] = str(e)[:200]
     # Language: follow the person, but don't flip on a one-word "ok"/"ja" once we know it.
-    if r["lang"] and (not s.get("lang_known") or len(text.split()) >= 3):
+    if r["lang"] and (not s.get("lang_known") or len(text.split()) >= 4 or not text.isascii()):
         s["lang"], s["lang_known"] = r["lang"], True
     s["fields"] = f = r["fields"]
 
@@ -152,8 +152,8 @@ def _turn(s: dict, channel: str, text: str) -> dict:
         action = "change"
     elif stage == "safety" and f["service"] == "unknown":
         action = "intro"
-    elif r.get("wants_questions") and s["asked"] != "questions_ok" and miss:
-        action = "questions_ok"
+    elif r.get("wants_questions") and not s.get("questions_ack") and miss:
+        action, s["questions_ack"] = "questions_ok", True
     elif miss:
         action = miss[0]
     elif not s["asked_needs"] and not f["needs"]:

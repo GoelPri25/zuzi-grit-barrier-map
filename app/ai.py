@@ -62,19 +62,33 @@ def _convo(history):
 
 def _openai_compatible(base_url, key, model, system, user, timeout):
     headers = {"Authorization": f"Bearer {key}"} if key else {}
-    r = httpx.post(
-        f"{base_url}/chat/completions",
-        headers=headers,
-        timeout=timeout,
-        json={
-            "model": model,
-            "temperature": 0.2,
-            "response_format": {"type": "json_object"},
-            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-        },
-    )
+    body = {
+        "model": model,
+        "temperature": 0.2,
+        "response_format": {"type": "json_object"},
+        "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+    }
+    if "gpt-oss" in model:
+        body["reasoning_effort"] = "low"  # fewer tokens: faster, and stays inside free-tier limits
+    if "qwen3" in model:
+        body["reasoning_effort"] = "none"  # no thinking: faster
+    r = httpx.post(f"{base_url}/chat/completions", headers=headers, timeout=timeout, json=body)
     r.raise_for_status()
     return r.json()["choices"][0]["message"]["content"]
+
+
+def _groq(system, user, timeout):
+    """Try the main Groq model, then the extra ones (each has its own free-tier rate limit)."""
+    last = None
+    for model in [C.GROQ_MODEL, *C.GROQ_EXTRA_MODELS]:
+        try:
+            return _openai_compatible("https://api.groq.com/openai/v1", C.GROQ_API_KEY, model, system, user, timeout)
+        except httpx.HTTPStatusError as e:
+            last = e
+            if e.response.status_code not in (429, 400, 404, 503):
+                raise
+            print(f"[ai] groq {model}: {e.response.status_code}, trying next model")
+    raise last
 
 
 def _ollama(system, user):
@@ -109,8 +123,7 @@ def _call(system, user, timeout=25) -> tuple[dict, str]:
     for p in C.LLM_ORDER:
         try:
             if p == "groq" and C.GROQ_API_KEY:
-                raw = _openai_compatible("https://api.groq.com/openai/v1", C.GROQ_API_KEY,
-                                         C.GROQ_MODEL, system, user, timeout)
+                raw = _groq(system, user, timeout)
             elif p == "ollama":
                 raw = _ollama(system, user)
             elif p == "claude" and C.ANTHROPIC_API_KEY:
@@ -120,6 +133,7 @@ def _call(system, user, timeout=25) -> tuple[dict, str]:
             return _parse_json(raw), p
         except Exception as e:  # try the next provider
             errors.append(f"{p}: {e}")
+            print(f"[ai] {p} failed: {str(e)[:160]}")
     raise RuntimeError("; ".join(errors) or "no AI provider configured")
 
 

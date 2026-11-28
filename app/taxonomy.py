@@ -88,7 +88,7 @@ NEEDS = {
 AREAS = ["Amsterdam", "Rotterdam", "Den Haag", "Utrecht", "Eindhoven", "Groningen"]
 
 # Must be known before we read back and save. Everything else is optional.
-REQUIRED = ["service", "area", "when", "barriers", "outcome"]
+REQUIRED = ["service", "barriers", "area", "outcome", "when"]  # also the order we ask in
 FAIL_OUTCOMES = {"no_help", "gave_up"}
 
 
