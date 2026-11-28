@@ -12,7 +12,7 @@ Every change is written to the `conversations` table so the GRIT website updates
 import secrets
 import threading
 import time
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 
 from . import ai, crypto, db, texts
 from . import taxonomy as tx
@@ -374,6 +374,7 @@ def _save_report(s: dict) -> str:
         "sender_enc": s["conv"]["sender_enc"], "sender_hash": s["conv"]["sender_hash"],
         "staff_name_enc": crypto.encrypt_text(f.get("staff_name", "")),
         "attachments": len(s.get("files", [])),
+        "received_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "live": True,
         "place": ai.canonical(f["place"], db.distinct("place")),
         "theme": ai.canonical(f["other_theme"], db.distinct("theme"), cutoff=0.75) if f["other_barrier"] else "",
     })

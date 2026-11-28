@@ -57,7 +57,7 @@ def conn():
         c.close()
 
 
-EXTRA_COLUMNS = {"reports": ["sender_enc", "sender_hash", "reporter", "staff_name_enc", "attachments"], "conversations": ["sender_enc", "sender_hash"]}
+EXTRA_COLUMNS = {"reports": ["sender_enc", "sender_hash", "reporter", "staff_name_enc", "attachments", "received_at", "live"], "conversations": ["sender_enc", "sender_hash"]}
 
 
 def init():
@@ -74,13 +74,14 @@ def insert(r: dict):
     with conn() as c:
         c.execute(
             """INSERT INTO reports (ref, created_at, channel, lang, service, area, place, when_, staff_role,
-               harm_type, barriers, other_barrier, theme, outcome, needs, summary, sender_enc, sender_hash, reporter, staff_name_enc, attachments)
-               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+               harm_type, barriers, other_barrier, theme, outcome, needs, summary, sender_enc, sender_hash, reporter, staff_name_enc, attachments, received_at, live)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
             (r["ref"], r["created_at"], r["channel"], r.get("lang", "en"), r["service"], r["area"],
              r.get("place", ""), r["when"], r.get("staff_role", "unknown"), r.get("harm_type", "unknown"),
              json.dumps(r["barriers"]), r.get("other_barrier", ""), r.get("theme", ""), r["outcome"],
              json.dumps(r.get("needs", [])), r.get("summary", ""), r.get("sender_enc", ""),
-             r.get("sender_hash", ""), r.get("reporter", "unknown"), r.get("staff_name_enc", ""), str(r.get("attachments", 0))),
+             r.get("sender_hash", ""), r.get("reporter", "unknown"), r.get("staff_name_enc", ""), str(r.get("attachments", 0)),
+             r.get("received_at", ""), "1" if r.get("live") else "0"),
         )
 
 
@@ -185,3 +186,19 @@ def get_attachment(att_id: str) -> dict | None:
     with conn() as c:
         r = c.execute("SELECT * FROM attachments WHERE id=?", (att_id,)).fetchone()
         return dict(r) if r else None
+
+
+def live_reports() -> list[dict]:
+    """Reports that came from real Zuzi chats (not the demo seed), with the conversation's channel signals."""
+    with conn() as c:
+        rows = c.execute("SELECT * FROM reports WHERE live = '1' ORDER BY id").fetchall()
+        out = []
+        for row in rows:
+            d = dict(row)
+            d["when"] = d.pop("when_")
+            d["barriers"] = json.loads(d["barriers"] or "[]")
+            d["needs"] = json.loads(d["needs"] or "[]")
+            conv = c.execute("SELECT messages FROM conversations WHERE report_ref = ?", (d["ref"],)).fetchone()
+            d["used_voice"] = bool(conv and "🎤" in (conv[0] or ""))
+            out.append(d)
+        return out

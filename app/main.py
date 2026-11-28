@@ -20,7 +20,7 @@ import httpx
 from fastapi import BackgroundTasks, FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
 
-from . import ai, crypto, db, engine, stats
+from . import ai, crypto, db, engine, grit_export, stats
 from . import config as C
 from . import taxonomy as tx
 
@@ -312,6 +312,14 @@ def get_attachment(att_id: str, req: Request):
         return PlainTextResponse("Not found", status_code=404)
     return Response(crypto.decrypt_bytes(path.read_bytes()), media_type=a["mime"],
                     headers={"Content-Disposition": f'inline; filename="{a["filename"]}"'})
+
+
+@app.get("/api/grit/reports")
+def grit_reports(req: Request):
+    """Live Zuzi reports in the GRIT dashboard schema (Tier 1 RawReport). This laptop only."""
+    if "cf-connecting-ip" in req.headers:
+        return PlainTextResponse("Only available on the GRIT laptop.", status_code=403)
+    return {"version": engine.VERSION["n"], "reports": [grit_export.to_raw(r) for r in db.live_reports()]}
 
 
 @app.get("/api/reports")

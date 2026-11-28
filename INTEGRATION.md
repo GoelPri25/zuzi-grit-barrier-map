@@ -17,7 +17,7 @@ CORS is open for GET, so a dashboard on another address (e.g. `localhost:3000`, 
 | `GET /api/live` | Conversations (newest first), redacted, sender masked |
 | `GET /api/live/{id}` | One conversation: messages, what the AI understood, attachments list |
 | `GET /api/meta` | Labels for every category key (services, barriers, outcomes, reporter, needs, …) |
-| `GET /api/version` | `{"n": 42}`. Goes up on every change, so poll it every 2 s and refetch when it changes |
+| `GET /api/version` | `{"v": 42, "active": 2}`. Goes up on every change, so poll it every 2 s and refetch when it changes |
 | `GET /api/insights` | 4–6 AI-written findings from the aggregated numbers only |
 | `GET /api/export.csv` | All reports as CSV |
 
