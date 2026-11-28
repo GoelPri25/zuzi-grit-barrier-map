@@ -32,6 +32,8 @@ Return ONLY a JSON object with these keys:
 - "wants_questions": true if in their LAST message they prefer to be asked questions rather than tell it
    themselves (e.g. "ask me", "questions please", "I don't know what to write", "buza")
 - "fields": object with
+   reporter: one of {list(tx.REPORTER)}  (self = it happened to them; helper = they are helping someone;
+             witness = they saw it happen to someone at a service)
    service: one of {list(tx.SERVICES)}  (tcc = Thuthuzela Care Centre; social_dev = social worker / DSD;
             helpline = GBV Command Centre or a hotline; police = any SAPS station or police officer)
    area: one of {tx.AREAS} or ""        (map townships/suburbs to their city: {tx.AREA_HINTS})
@@ -41,11 +43,14 @@ Return ONLY a JSON object with these keys:
    harm_type: one of {list(tx.HARM)}    (only if they volunteer it; never infer details)
    barriers: list from {list(tx.BARRIERS)}
       ("come back tomorrow" -> come_back_later; refused because not South African / no SA ID -> foreign_national;
-       no rape kit, no PEP, no ARVs -> no_exam; police would not open a case/docket -> case_not_opened)
+       no rape kit, no PEP, no ARVs -> no_exam; police would not open a case/docket -> case_not_opened;
+       nowhere private to talk -> no_private_room; if they just say "Other" without saying what, use ["other"]
+       and leave other_barrier "")
    other_barrier: short neutral ENGLISH phrase for a barrier not in the list, else ""
    other_theme: 2-4 word ENGLISH label for other_barrier (reuse one of THEMES if it fits), else ""
-   outcome: one of {list(tx.OUTCOME)}   (left / walked out / gave up -> gave_up; nothing done -> no_help)
-   needs: what they want to happen next, list from {list(tx.NEEDS)}
+   outcome: one of {list(tx.OUTCOME)}   (left / walked out / gave up -> gave_up; nothing done -> no_help;
+            went to another place -> went_elsewhere; still trying -> still_trying)
+   needs: what they want to happen next ("skip" / nothing -> []), list from {list(tx.NEEDS)}
    summary: ONE neutral sentence IN ENGLISH about the help-seeking experience only. No names, numbers,
             addresses and NO details of the abuse.
 Keep earlier values (FIELDS SO FAR) unless the person corrects them. Use "unknown"/"" when not said."""
@@ -62,7 +67,9 @@ Rules:
   (e.g. "You said the police sent you away. Which town was that station in?").
 - Never judge, never ask "why", never promise outcomes, never give legal or medical advice.
 - You may start with a very short acknowledgement (e.g. "Thank you for telling me." / "That should not have happened.").
-Return ONLY JSON: {"reply": "..."}"""
+- If answer buttons will be shown, do NOT list the options in your text; just ask the question
+  (you may add "Tap an answer or write in your own words.").
+Return ONLY JSON: {"reply": "..."} (plus "options" when asked)."""
 
 
 def _convo(history):
@@ -182,6 +189,7 @@ def clean_fields(f: dict, prev: dict) -> dict:
     """Small models make mistakes: coerce everything back into the fixed categories."""
     out = dict(prev)
     f = f or {}
+    out["reporter"] = _one(f.get("reporter", prev.get("reporter", "unknown")), tx.REPORTER)
     out["service"] = _one(f.get("service", prev["service"]), tx.SERVICES)
     area = str(f.get("area", prev["area"]) or "")
     m = difflib.get_close_matches(area, tx.AREAS, n=1, cutoff=0.6) if area else []
@@ -218,14 +226,22 @@ def extract(history, fields, themes) -> dict:
     }
 
 
-def phrase(instruction: str, lang: str, channel: str, history) -> str:
+def phrase(instruction: str, lang: str, channel: str, history, options=None) -> tuple[str, list]:
+    """Returns (reply, options). Options (tap buttons) are translated to LANG in the same call."""
     user = (f"LANG: {lang}\nCHANNEL: {channel}\nRECENT CONVERSATION:\n{_convo(history[-4:])}\n\n"
             f"WHAT TO SAY NOW: {instruction}")
+    if options and lang != "en":
+        user += (f"\n\nALSO translate these answer buttons into LANG, same order, short (max 4 words each), "
+                 f"and return them as \"options\": {json.dumps(options, ensure_ascii=False)}")
     data, _ = _call(PHRASE_SYSTEM, user, timeout=20)
     reply = str(data.get("reply") or "").strip()
     if not reply:
         raise ValueError("empty reply")
-    return reply
+    opts = options or []
+    got = data.get("options")
+    if options and lang != "en" and isinstance(got, list) and len(got) == len(options):
+        opts = [str(x)[:40] for x in got]
+    return reply, opts
 
 
 # ---------------------------------------------------------------- dashboard insights
@@ -305,6 +321,13 @@ def keyword_extract(stage, text, fields) -> dict:
                 if any(w in low for w in words):
                     f[field] = key
                     break
+    if f.get("reporter", "unknown") == "unknown":
+        if any(w in low for w in ["helping", "my friend", "my sister", "my daughter", "someone"]):
+            f["reporter"] = "helper"
+        elif any(w in low for w in ["saw it", "i saw", "witness"]):
+            f["reporter"] = "witness"
+        elif any(w in low for w in ["happened to me", " me ", "myself"]):
+            f["reporter"] = "self"
     f["barriers"] = sorted(set(f["barriers"]) | {k for k, ws in BARRIER_KW.items() if any(w in low for w in ws)})
     if not f["area"]:
         for a in tx.AREAS:

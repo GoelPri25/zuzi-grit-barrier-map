@@ -16,7 +16,6 @@ from datetime import date, datetime
 
 from . import ai, crypto, db, texts
 from . import taxonomy as tx
-from .config import EMERGENCY_TEXT
 
 TTL = 30 * 60                     # an idle conversation expires after 30 minutes
 _sessions: dict[str, dict] = {}
@@ -76,21 +75,27 @@ def handle(sender: str, channel: str, text: str, sender_mask: str = "") -> dict:
                 _log(s, "user", text)
             welcome = texts.WELCOME_SMS if channel == "sms" else texts.WELCOME
             _log(s, "line", welcome)
-            s["last"] = welcome
+            s["last"], s["options"] = welcome, OPTIONS["welcome"]
             _persist(s)
-            return {"reply": welcome, "done": False, "debug": _dbg(s, {}, "welcome")}
+            return {"reply": welcome, "done": False, "options": s["options"], "debug": _dbg(s, {}, "welcome")}
 
     s["updated"], s["channel"] = time.time(), channel
     if not text:
-        return {"reply": s["last"], "done": False, "debug": _dbg(s, {}, "repeat")}
-    _log(s, "user", text)
+        return {"reply": s["last"], "done": False, "options": s.get("options", []), "debug": _dbg(s, {}, "repeat")}
 
     if text.lower().removeprefix("🎤").strip(" .!") in texts.STOP_WORDS:
-        reply = texts.pick(texts.EXIT, s["lang"])
+        _log(s, "user", text)
+        reply = texts.EXIT
         _log(s, "line", reply)
         _persist(s, "stopped")
         _sessions.pop(key, None)
-        return {"reply": reply, "done": True, "debug": _dbg(s, {}, "stopped")}
+        return {"reply": reply, "done": True, "options": [], "wipe": True, "debug": _dbg(s, {}, "stopped")}
+
+    # "2" = the second answer button (works like USSD / basic phones)
+    opts = s.get("options") or []
+    if text.isdigit() and 1 <= int(text) <= len(opts):
+        text = opts[int(text) - 1]
+    _log(s, "user", text)
 
     out = _turn(s, channel, text)
     if out["done"]:
@@ -135,11 +140,24 @@ def _turn(s: dict, channel: str, text: str) -> dict:
     miss = tx.missing(f, s["skipped"])
 
     # ---- the APP decides what happens next
+    if r.get("in_danger_now") and not s.get("warned"):
+        # Emergency first. If they can't talk, stop here; otherwise they may carry on afterwards.
+        s["warned"] = True
+        reply = texts.EMERGENCY
+        _log(s, "line", reply)
+        end = stage == "safety" or r["safe_to_talk"] == "no"
+        if end:
+            _persist(s, "unsafe")
+            return {"reply": reply, "done": True, "options": [], "emergency": True, "debug": _dbg(s, r, "emergency")}
+        s["last"], s["options"] = reply, []
+        _persist(s)
+        return {"reply": reply, "done": False, "options": [], "emergency": True, "debug": _dbg(s, r, "emergency")}
+
     if stage == "safety" and r["safe_to_talk"] == "no":
         reply = texts.pick(texts.UNSAFE, s["lang"])
         _log(s, "line", reply)
         _persist(s, "unsafe")
-        return {"reply": reply, "done": True, "debug": _dbg(s, r, "unsafe")}
+        return {"reply": reply, "done": True, "options": [], "debug": _dbg(s, r, "unsafe")}
 
     if stage == "confirm" and r["confirmed"] == "yes" and not miss:
         ref = _save_report(s)
@@ -147,14 +165,21 @@ def _turn(s: dict, channel: str, text: str) -> dict:
         _log(s, "line", reply)
         s["conv"]["report_ref"] = ref
         _persist(s, "saved")
-        return {"reply": reply, "done": True, "debug": _dbg(s, r, "saved")}
+        return {"reply": reply, "done": True, "options": [], "debug": _dbg(s, r, "saved")}
 
+    extra = s.setdefault("asked_extra", [])
     if stage == "confirm" and r["confirmed"] == "no" and f == before:
         action = "change"
-    elif stage == "safety" and f["service"] == "unknown":
-        action = "intro"
+    elif stage == "safety" and miss and miss[0] == "reporter":
+        action = "first"          # welcome + first question (who is this about?)
     elif r.get("wants_questions") and not s.get("questions_ack") and miss:
         action, s["questions_ack"] = "questions_ok", True
+    elif f["service"] == "other" and not f["place"] and "service_other" not in extra:
+        action = "service_other"  # they tapped "Other": ask them to name the place
+        extra.append(action)
+    elif "other" in f["barriers"] and not f["other_barrier"] and "barrier_other" not in extra:
+        action = "barrier_other"  # they tapped "Other": ask what happened THERE (never the abuse)
+        extra.append(action)
     elif miss:
         action = miss[0]
     elif not s["asked_needs"] and not f["needs"]:
@@ -162,42 +187,62 @@ def _turn(s: dict, channel: str, text: str) -> dict:
     else:
         action = "readback"
     s["stage"] = "confirm" if action == "readback" else "collect"
-    s["asked"] = miss[0] if action == "questions_ok" and miss else action
+    s["asked"] = miss[0] if action in ("questions_ok", "first") and miss else action
 
-    reply = _say(action, s, r, channel, miss)
-    if r.get("in_danger_now"):
-        reply = f"{EMERGENCY_TEXT} {reply}"
+    reply, options = _say(action, s, r, channel, miss)
     _log(s, "line", reply)
-    s["last"] = reply
+    s["last"], s["options"] = reply, options
     _persist(s, "confirming" if action == "readback" else "active")
-    return {"reply": reply, "done": False, "debug": _dbg(s, r, action)}
+    return {"reply": reply, "done": False, "options": options, "debug": _dbg(s, r, action)}
 
 
 # ---------------------------------------------------------------- what to say
 
 INSTRUCTIONS = {
-    "intro": ("Thank them. Say clearly they do NOT need to tell us what was done to them. Say we want to hear about "
-              "when they looked for help (police, clinic, court, an organisation...) and it went wrong, for example "
-              "being told to come back later, refused because of papers, or not taken seriously. Invite them to tell "
-              "it in their own words, by text or voice note, or to say 'ask me' and we will ask a few short questions."),
+    "first": ("Thank them. Say warmly that they do NOT need to tell us what was done to anyone; we only want to hear "
+              "about when someone looked for help (police, clinic, court...) and it went wrong. Then ask who this is "
+              "about: something that happened to them, someone they are helping, or something they saw at a service."),
     "questions_ok": "Say: of course, a few short questions. Then ask the first one: {first}",
-    "service": ("Gently ask where they went for help (for example a police station, clinic, Thuthuzela Care Centre, "
-                "court or an organisation). If they already hinted at it, refer to that."),
-    "barriers": "Ask what went wrong or got in the way when they asked for help there (what the staff did or didn't do).",
+    "reporter": "Ask who this is about: something that happened to them, someone they are helping, or something they saw at a service.",
+    "service": "Ask where they (or the person) went for help. If they already hinted at it, refer to that.",
+    "service_other": "Ask them to tell you the name or type of the place where they went for help.",
+    "barriers": "Ask what went wrong there: what the staff did or did not do.",
+    "barrier_other": ("Ask them to tell you in their own words exactly what happened AT THAT PLACE: what the staff "
+                      "said or did, or did not do. Make clear we only mean what happened there, not the abuse."),
     "area": "Ask which town or area that place was in, linking to what they told you.",
     "outcome": "Ask whether, in the end, they got the help they needed.",
-    "when": "Ask roughly when this was (this week, this month, longer ago is fine).",
-    "needs": ("Ask what they would like to happen next, for example: just record it, complain, take it further "
-              "legally, or get help now. Say it is fine to skip."),
+    "when": "Ask roughly when this was.",
+    "needs": "Ask what they would like to happen next. Say it is fine to skip.",
     "change": "Ask what we should change or correct.",
-    "readback": "Briefly read back this summary in their language, then ask if it is right: {summary}",
+    "readback": ("Briefly read back this summary in their language: {summary} Then say this is not a police report and "
+                 "nothing here names them, and ask if it is right and if we may save it."),
 }
+OPTIONS = {  # answer buttons, translated to the person's language by the AI (tap, or type the number)
+    "welcome": ["Yes, I'm safe", "Not right now", "I'm in danger"],
+    "reporter": ["It happened to me", "I'm helping someone", "I saw it at a service"],
+    "service": ["Police station", "Clinic or hospital", "Thuthuzela Care Centre", "Court (protection order)",
+                "Shelter or social worker", "Home Affairs", "Other"],
+    "barriers": ["Sent away", "Told to come back later", "Not believed or blamed", "Refused to open a case",
+                 "Refused as a foreigner", "No one spoke my language", "No private place to talk",
+                 "Treated rudely", "Other"],
+    "area": tx.AREAS + ["Somewhere else"],
+    "outcome": ["I got help", "Partly", "I went somewhere else", "I gave up for now", "Still trying", "No help"],
+    "when": ["This week", "This month", "This year", "Longer ago"],
+    "needs": ["Just record it", "Make a complaint", "Take it further (legal)", "Get help now", "Skip"],
+    "readback": ["Yes, save it", "Change something"],
+}
+OPTIONS["first"] = OPTIONS["reporter"]
 FALLBACK = {  # English wording if no AI is reachable
+    "first": ("Thank you. You don't need to tell us what was done to anyone. Is this about: something that happened "
+              "to you, someone you're helping, or something you saw at a service?"),
+    "reporter": "Is this about: something that happened to you, someone you're helping, or something you saw at a service?",
+    "service_other": "Where did you go? Tell me the name of the place.",
+    "barrier_other": "Tell me in your own words what happened there: what did the staff do or not do?",
     "intro": ("You don't need to tell us what was done to you. Tell us where you went for help and what went wrong, "
               "by text or voice note. Or say 'ask me' and we'll ask a few short questions."),
     "needs": "What would you like to happen next? (Just record it, complain, legal action, help now.) You can skip this.",
     "change": "What should we change?",
-    "readback": "So: {summary} Is that right?",
+    "readback": "So: {summary} This is not a police report and nothing here names you. Is it right, and may I save it?",
 }
 
 
@@ -221,23 +266,27 @@ def _readback_text(f: dict) -> str:
     return out
 
 
-def _say(action: str, s: dict, r: dict, channel: str, miss: list) -> str:
+def _say(action: str, s: dict, r: dict, channel: str, miss: list) -> tuple[str, list]:
     summary = _readback_text(s["fields"])
     first = INSTRUCTIONS.get(miss[0], "") if miss else ""
     instr = INSTRUCTIONS[action].format(summary=summary, first=first)
+    opt_key = miss[0] if action == "questions_ok" and miss else action
+    options = [] if channel == "sms" else OPTIONS.get(opt_key, [])
+    if options:
+        instr += " Answer buttons will be shown under your message."
     if r.get("describing_abuse"):
         instr = ("First, thank them for trusting us and gently say they don't need to share that part here; we only "
                  "want to know about the place where they asked for help. Do NOT ask anything about the abuse. "
                  "Then: " + instr)
     if "error" not in r:
         try:
-            return ai.phrase(instr, s["lang"], channel, s["history"])
+            return ai.phrase(instr, s["lang"], channel, s["history"], options)
         except Exception:
             pass
     if action == "questions_ok":
         action = miss[0] if miss else "readback"
     text = FALLBACK.get(action) or ai.QUESTIONS.get(action, "Could you tell me a bit more?")
-    return text.format(summary=summary)
+    return text.format(summary=summary), options
 
 
 def _save_report(s: dict) -> str:

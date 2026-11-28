@@ -146,6 +146,7 @@ def compute(reports: list[dict]) -> dict:
         "barriers": dist("barriers", tx.BARRIERS, multi=True),
         "outcomes": dist("outcome", tx.OUTCOME),
         "needs": dist("needs", tx.NEEDS, multi=True),
+        "reporters": [x for x in dist("reporter", tx.REPORTER) if x["key"] not in ("unknown", "", None)],
         "langs": dist("lang", {}),
         "channels": dist("channel", {}),
         "staff_fail": [{"key": k, "label": tx.STAFF[k], "count": v} for k, v in staff_fail.most_common() if v >= MIN_CELL],

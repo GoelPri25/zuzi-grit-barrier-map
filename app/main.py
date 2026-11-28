@@ -67,7 +67,7 @@ def phone():
 @app.get("/api/meta")
 def meta():
     return {"services": tx.SERVICES, "barriers": tx.BARRIERS, "outcomes": tx.OUTCOME, "areas": tx.AREAS,
-            "staff": tx.STAFF, "needs": tx.NEEDS, "when": tx.WHEN, "providers": ai.provider_status(),
+            "staff": tx.STAFF, "needs": tx.NEEDS, "reporter": tx.REPORTER, "when": tx.WHEN, "providers": ai.provider_status(),
             "min_cell": C.MIN_CELL, "transcript_days": C.TRANSCRIPT_DAYS}
 
 
@@ -262,7 +262,13 @@ async def chat(req: Request):
     d = await req.json()
     sender, mask = _app_sender(d.get("device_id", ""))
     out = engine.handle(sender, "app", str(d.get("text", ""))[:2000], sender_mask=mask)
-    return {"reply": out["reply"], "done": out["done"], "lang": out["debug"].get("lang", "en")}
+    return _app_out(out)
+
+
+def _app_out(out: dict, **extra) -> dict:
+    return {"reply": out["reply"], "done": out["done"], "lang": out["debug"].get("lang", "en"),
+            "options": out.get("options", []), "emergency": out.get("emergency", False),
+            "wipe": out.get("wipe", False), **extra}
 
 
 @app.post("/api/voice")
@@ -281,7 +287,7 @@ async def voice(req: Request):
     if not heard:
         return {"heard": "", "reply": "Sorry, I couldn't hear that. Please try again or type.", "done": False, "lang": "en"}
     out = engine.handle(sender, "app", "🎤 " + heard, sender_mask=mask)
-    return {"heard": heard, "reply": out["reply"], "done": out["done"], "lang": out["debug"].get("lang", "en")}
+    return _app_out(out, heard=heard)
 
 
 @app.get("/api/public")
@@ -340,7 +346,7 @@ def api_insights(req: Request):
 def export(req: Request):
     rows = _filtered(req)
     buf = io.StringIO()
-    cols = ["ref", "created_at", "channel", "lang", "service", "area", "place", "when", "staff_role",
+    cols = ["ref", "created_at", "channel", "lang", "reporter", "service", "area", "place", "when", "staff_role",
             "harm_type", "barriers", "other_barrier", "theme", "outcome", "needs", "summary"]
     w = csv.DictWriter(buf, fieldnames=cols, extrasaction="ignore")
     w.writeheader()

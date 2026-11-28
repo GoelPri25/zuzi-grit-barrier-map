@@ -84,8 +84,8 @@ def main():
         # Make Cape Town police get noticeably worse in recent weeks (shows a trend)
         age = int(random.triangular(0, 84, 10))
         pf = p_fail + (0.15 if (service, area) == ("police", "Cape Town") and age < 28 else 0)
-        outcome = random.choice(["no_help", "gave_up"]) if random.random() < pf else random.choice(
-            ["got_help", "partly", "got_help"])
+        outcome = random.choice(["no_help", "gave_up", "went_elsewhere"]) if random.random() < pf else random.choice(
+            ["got_help", "partly", "got_help", "still_trying"])
         places = PLACES.get((service, area), [""])
         db.insert({
             "ref": "".join(secrets.choice("ABCDEFGHJKMNPQRSTUVWXYZ23456789") for _ in range(4)) + str(i),
@@ -97,6 +97,7 @@ def main():
             "staff_role": staff if random.random() < 0.7 else "unknown",
             "harm_type": random.choice(["unknown", "unknown", "prefer_not", "physical", "threats_control",
                                         "sexual", "online", "financial"]),
+            "reporter": random.choices(["self", "helper", "witness"], [6, 3, 1])[0],
             "barriers": barriers, "other_barrier": other_barrier, "theme": theme, "outcome": outcome,
             "needs": random.sample(NEEDS, k=random.choice([0, 1, 1, 2])),
             "summary": sentence(service, barriers, outcome),

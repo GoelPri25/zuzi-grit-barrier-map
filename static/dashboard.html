@@ -392,6 +392,7 @@ function renderPatterns(){
   // Outcomes / needs / who / languages
   const hb = (arr, labeler, n) => arr.map(x => `<div class="hbar" data-tv="${x.pct ?? Math.round(100*x.count/n)}%" data-tl="${esc(labeler(x))} · ${x.count} reports"><span>${esc(labeler(x))}</span><span class="track"><span class="fill" style="display:block;width:${x.pct ?? Math.round(100*x.count/n)}%"></span></span><span class="num">${x.pct ?? Math.round(100*x.count/n)}%</span></div>`).join("");
   html.push(`<div class="card c4"><h2>Outcome</h2><p class="desc">What happened in the end.</p>${hb(s.outcomes, x => x.label, s.n)}</div>`);
+  html.push(`<div class="card c4"><h2>Who reported</h2><p class="desc">Survivors themselves, people helping them, or witnesses at a service.</p>${s.reporters && s.reporters.length ? hb(s.reporters, x => x.label, s.n) : `<p class="empty">Not enough data.</p>`}</div>`);
   html.push(`<div class="card c4"><h2>What they want to happen next</h2><p class="desc">Optional question at the end of each conversation.</p>${hb(s.needs.slice(0, 7), x => x.label, s.n)}</div>`);
   html.push(`<div class="card c4"><h2>Who they spoke to, when it failed</h2><p class="desc">Roles only, never names.</p>
     ${s.staff_fail.length ? hb(s.staff_fail, x => x.label, s.staff_fail.reduce((a, b) => a + b.count, 0)) : `<p class="empty">Not enough data.</p>`}
@@ -492,7 +493,7 @@ async function loadConv(id){
   if (c.error) return;
   const f = c.fields || {}, tags = (a, m) => (a||[]).map(x => `<span class="tag">${esc(m(x))}</span>`).join("") || "—";
   const rows = [
-    ["Status", stHtml(c.status)], ["Channel", chan(c.channel, true)], ["Language", esc(LANG[c.lang] || c.lang || "—")], ["Way of telling", mode(c.mode)],
+    ["Status", stHtml(c.status)], ["Who", esc((META.reporter||{})[f.reporter] || "—")], ["Channel", chan(c.channel, true)], ["Language", esc(LANG[c.lang] || c.lang || "—")], ["Way of telling", mode(c.mode)],
     ["Service", esc(svc(f.service))], ["City", esc(f.area || "—")], ["Place", esc(f.place || "—")],
     ["When", esc((META.when||{})[f.when] || "—")], ["Spoke to", esc((META.staff||{})[f.staff_role] || "—")],
     ["Barriers", tags(f.barriers, bar)], ["Other issue", esc(f.other_barrier || "—")], ["Outcome", esc(outc(f.outcome))],

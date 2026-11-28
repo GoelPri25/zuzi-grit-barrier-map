@@ -33,6 +33,7 @@ BARRIERS = {
     "discrimination": "Discriminated (sexuality, sex work, HIV)",
     "language": "Language / no interpreter",
     "privacy": "Information shared without consent",
+    "no_private_room": "No private place to talk",
     "bribe": "Asked for money / a bribe",
     "cost": "Cost or transport",
     "other": "Other",
@@ -61,6 +62,8 @@ WHEN = {
 OUTCOME = {
     "got_help": "Got help",
     "partly": "Partly helped",
+    "went_elsewhere": "Went somewhere else",
+    "still_trying": "Still trying",
     "no_help": "No help",
     "gave_up": "Gave up",
     "unknown": "Not said",
@@ -89,6 +92,14 @@ NEEDS = {
     "contact_me": "GRIT may contact them",
 }
 
+# Who is reporting (the challenge's user is often a community member, not the survivor)
+REPORTER = {
+    "self": "Happened to them",
+    "helper": "Someone helping a survivor",
+    "witness": "Saw it at a service",
+    "unknown": "Not said",
+}
+
 AREAS = ["Johannesburg", "Cape Town", "Durban", "Pretoria", "Gqeberha", "Bloemfontein"]
 # Townships / suburbs → city, so reports group properly
 AREA_HINTS = ("Soweto, Alexandra, Diepsloot, Hillbrow -> Johannesburg; Khayelitsha, Gugulethu, Mitchells Plain, "
@@ -96,13 +107,13 @@ AREA_HINTS = ("Soweto, Alexandra, Diepsloot, Hillbrow -> Johannesburg; Khayelits
               "Pretoria; Motherwell, New Brighton, Port Elizabeth -> Gqeberha; Mangaung, Botshabelo -> Bloemfontein")
 
 # Must be known before we read back and save. Everything else is optional.
-REQUIRED = ["service", "barriers", "area", "outcome", "when"]  # also the order we ask in
+REQUIRED = ["reporter", "service", "barriers", "area", "outcome", "when"]  # also the order we ask in
 FAIL_OUTCOMES = {"no_help", "gave_up"}
 
 
 def empty_fields() -> dict:
     return {
-        "service": "unknown", "area": "", "place": "", "when": "unknown",
+        "reporter": "unknown", "service": "unknown", "area": "", "place": "", "when": "unknown",
         "staff_role": "unknown", "harm_type": "unknown", "barriers": [],
         "other_barrier": "", "other_theme": "", "outcome": "unknown",
         "needs": [], "summary": "",

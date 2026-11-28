@@ -4,9 +4,21 @@ Non-English lines were drafted by AI: have a native speaker check them before re
 
 # First reply, before we know their language. No menu: they just answer in any language.
 WELCOME = (
-    "Hi, this is Zuzi from GRIT 🔒 A private chat. Is it safe for you to chat right now? "
-    "Type or send a voice note, in any language. Send STOP any time."
+    "Hi, I'm Zuzi 🌻 I'm here to listen, no judging. This chat is private.\n"
+    "First, are you safe to chat right now?\n"
+    "Tap an answer, type, or send a voice note, in any language. Type 0 anytime to leave."
 )
+
+EMERGENCY = (
+    "I'm worried about you. Please get help now 💛\n"
+    "Police: 10111 (from a cell phone: 112)\n"
+    "GBV Command Centre (free, 24/7): 0800 428 428\n"
+    "No airtime? Please-call-me: *120*7867#\n"
+    "Can't talk? SMS help to 31531"
+)
+
+# Neutral on purpose: if someone checks the phone, it looks like nothing.
+EXIT = "Thanks, your airtime query is closed."
 
 WELCOME_SMS = ("Hi, this is Zuzi from GRIT. Private chat. Is it safe for you to text right now? "
                "Write in any language. Send STOP any time.")
@@ -21,14 +33,6 @@ ACK = {
     "pt": "Obrigada. Ref {ref}.",
     "fr": "Merci. Réf {ref}.",
     "sn": "Ndatenda. Ref {ref}.",
-}
-EXIT = {
-    "en": "Stopped. Nothing was saved.",
-    "zu": "Kumisiwe. Akukho okugciniwe.",
-    "xh": "Kumisiwe. Akukho nto igciniweyo.",
-    "af": "Gestop. Niks is gestoor nie.",
-    "pt": "Parado. Nada foi guardado.",
-    "fr": "Arrêté. Rien n'a été enregistré.",
 }
 UNSAFE = {
     "en": "OK. Nothing was saved. Message us again any time.",

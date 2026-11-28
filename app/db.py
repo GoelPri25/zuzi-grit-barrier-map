@@ -48,7 +48,7 @@ def conn():
         c.close()
 
 
-EXTRA_COLUMNS = {"reports": ["sender_enc", "sender_hash"], "conversations": ["sender_enc", "sender_hash"]}
+EXTRA_COLUMNS = {"reports": ["sender_enc", "sender_hash", "reporter"], "conversations": ["sender_enc", "sender_hash"]}
 
 
 def init():
@@ -65,13 +65,13 @@ def insert(r: dict):
     with conn() as c:
         c.execute(
             """INSERT INTO reports (ref, created_at, channel, lang, service, area, place, when_, staff_role,
-               harm_type, barriers, other_barrier, theme, outcome, needs, summary, sender_enc, sender_hash)
-               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+               harm_type, barriers, other_barrier, theme, outcome, needs, summary, sender_enc, sender_hash, reporter)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
             (r["ref"], r["created_at"], r["channel"], r.get("lang", "en"), r["service"], r["area"],
              r.get("place", ""), r["when"], r.get("staff_role", "unknown"), r.get("harm_type", "unknown"),
              json.dumps(r["barriers"]), r.get("other_barrier", ""), r.get("theme", ""), r["outcome"],
              json.dumps(r.get("needs", [])), r.get("summary", ""), r.get("sender_enc", ""),
-             r.get("sender_hash", "")),
+             r.get("sender_hash", ""), r.get("reporter", "unknown")),
         )
 
 
