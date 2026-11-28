@@ -46,7 +46,7 @@ Return ONLY a JSON object with these keys:
    staff_name: the name (or badge number) of the staff member they dealt with, ONLY if the person gives it, else ""
    harm_type: one of {list(tx.HARM)}    (only if they volunteer it; never infer details)
    barriers: list from {list(tx.BARRIERS)}
-      ("come back tomorrow" -> come_back_later; refused because not South African / no SA ID -> foreign_national;
+      ("come back tomorrow" -> come_back_later; "it was full" / "no space" / "no beds" -> turned_away; refused because not South African / no SA ID -> foreign_national;
        no rape kit, no PEP, no ARVs -> no_exam; police would not open a case/docket -> case_not_opened;
        nowhere private to talk -> no_private_room; a complaint/report that nobody acted on -> complaint_ignored; if they just say "Other" without saying what, use ["other"]
        and leave other_barrier "")
@@ -296,7 +296,7 @@ BARRIER_KW = {
     "come_back_later": ["come back", "tomorrow", "later", "monday"],
     "not_believed": ["believe", "blamed", "lying", "my fault"],
     "case_not_opened": ["case", "docket", "statement"],
-    "turned_away": ["turned away", "sent away", "chased", "not eligible"],
+    "turned_away": ["turned away", "sent away", "chased", "not eligible", "full", "no space", "no beds"],
     "foreign_national": ["foreigner", "foreign", "not south african", "kwerekwere", "zimbabwean", "mozambican"],
     "asked_id": [" id", "document", "passport", "papers", "permit"],
     "no_exam": ["rape kit", "exam", "pep", "arv", "medication", "pills"],
