@@ -42,6 +42,10 @@ and the last message is neutral in case someone else reads the phone.
 
 ## How it fits together
 
+![Tech pipeline: channels, chat engine, protect and serve, GRIT dashboard](docs/tech-pipeline.png)
+
+In text:
+
 ```
  Survivor
    │  web chat · SMS (Android gateway) · USSD · voice note · WhatsApp
