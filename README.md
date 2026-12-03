@@ -16,6 +16,30 @@ Two parts, one repo:
 
 All data in this repo is fake test data. `.env` (keys) and `reports.db` (reports) are never committed.
 
+## See it: one report, start to finish
+
+A test chat in the Netherlands (tap an image to see it full size).
+
+<table>
+  <tr>
+    <td width="20%"><a href="docs/screenshots/chat-1-language.png"><img src="docs/screenshots/chat-1-language.png" alt="Language picker with nine languages and help numbers for the Netherlands"></a></td>
+    <td width="20%"><a href="docs/screenshots/chat-2-safe-start.png"><img src="docs/screenshots/chat-2-safe-start.png" alt="Zuzi asks if it is safe to chat and which service the person went to"></a></td>
+    <td width="20%"><a href="docs/screenshots/chat-3-what-happened.png"><img src="docs/screenshots/chat-3-what-happened.png" alt="The person says the police did not listen; Zuzi asks which town"></a></td>
+    <td width="20%"><a href="docs/screenshots/chat-4-only-whats-missing.png"><img src="docs/screenshots/chat-4-only-whats-missing.png" alt="Zuzi asks about the outcome, when it happened and what they want next"></a></td>
+    <td width="20%"><a href="docs/screenshots/chat-5-read-back-saved.png"><img src="docs/screenshots/chat-5-read-back-saved.png" alt="Zuzi reads the report back and saves it with reference R777"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><b>1.</b> Pick a language, or just start typing</td>
+    <td align="center"><b>2.</b> Safe to talk? Never asks about the abuse</td>
+    <td align="center"><b>3.</b> Picks up what they said, offers local towns</td>
+    <td align="center"><b>4.</b> Asks only what is missing</td>
+    <td align="center"><b>5.</b> Reads it back, saves with a neutral ref</td>
+  </tr>
+</table>
+
+Every message has a **Listen** button, and the mic sends a voice note. Nothing is saved until the person confirms,
+and the last message is neutral in case someone else reads the phone.
+
 ## How it fits together
 
 ```
