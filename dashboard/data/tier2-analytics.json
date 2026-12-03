@@ -1,0 +1,7142 @@
+[
+  {
+    "reportId": "R-1885",
+    "isoWeek": "2026-W23",
+    "channel": "voice_note",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1886",
+    "isoWeek": "2026-W23",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1887",
+    "isoWeek": "2026-W23",
+    "channel": "zuzi",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "privacy_breach"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1888",
+    "isoWeek": "2026-W23",
+    "channel": "ussd",
+    "language": "en",
+    "usedAccessOption": true,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1889",
+    "isoWeek": "2026-W23",
+    "channel": "zuzi",
+    "language": "tn",
+    "usedAccessOption": false,
+    "facilityId": "saps-703",
+    "facilityType": "police_station",
+    "province": "northern_cape",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1890",
+    "isoWeek": "2026-W23",
+    "channel": "whatsapp",
+    "language": "other",
+    "usedAccessOption": false,
+    "facilityId": "saps-210",
+    "facilityType": "police_station",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1891",
+    "isoWeek": "2026-W23",
+    "channel": "whatsapp",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-412",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1892",
+    "isoWeek": "2026-W23",
+    "channel": "ussd",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "no_interpreter_or_accessibility",
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1893",
+    "isoWeek": "2026-W23",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-077",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "victim_blaming_or_disbelief",
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1894",
+    "isoWeek": "2026-W23",
+    "channel": "whatsapp",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1895",
+    "isoWeek": "2026-W23",
+    "channel": "ussd",
+    "language": "nso",
+    "usedAccessOption": false,
+    "facilityId": "saps-520",
+    "facilityType": "police_station",
+    "province": "limpopo",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1896",
+    "isoWeek": "2026-W24",
+    "channel": "zuzi",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1897",
+    "isoWeek": "2026-W24",
+    "channel": "whatsapp",
+    "language": "nso",
+    "usedAccessOption": false,
+    "facilityId": "saps-520",
+    "facilityType": "police_station",
+    "province": "limpopo",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1898",
+    "isoWeek": "2026-W24",
+    "channel": "zuzi",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "no_interpreter_or_accessibility"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1899",
+    "isoWeek": "2026-W24",
+    "channel": "whatsapp",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-412",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1900",
+    "isoWeek": "2026-W24",
+    "channel": "ussd",
+    "language": "st",
+    "usedAccessOption": false,
+    "facilityId": "court-050",
+    "facilityType": "court",
+    "province": "free_state",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1901",
+    "isoWeek": "2026-W24",
+    "channel": "whatsapp",
+    "language": "ss",
+    "usedAccessOption": false,
+    "facilityId": "clinic-611",
+    "facilityType": "clinic",
+    "province": "mpumalanga",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1902",
+    "isoWeek": "2026-W24",
+    "channel": "ussd",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1903",
+    "isoWeek": "2026-W24",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-703",
+    "facilityType": "police_station",
+    "province": "northern_cape",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1904",
+    "isoWeek": "2026-W24",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1905",
+    "isoWeek": "2026-W24",
+    "channel": "ussd",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_due_to_documents_or_nationality",
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1906",
+    "isoWeek": "2026-W24",
+    "channel": "voice_note",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1907",
+    "isoWeek": "2026-W24",
+    "channel": "zuzi",
+    "language": "st",
+    "usedAccessOption": false,
+    "facilityId": "court-050",
+    "facilityType": "court",
+    "province": "free_state",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "legal_help"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1908",
+    "isoWeek": "2026-W25",
+    "channel": "assisted",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1909",
+    "isoWeek": "2026-W25",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1910",
+    "isoWeek": "2026-W25",
+    "channel": "ussd",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1911",
+    "isoWeek": "2026-W25",
+    "channel": "whatsapp",
+    "language": "tn",
+    "usedAccessOption": false,
+    "facilityId": "saps-801",
+    "facilityType": "police_station",
+    "province": "north_west",
+    "failureTypes": [
+      "refused_to_open_docket",
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1912",
+    "isoWeek": "2026-W25",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner",
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1913",
+    "isoWeek": "2026-W25",
+    "channel": "ussd",
+    "language": "zu",
+    "usedAccessOption": true,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1914",
+    "isoWeek": "2026-W25",
+    "channel": "whatsapp",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1915",
+    "isoWeek": "2026-W25",
+    "channel": "zuzi",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_due_to_documents_or_nationality",
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care",
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1916",
+    "isoWeek": "2026-W25",
+    "channel": "zuzi",
+    "language": "ts",
+    "usedAccessOption": false,
+    "facilityId": "saps-520",
+    "facilityType": "police_station",
+    "province": "limpopo",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1917",
+    "isoWeek": "2026-W25",
+    "channel": "ussd",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "no_interpreter_or_accessibility"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1918",
+    "isoWeek": "2026-W25",
+    "channel": "ussd",
+    "language": "st",
+    "usedAccessOption": false,
+    "facilityId": "saps-077",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1919",
+    "isoWeek": "2026-W25",
+    "channel": "voice_note",
+    "language": "other",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care",
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1920",
+    "isoWeek": "2026-W25",
+    "channel": "assisted",
+    "language": "sasl",
+    "usedAccessOption": true,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1921",
+    "isoWeek": "2026-W25",
+    "channel": "whatsapp",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "saps-703",
+    "facilityType": "police_station",
+    "province": "northern_cape",
+    "failureTypes": [
+      "privacy_breach",
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1922",
+    "isoWeek": "2026-W25",
+    "channel": "voice_note",
+    "language": "st",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "privacy_breach"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1923",
+    "isoWeek": "2026-W26",
+    "channel": "ussd",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-801",
+    "facilityType": "police_station",
+    "province": "north_west",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner",
+      "privacy_breach"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1924",
+    "isoWeek": "2026-W26",
+    "channel": "assisted",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1925",
+    "isoWeek": "2026-W26",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1927",
+    "isoWeek": "2026-W26",
+    "channel": "ussd",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later",
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1928",
+    "isoWeek": "2026-W26",
+    "channel": "ussd",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "clinic-340",
+    "facilityType": "clinic",
+    "province": "western_cape",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1929",
+    "isoWeek": "2026-W26",
+    "channel": "zuzi",
+    "language": "tn",
+    "usedAccessOption": false,
+    "facilityId": "saps-801",
+    "facilityType": "police_station",
+    "province": "north_west",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1930",
+    "isoWeek": "2026-W26",
+    "channel": "ussd",
+    "language": "nso",
+    "usedAccessOption": true,
+    "facilityId": "saps-520",
+    "facilityType": "police_station",
+    "province": "limpopo",
+    "failureTypes": [
+      "refused_to_open_docket",
+      "asked_for_payment"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "legal_help"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1931",
+    "isoWeek": "2026-W26",
+    "channel": "ussd",
+    "language": "st",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1932",
+    "isoWeek": "2026-W26",
+    "channel": "zuzi",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner",
+      "other"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1933",
+    "isoWeek": "2026-W27",
+    "channel": "whatsapp",
+    "language": "st",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1934",
+    "isoWeek": "2026-W27",
+    "channel": "assisted",
+    "language": "sasl",
+    "usedAccessOption": true,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1935",
+    "isoWeek": "2026-W27",
+    "channel": "assisted",
+    "language": "other",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_due_to_documents_or_nationality",
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "legal_help",
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1936",
+    "isoWeek": "2026-W27",
+    "channel": "whatsapp",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "no_interpreter_or_accessibility"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1937",
+    "isoWeek": "2026-W27",
+    "channel": "whatsapp",
+    "language": "tn",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1938",
+    "isoWeek": "2026-W27",
+    "channel": "zuzi",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "asked_for_payment"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1939",
+    "isoWeek": "2026-W27",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1940",
+    "isoWeek": "2026-W27",
+    "channel": "whatsapp",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-412",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "no_interpreter_or_accessibility",
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1941",
+    "isoWeek": "2026-W27",
+    "channel": "assisted",
+    "language": "sasl",
+    "usedAccessOption": true,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1942",
+    "isoWeek": "2026-W27",
+    "channel": "ussd",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care",
+      "legal_help"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1943",
+    "isoWeek": "2026-W27",
+    "channel": "zuzi",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-210",
+    "facilityType": "police_station",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1944",
+    "isoWeek": "2026-W27",
+    "channel": "voice_note",
+    "language": "zu",
+    "usedAccessOption": true,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1945",
+    "isoWeek": "2026-W27",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1946",
+    "isoWeek": "2026-W28",
+    "channel": "zuzi",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care",
+      "legal_help"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1947",
+    "isoWeek": "2026-W28",
+    "channel": "assisted",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "clinic-340",
+    "facilityType": "clinic",
+    "province": "western_cape",
+    "failureTypes": [
+      "privacy_breach"
+    ],
+    "nextSteps": [
+      "legal_help"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1948",
+    "isoWeek": "2026-W28",
+    "channel": "assisted",
+    "language": "sasl",
+    "usedAccessOption": true,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_due_to_documents_or_nationality",
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "legal_help",
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1949",
+    "isoWeek": "2026-W28",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1950",
+    "isoWeek": "2026-W28",
+    "channel": "whatsapp",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "no_interpreter_or_accessibility",
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1952",
+    "isoWeek": "2026-W28",
+    "channel": "voice_note",
+    "language": "af",
+    "usedAccessOption": true,
+    "facilityId": "saps-412",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "legal_help"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1953",
+    "isoWeek": "2026-W28",
+    "channel": "zuzi",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1954",
+    "isoWeek": "2026-W28",
+    "channel": "whatsapp",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1955",
+    "isoWeek": "2026-W28",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-077",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "other"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1956",
+    "isoWeek": "2026-W28",
+    "channel": "ussd",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1957",
+    "isoWeek": "2026-W28",
+    "channel": "whatsapp",
+    "language": "nso",
+    "usedAccessOption": false,
+    "facilityId": "saps-520",
+    "facilityType": "police_station",
+    "province": "limpopo",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1958",
+    "isoWeek": "2026-W28",
+    "channel": "zuzi",
+    "language": "other",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1959",
+    "isoWeek": "2026-W28",
+    "channel": "ussd",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1960",
+    "isoWeek": "2026-W28",
+    "channel": "zuzi",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "legal_help"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1961",
+    "isoWeek": "2026-W29",
+    "channel": "whatsapp",
+    "language": "tn",
+    "usedAccessOption": false,
+    "facilityId": "saps-703",
+    "facilityType": "police_station",
+    "province": "northern_cape",
+    "failureTypes": [
+      "other"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1962",
+    "isoWeek": "2026-W29",
+    "channel": "whatsapp",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1963",
+    "isoWeek": "2026-W29",
+    "channel": "whatsapp",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-455",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "told_to_return_later",
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1964",
+    "isoWeek": "2026-W29",
+    "channel": "zuzi",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1965",
+    "isoWeek": "2026-W29",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "clinic-340",
+    "facilityType": "clinic",
+    "province": "western_cape",
+    "failureTypes": [
+      "told_to_return_later",
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1966",
+    "isoWeek": "2026-W29",
+    "channel": "whatsapp",
+    "language": "st",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "prefer_not_to_say",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1967",
+    "isoWeek": "2026-W29",
+    "channel": "whatsapp",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1968",
+    "isoWeek": "2026-W29",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1969",
+    "isoWeek": "2026-W29",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-210",
+    "facilityType": "police_station",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1970",
+    "isoWeek": "2026-W29",
+    "channel": "assisted",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_due_to_documents_or_nationality",
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "legal_help",
+      "pep_or_medical_care"
+    ],
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1971",
+    "isoWeek": "2026-W30",
+    "channel": "voice_note",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1972",
+    "isoWeek": "2026-W30",
+    "channel": "zuzi",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care",
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1973",
+    "isoWeek": "2026-W30",
+    "channel": "whatsapp",
+    "language": "other",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "other"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1974",
+    "isoWeek": "2026-W30",
+    "channel": "whatsapp",
+    "language": "st",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "legal_help"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1976",
+    "isoWeek": "2026-W30",
+    "channel": "ussd",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "victim_blaming_or_disbelief",
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1977",
+    "isoWeek": "2026-W30",
+    "channel": "voice_note",
+    "language": "en",
+    "usedAccessOption": true,
+    "facilityId": "saps-455",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1978",
+    "isoWeek": "2026-W30",
+    "channel": "voice_note",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "saps-455",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1979",
+    "isoWeek": "2026-W30",
+    "channel": "ussd",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "clinic-340",
+    "facilityType": "clinic",
+    "province": "western_cape",
+    "failureTypes": [
+      "privacy_breach",
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care",
+      "legal_help"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1980",
+    "isoWeek": "2026-W30",
+    "channel": "assisted",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1981",
+    "isoWeek": "2026-W30",
+    "channel": "ussd",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1982",
+    "isoWeek": "2026-W30",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-210",
+    "facilityType": "police_station",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1983",
+    "isoWeek": "2026-W30",
+    "channel": "voice_note",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1984",
+    "isoWeek": "2026-W30",
+    "channel": "assisted",
+    "language": "sasl",
+    "usedAccessOption": true,
+    "facilityId": "saps-455",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "no_interpreter_or_accessibility"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1985",
+    "isoWeek": "2026-W30",
+    "channel": "whatsapp",
+    "language": "other",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "privacy_breach",
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1986",
+    "isoWeek": "2026-W30",
+    "channel": "ussd",
+    "language": "zu",
+    "usedAccessOption": true,
+    "facilityId": "saps-210",
+    "facilityType": "police_station",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1987",
+    "isoWeek": "2026-W30",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later",
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1988",
+    "isoWeek": "2026-W30",
+    "channel": "whatsapp",
+    "language": "ts",
+    "usedAccessOption": false,
+    "facilityId": "saps-520",
+    "facilityType": "police_station",
+    "province": "limpopo",
+    "failureTypes": [
+      "refused_to_open_docket",
+      "no_interpreter_or_accessibility"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "talk_to_someone"
+    ],
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1989",
+    "isoWeek": "2026-W31",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "no_interpreter_or_accessibility"
+    ],
+    "nextSteps": [
+      "legal_help"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1990",
+    "isoWeek": "2026-W31",
+    "channel": "ussd",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "other"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1991",
+    "isoWeek": "2026-W31",
+    "channel": "whatsapp",
+    "language": "tn",
+    "usedAccessOption": false,
+    "facilityId": "saps-801",
+    "facilityType": "police_station",
+    "province": "north_west",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1992",
+    "isoWeek": "2026-W31",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1993",
+    "isoWeek": "2026-W31",
+    "channel": "assisted",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "legal_help"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1994",
+    "isoWeek": "2026-W31",
+    "channel": "zuzi",
+    "language": "tn",
+    "usedAccessOption": false,
+    "facilityId": "saps-703",
+    "facilityType": "police_station",
+    "province": "northern_cape",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1995",
+    "isoWeek": "2026-W31",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1996",
+    "isoWeek": "2026-W31",
+    "channel": "whatsapp",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1997",
+    "isoWeek": "2026-W31",
+    "channel": "ussd",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "legal_help"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-1998",
+    "isoWeek": "2026-W31",
+    "channel": "assisted",
+    "language": "sasl",
+    "usedAccessOption": true,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "no_interpreter_or_accessibility"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-1999",
+    "isoWeek": "2026-W31",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_due_to_documents_or_nationality",
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "legal_help",
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2000",
+    "isoWeek": "2026-W31",
+    "channel": "ussd",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-801",
+    "facilityType": "police_station",
+    "province": "north_west",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "legal_help"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2001",
+    "isoWeek": "2026-W31",
+    "channel": "voice_note",
+    "language": "other",
+    "usedAccessOption": true,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2002",
+    "isoWeek": "2026-W31",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_due_to_documents_or_nationality",
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "legal_help",
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2003",
+    "isoWeek": "2026-W31",
+    "channel": "ussd",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2004",
+    "isoWeek": "2026-W31",
+    "channel": "whatsapp",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2005",
+    "isoWeek": "2026-W31",
+    "channel": "assisted",
+    "language": "other",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_due_to_documents_or_nationality",
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "legal_help",
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2006",
+    "isoWeek": "2026-W31",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2007",
+    "isoWeek": "2026-W31",
+    "channel": "zuzi",
+    "language": "ts",
+    "usedAccessOption": false,
+    "facilityId": "clinic-611",
+    "facilityType": "clinic",
+    "province": "mpumalanga",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2008",
+    "isoWeek": "2026-W31",
+    "channel": "ussd",
+    "language": "ss",
+    "usedAccessOption": false,
+    "facilityId": "clinic-611",
+    "facilityType": "clinic",
+    "province": "mpumalanga",
+    "failureTypes": [
+      "told_to_return_later",
+      "no_interpreter_or_accessibility"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2009",
+    "isoWeek": "2026-W31",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-077",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2010",
+    "isoWeek": "2026-W31",
+    "channel": "voice_note",
+    "language": "zu",
+    "usedAccessOption": true,
+    "facilityId": "saps-210",
+    "facilityType": "police_station",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "no_interpreter_or_accessibility",
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2011",
+    "isoWeek": "2026-W32",
+    "channel": "assisted",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2012",
+    "isoWeek": "2026-W32",
+    "channel": "zuzi",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-210",
+    "facilityType": "police_station",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "other"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2013",
+    "isoWeek": "2026-W32",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_due_to_documents_or_nationality",
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "legal_help",
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2014",
+    "isoWeek": "2026-W32",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2015",
+    "isoWeek": "2026-W32",
+    "channel": "zuzi",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-412",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "privacy_breach"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2016",
+    "isoWeek": "2026-W32",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-077",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2017",
+    "isoWeek": "2026-W32",
+    "channel": "whatsapp",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-412",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner",
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "prefer_not_to_say",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2018",
+    "isoWeek": "2026-W32",
+    "channel": "whatsapp",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2019",
+    "isoWeek": "2026-W32",
+    "channel": "whatsapp",
+    "language": "nr",
+    "usedAccessOption": false,
+    "facilityId": "clinic-611",
+    "facilityType": "clinic",
+    "province": "mpumalanga",
+    "failureTypes": [
+      "refused_due_to_documents_or_nationality"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2021",
+    "isoWeek": "2026-W32",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2022",
+    "isoWeek": "2026-W32",
+    "channel": "assisted",
+    "language": "nr",
+    "usedAccessOption": false,
+    "facilityId": "clinic-611",
+    "facilityType": "clinic",
+    "province": "mpumalanga",
+    "failureTypes": [
+      "refused_maternal_care"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2023",
+    "isoWeek": "2026-W32",
+    "channel": "ussd",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2024",
+    "isoWeek": "2026-W32",
+    "channel": "voice_note",
+    "language": "zu",
+    "usedAccessOption": true,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2025",
+    "isoWeek": "2026-W32",
+    "channel": "whatsapp",
+    "language": "nr",
+    "usedAccessOption": false,
+    "facilityId": "clinic-611",
+    "facilityType": "clinic",
+    "province": "mpumalanga",
+    "failureTypes": [
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2026",
+    "isoWeek": "2026-W32",
+    "channel": "ussd",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2027",
+    "isoWeek": "2026-W32",
+    "channel": "ussd",
+    "language": "ve",
+    "usedAccessOption": false,
+    "facilityId": "saps-520",
+    "facilityType": "police_station",
+    "province": "limpopo",
+    "failureTypes": [
+      "refused_to_open_docket",
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "forensic_exam",
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2028",
+    "isoWeek": "2026-W32",
+    "channel": "whatsapp",
+    "language": "other",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner",
+      "refused_due_to_documents_or_nationality"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "legal_help"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2029",
+    "isoWeek": "2026-W32",
+    "channel": "zuzi",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "prefer_not_to_say",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2030",
+    "isoWeek": "2026-W32",
+    "channel": "assisted",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care",
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2031",
+    "isoWeek": "2026-W32",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "no_interpreter_or_accessibility"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2032",
+    "isoWeek": "2026-W32",
+    "channel": "assisted",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-210",
+    "facilityType": "police_station",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "told_to_return_later",
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2033",
+    "isoWeek": "2026-W32",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2034",
+    "isoWeek": "2026-W32",
+    "channel": "zuzi",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "clinic-611",
+    "facilityType": "clinic",
+    "province": "mpumalanga",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2035",
+    "isoWeek": "2026-W32",
+    "channel": "ussd",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2036",
+    "isoWeek": "2026-W32",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2037",
+    "isoWeek": "2026-W32",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2038",
+    "isoWeek": "2026-W32",
+    "channel": "whatsapp",
+    "language": "st",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2039",
+    "isoWeek": "2026-W33",
+    "channel": "zuzi",
+    "language": "tn",
+    "usedAccessOption": false,
+    "facilityId": "saps-801",
+    "facilityType": "police_station",
+    "province": "north_west",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2040",
+    "isoWeek": "2026-W33",
+    "channel": "whatsapp",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "clinic-340",
+    "facilityType": "clinic",
+    "province": "western_cape",
+    "failureTypes": [
+      "refused_due_to_documents_or_nationality",
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care",
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2041",
+    "isoWeek": "2026-W33",
+    "channel": "zuzi",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2042",
+    "isoWeek": "2026-W33",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-077",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2043",
+    "isoWeek": "2026-W33",
+    "channel": "zuzi",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2044",
+    "isoWeek": "2026-W33",
+    "channel": "whatsapp",
+    "language": "st",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2045",
+    "isoWeek": "2026-W33",
+    "channel": "ussd",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2046",
+    "isoWeek": "2026-W33",
+    "channel": "whatsapp",
+    "language": "ve",
+    "usedAccessOption": false,
+    "facilityId": "saps-520",
+    "facilityType": "police_station",
+    "province": "limpopo",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2048",
+    "isoWeek": "2026-W33",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later",
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2049",
+    "isoWeek": "2026-W33",
+    "channel": "assisted",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-210",
+    "facilityType": "police_station",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "no_interpreter_or_accessibility"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2050",
+    "isoWeek": "2026-W33",
+    "channel": "ussd",
+    "language": "other",
+    "usedAccessOption": false,
+    "facilityId": "saps-210",
+    "facilityType": "police_station",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2051",
+    "isoWeek": "2026-W33",
+    "channel": "ussd",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "legal_help"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2052",
+    "isoWeek": "2026-W33",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner",
+      "no_interpreter_or_accessibility"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2053",
+    "isoWeek": "2026-W33",
+    "channel": "whatsapp",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "victim_blaming_or_disbelief",
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2054",
+    "isoWeek": "2026-W33",
+    "channel": "assisted",
+    "language": "sasl",
+    "usedAccessOption": true,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care",
+      "legal_help"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2055",
+    "isoWeek": "2026-W33",
+    "channel": "voice_note",
+    "language": "ve",
+    "usedAccessOption": true,
+    "facilityId": "saps-520",
+    "facilityType": "police_station",
+    "province": "limpopo",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2056",
+    "isoWeek": "2026-W33",
+    "channel": "whatsapp",
+    "language": "st",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2057",
+    "isoWeek": "2026-W33",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2058",
+    "isoWeek": "2026-W33",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2059",
+    "isoWeek": "2026-W33",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2060",
+    "isoWeek": "2026-W33",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "other"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2061",
+    "isoWeek": "2026-W33",
+    "channel": "assisted",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2062",
+    "isoWeek": "2026-W34",
+    "channel": "whatsapp",
+    "language": "other",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "legal_help"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2063",
+    "isoWeek": "2026-W34",
+    "channel": "voice_note",
+    "language": "other",
+    "usedAccessOption": true,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2064",
+    "isoWeek": "2026-W34",
+    "channel": "ussd",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "asked_for_payment"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2065",
+    "isoWeek": "2026-W34",
+    "channel": "whatsapp",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-412",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2066",
+    "isoWeek": "2026-W34",
+    "channel": "zuzi",
+    "language": "st",
+    "usedAccessOption": false,
+    "facilityId": "court-050",
+    "facilityType": "court",
+    "province": "free_state",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2067",
+    "isoWeek": "2026-W34",
+    "channel": "voice_note",
+    "language": "other",
+    "usedAccessOption": true,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "refused_to_open_docket",
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2068",
+    "isoWeek": "2026-W34",
+    "channel": "whatsapp",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "clinic-340",
+    "facilityType": "clinic",
+    "province": "western_cape",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2069",
+    "isoWeek": "2026-W34",
+    "channel": "voice_note",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2070",
+    "isoWeek": "2026-W34",
+    "channel": "ussd",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "legal_help"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2071",
+    "isoWeek": "2026-W34",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner",
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "pep_or_medical_care"
+    ],
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2072",
+    "isoWeek": "2026-W34",
+    "channel": "whatsapp",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2074",
+    "isoWeek": "2026-W34",
+    "channel": "ussd",
+    "language": "zu",
+    "usedAccessOption": true,
+    "facilityId": "saps-210",
+    "facilityType": "police_station",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2075",
+    "isoWeek": "2026-W34",
+    "channel": "whatsapp",
+    "language": "other",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care",
+      "legal_help"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2076",
+    "isoWeek": "2026-W34",
+    "channel": "zuzi",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "told_to_return_later",
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "open_a_case",
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2077",
+    "isoWeek": "2026-W34",
+    "channel": "ussd",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-412",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2079",
+    "isoWeek": "2026-W34",
+    "channel": "ussd",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-210",
+    "facilityType": "police_station",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2080",
+    "isoWeek": "2026-W34",
+    "channel": "ussd",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_due_to_documents_or_nationality",
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2081",
+    "isoWeek": "2026-W34",
+    "channel": "whatsapp",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "clinic-340",
+    "facilityType": "clinic",
+    "province": "western_cape",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner",
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2082",
+    "isoWeek": "2026-W35",
+    "channel": "ussd",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "victim_blaming_or_disbelief",
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2083",
+    "isoWeek": "2026-W35",
+    "channel": "assisted",
+    "language": "sasl",
+    "usedAccessOption": true,
+    "facilityId": "court-050",
+    "facilityType": "court",
+    "province": "free_state",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2084",
+    "isoWeek": "2026-W35",
+    "channel": "ussd",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-412",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2085",
+    "isoWeek": "2026-W35",
+    "channel": "assisted",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2086",
+    "isoWeek": "2026-W35",
+    "channel": "zuzi",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_due_to_documents_or_nationality"
+    ],
+    "nextSteps": [
+      "legal_help"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2087",
+    "isoWeek": "2026-W35",
+    "channel": "whatsapp",
+    "language": "nso",
+    "usedAccessOption": false,
+    "facilityId": "saps-520",
+    "facilityType": "police_station",
+    "province": "limpopo",
+    "failureTypes": [
+      "privacy_breach"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2088",
+    "isoWeek": "2026-W35",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_due_to_documents_or_nationality"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2089",
+    "isoWeek": "2026-W35",
+    "channel": "ussd",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-210",
+    "facilityType": "police_station",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2090",
+    "isoWeek": "2026-W35",
+    "channel": "voice_note",
+    "language": "ss",
+    "usedAccessOption": true,
+    "facilityId": "clinic-611",
+    "facilityType": "clinic",
+    "province": "mpumalanga",
+    "failureTypes": [
+      "told_to_return_later",
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "legal_help"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2091",
+    "isoWeek": "2026-W35",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-703",
+    "facilityType": "police_station",
+    "province": "northern_cape",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "prefer_not_to_say",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2092",
+    "isoWeek": "2026-W35",
+    "channel": "ussd",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2093",
+    "isoWeek": "2026-W36",
+    "channel": "zuzi",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "clinic-340",
+    "facilityType": "clinic",
+    "province": "western_cape",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2094",
+    "isoWeek": "2026-W36",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "legal_help"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2095",
+    "isoWeek": "2026-W36",
+    "channel": "whatsapp",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "asked_for_payment"
+    ],
+    "nextSteps": [
+      "legal_help"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2096",
+    "isoWeek": "2026-W36",
+    "channel": "ussd",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "refused_to_open_docket",
+      "no_interpreter_or_accessibility"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2097",
+    "isoWeek": "2026-W36",
+    "channel": "whatsapp",
+    "language": "nso",
+    "usedAccessOption": false,
+    "facilityId": "saps-520",
+    "facilityType": "police_station",
+    "province": "limpopo",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2098",
+    "isoWeek": "2026-W36",
+    "channel": "assisted",
+    "language": "ss",
+    "usedAccessOption": false,
+    "facilityId": "clinic-611",
+    "facilityType": "clinic",
+    "province": "mpumalanga",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2099",
+    "isoWeek": "2026-W36",
+    "channel": "assisted",
+    "language": "sasl",
+    "usedAccessOption": true,
+    "facilityId": "clinic-611",
+    "facilityType": "clinic",
+    "province": "mpumalanga",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2100",
+    "isoWeek": "2026-W36",
+    "channel": "ussd",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-210",
+    "facilityType": "police_station",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2101",
+    "isoWeek": "2026-W36",
+    "channel": "voice_note",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "other",
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "legal_help"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2102",
+    "isoWeek": "2026-W36",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2103",
+    "isoWeek": "2026-W36",
+    "channel": "zuzi",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "refused_to_open_docket",
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2104",
+    "isoWeek": "2026-W36",
+    "channel": "assisted",
+    "language": "zu",
+    "usedAccessOption": true,
+    "facilityId": "saps-210",
+    "facilityType": "police_station",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2105",
+    "isoWeek": "2026-W36",
+    "channel": "ussd",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "told_to_return_later",
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2106",
+    "isoWeek": "2026-W36",
+    "channel": "ussd",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2107",
+    "isoWeek": "2026-W37",
+    "channel": "ussd",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-801",
+    "facilityType": "police_station",
+    "province": "north_west",
+    "failureTypes": [
+      "asked_for_payment"
+    ],
+    "nextSteps": [
+      "legal_help"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2108",
+    "isoWeek": "2026-W37",
+    "channel": "ussd",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "prefer_not_to_say",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2109",
+    "isoWeek": "2026-W37",
+    "channel": "zuzi",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "no_interpreter_or_accessibility"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2110",
+    "isoWeek": "2026-W37",
+    "channel": "voice_note",
+    "language": "nso",
+    "usedAccessOption": true,
+    "facilityId": "saps-520",
+    "facilityType": "police_station",
+    "province": "limpopo",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2111",
+    "isoWeek": "2026-W37",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": true,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "legal_help"
+    ],
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2112",
+    "isoWeek": "2026-W37",
+    "channel": "whatsapp",
+    "language": "ve",
+    "usedAccessOption": false,
+    "facilityId": "saps-520",
+    "facilityType": "police_station",
+    "province": "limpopo",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2113",
+    "isoWeek": "2026-W37",
+    "channel": "voice_note",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "clinic-340",
+    "facilityType": "clinic",
+    "province": "western_cape",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2114",
+    "isoWeek": "2026-W37",
+    "channel": "whatsapp",
+    "language": "st",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner",
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "open_a_case"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2115",
+    "isoWeek": "2026-W37",
+    "channel": "assisted",
+    "language": "sasl",
+    "usedAccessOption": true,
+    "facilityId": "saps-455",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "privacy_breach",
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2116",
+    "isoWeek": "2026-W37",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_pep_or_arv",
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care",
+      "forensic_exam"
+    ],
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2117",
+    "isoWeek": "2026-W37",
+    "channel": "assisted",
+    "language": "ve",
+    "usedAccessOption": false,
+    "facilityId": "saps-520",
+    "facilityType": "police_station",
+    "province": "limpopo",
+    "failureTypes": [
+      "no_interpreter_or_accessibility"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2118",
+    "isoWeek": "2026-W37",
+    "channel": "voice_note",
+    "language": "zu",
+    "usedAccessOption": true,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later",
+      "no_interpreter_or_accessibility"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "prefer_not_to_say",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2119",
+    "isoWeek": "2026-W37",
+    "channel": "voice_note",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "clinic-340",
+    "facilityType": "clinic",
+    "province": "western_cape",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2120",
+    "isoWeek": "2026-W37",
+    "channel": "voice_note",
+    "language": "nso",
+    "usedAccessOption": false,
+    "facilityId": "saps-520",
+    "facilityType": "police_station",
+    "province": "limpopo",
+    "failureTypes": [
+      "privacy_breach"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2121",
+    "isoWeek": "2026-W38",
+    "channel": "zuzi",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2122",
+    "isoWeek": "2026-W38",
+    "channel": "whatsapp",
+    "language": "other",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "no_interpreter_or_accessibility"
+    ],
+    "nextSteps": [
+      "legal_help"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2123",
+    "isoWeek": "2026-W38",
+    "channel": "whatsapp",
+    "language": "st",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2124",
+    "isoWeek": "2026-W38",
+    "channel": "ussd",
+    "language": "af",
+    "usedAccessOption": true,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2125",
+    "isoWeek": "2026-W38",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2126",
+    "isoWeek": "2026-W38",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2128",
+    "isoWeek": "2026-W38",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-520",
+    "facilityType": "police_station",
+    "province": "limpopo",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2129",
+    "isoWeek": "2026-W38",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-455",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "no_interpreter_or_accessibility"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2130",
+    "isoWeek": "2026-W38",
+    "channel": "zuzi",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2131",
+    "isoWeek": "2026-W38",
+    "channel": "ussd",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-210",
+    "facilityType": "police_station",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2132",
+    "isoWeek": "2026-W38",
+    "channel": "ussd",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_due_to_documents_or_nationality",
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "legal_help",
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2133",
+    "isoWeek": "2026-W38",
+    "channel": "assisted",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-077",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "other"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2134",
+    "isoWeek": "2026-W38",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_due_to_documents_or_nationality",
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care",
+      "talk_to_someone"
+    ],
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2135",
+    "isoWeek": "2026-W38",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-210",
+    "facilityType": "police_station",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2136",
+    "isoWeek": "2026-W38",
+    "channel": "ussd",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "privacy_breach"
+    ],
+    "nextSteps": [
+      "legal_help"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2137",
+    "isoWeek": "2026-W38",
+    "channel": "whatsapp",
+    "language": "tn",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2138",
+    "isoWeek": "2026-W39",
+    "channel": "ussd",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "court-050",
+    "facilityType": "court",
+    "province": "free_state",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2139",
+    "isoWeek": "2026-W39",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "legal_help"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2140",
+    "isoWeek": "2026-W39",
+    "channel": "whatsapp",
+    "language": "st",
+    "usedAccessOption": false,
+    "facilityId": "court-050",
+    "facilityType": "court",
+    "province": "free_state",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "talk_to_someone"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2141",
+    "isoWeek": "2026-W39",
+    "channel": "ussd",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2142",
+    "isoWeek": "2026-W39",
+    "channel": "ussd",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "clinic-611",
+    "facilityType": "clinic",
+    "province": "mpumalanga",
+    "failureTypes": [
+      "refused_maternal_care"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2143",
+    "isoWeek": "2026-W39",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2144",
+    "isoWeek": "2026-W39",
+    "channel": "voice_note",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2145",
+    "isoWeek": "2026-W39",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-455",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2146",
+    "isoWeek": "2026-W39",
+    "channel": "ussd",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "clinic-611",
+    "facilityType": "clinic",
+    "province": "mpumalanga",
+    "failureTypes": [
+      "refused_maternal_care"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "prefer_not_to_say",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2147",
+    "isoWeek": "2026-W39",
+    "channel": "whatsapp",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-412",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2148",
+    "isoWeek": "2026-W39",
+    "channel": "ussd",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "prefer_not_to_say",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2149",
+    "isoWeek": "2026-W39",
+    "channel": "ussd",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2150",
+    "isoWeek": "2026-W39",
+    "channel": "assisted",
+    "language": "other",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2151",
+    "isoWeek": "2026-W39",
+    "channel": "ussd",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_due_to_documents_or_nationality",
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "legal_help",
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2152",
+    "isoWeek": "2026-W39",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2153",
+    "isoWeek": "2026-W39",
+    "channel": "assisted",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2154",
+    "isoWeek": "2026-W39",
+    "channel": "assisted",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-455",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "no_interpreter_or_accessibility"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2155",
+    "isoWeek": "2026-W40",
+    "channel": "ussd",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_due_to_documents_or_nationality"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2156",
+    "isoWeek": "2026-W40",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-520",
+    "facilityType": "police_station",
+    "province": "limpopo",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2157",
+    "isoWeek": "2026-W40",
+    "channel": "whatsapp",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2158",
+    "isoWeek": "2026-W40",
+    "channel": "ussd",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-077",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2159",
+    "isoWeek": "2026-W40",
+    "channel": "ussd",
+    "language": "st",
+    "usedAccessOption": true,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2160",
+    "isoWeek": "2026-W40",
+    "channel": "voice_note",
+    "language": "en",
+    "usedAccessOption": true,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2161",
+    "isoWeek": "2026-W40",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-412",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2162",
+    "isoWeek": "2026-W40",
+    "channel": "whatsapp",
+    "language": "st",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2163",
+    "isoWeek": "2026-W40",
+    "channel": "ussd",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-455",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "privacy_breach",
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "legal_help"
+    ],
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2164",
+    "isoWeek": "2026-W40",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-077",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2165",
+    "isoWeek": "2026-W40",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2166",
+    "isoWeek": "2026-W40",
+    "channel": "ussd",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "privacy_breach"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2167",
+    "isoWeek": "2026-W40",
+    "channel": "zuzi",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later",
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "open_a_case",
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "prefer_not_to_say",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2168",
+    "isoWeek": "2026-W40",
+    "channel": "ussd",
+    "language": "st",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2169",
+    "isoWeek": "2026-W40",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-077",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2170",
+    "isoWeek": "2026-W40",
+    "channel": "whatsapp",
+    "language": "tn",
+    "usedAccessOption": false,
+    "facilityId": "saps-077",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "refused_to_open_docket",
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "forensic_exam",
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2171",
+    "isoWeek": "2026-W41",
+    "channel": "zuzi",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2172",
+    "isoWeek": "2026-W41",
+    "channel": "zuzi",
+    "language": "other",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2173",
+    "isoWeek": "2026-W41",
+    "channel": "whatsapp",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "no_interpreter_or_accessibility"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2174",
+    "isoWeek": "2026-W41",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_due_to_documents_or_nationality"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2175",
+    "isoWeek": "2026-W41",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner",
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "open_a_case"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2176",
+    "isoWeek": "2026-W41",
+    "channel": "voice_note",
+    "language": "tn",
+    "usedAccessOption": false,
+    "facilityId": "saps-077",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2177",
+    "isoWeek": "2026-W41",
+    "channel": "voice_note",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-210",
+    "facilityType": "police_station",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "victim_blaming_or_disbelief",
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "legal_help"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2178",
+    "isoWeek": "2026-W41",
+    "channel": "zuzi",
+    "language": "other",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_pep_or_arv",
+      "no_interpreter_or_accessibility"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2179",
+    "isoWeek": "2026-W41",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_due_to_documents_or_nationality",
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care",
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2180",
+    "isoWeek": "2026-W41",
+    "channel": "voice_note",
+    "language": "zu",
+    "usedAccessOption": true,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2181",
+    "isoWeek": "2026-W41",
+    "channel": "whatsapp",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2182",
+    "isoWeek": "2026-W41",
+    "channel": "zuzi",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-412",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2184",
+    "isoWeek": "2026-W41",
+    "channel": "whatsapp",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "saps-801",
+    "facilityType": "police_station",
+    "province": "north_west",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2185",
+    "isoWeek": "2026-W42",
+    "channel": "voice_note",
+    "language": "st",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "victim_blaming_or_disbelief",
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "legal_help"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2186",
+    "isoWeek": "2026-W42",
+    "channel": "voice_note",
+    "language": "en",
+    "usedAccessOption": true,
+    "facilityId": "saps-412",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2187",
+    "isoWeek": "2026-W42",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2188",
+    "isoWeek": "2026-W42",
+    "channel": "ussd",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-210",
+    "facilityType": "police_station",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "privacy_breach"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2189",
+    "isoWeek": "2026-W42",
+    "channel": "zuzi",
+    "language": "tn",
+    "usedAccessOption": false,
+    "facilityId": "saps-077",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2190",
+    "isoWeek": "2026-W42",
+    "channel": "whatsapp",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later",
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2191",
+    "isoWeek": "2026-W42",
+    "channel": "ussd",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-455",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2192",
+    "isoWeek": "2026-W42",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2193",
+    "isoWeek": "2026-W42",
+    "channel": "whatsapp",
+    "language": "nso",
+    "usedAccessOption": false,
+    "facilityId": "saps-520",
+    "facilityType": "police_station",
+    "province": "limpopo",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2194",
+    "isoWeek": "2026-W42",
+    "channel": "voice_note",
+    "language": "xh",
+    "usedAccessOption": true,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2195",
+    "isoWeek": "2026-W42",
+    "channel": "whatsapp",
+    "language": "tn",
+    "usedAccessOption": false,
+    "facilityId": "saps-801",
+    "facilityType": "police_station",
+    "province": "north_west",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2196",
+    "isoWeek": "2026-W42",
+    "channel": "assisted",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-703",
+    "facilityType": "police_station",
+    "province": "northern_cape",
+    "failureTypes": [
+      "told_to_return_later",
+      "other"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2197",
+    "isoWeek": "2026-W42",
+    "channel": "whatsapp",
+    "language": "st",
+    "usedAccessOption": false,
+    "facilityId": "saps-077",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "refused_to_open_docket",
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2198",
+    "isoWeek": "2026-W42",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_due_to_documents_or_nationality",
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2199",
+    "isoWeek": "2026-W43",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "clinic-611",
+    "facilityType": "clinic",
+    "province": "mpumalanga",
+    "failureTypes": [
+      "refused_pep_or_arv",
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care",
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2200",
+    "isoWeek": "2026-W43",
+    "channel": "ussd",
+    "language": "nso",
+    "usedAccessOption": true,
+    "facilityId": "saps-520",
+    "facilityType": "police_station",
+    "province": "limpopo",
+    "failureTypes": [
+      "refused_to_open_docket",
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "forensic_exam"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2201",
+    "isoWeek": "2026-W43",
+    "channel": "whatsapp",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-077",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "other"
+    ],
+    "nextSteps": [
+      "legal_help"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2202",
+    "isoWeek": "2026-W43",
+    "channel": "whatsapp",
+    "language": "st",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2203",
+    "isoWeek": "2026-W43",
+    "channel": "voice_note",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "clinic-611",
+    "facilityType": "clinic",
+    "province": "mpumalanga",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2204",
+    "isoWeek": "2026-W43",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2205",
+    "isoWeek": "2026-W43",
+    "channel": "zuzi",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-801",
+    "facilityType": "police_station",
+    "province": "north_west",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2206",
+    "isoWeek": "2026-W43",
+    "channel": "assisted",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "told_to_return_later",
+      "no_interpreter_or_accessibility"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2207",
+    "isoWeek": "2026-W43",
+    "channel": "whatsapp",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-412",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "no_interpreter_or_accessibility"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2208",
+    "isoWeek": "2026-W43",
+    "channel": "zuzi",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2209",
+    "isoWeek": "2026-W43",
+    "channel": "whatsapp",
+    "language": "nso",
+    "usedAccessOption": false,
+    "facilityId": "saps-520",
+    "facilityType": "police_station",
+    "province": "limpopo",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2210",
+    "isoWeek": "2026-W43",
+    "channel": "ussd",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2211",
+    "isoWeek": "2026-W44",
+    "channel": "assisted",
+    "language": "st",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "other"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2212",
+    "isoWeek": "2026-W44",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-210",
+    "facilityType": "police_station",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner",
+      "no_interpreter_or_accessibility"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2213",
+    "isoWeek": "2026-W44",
+    "channel": "ussd",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_due_to_documents_or_nationality",
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2214",
+    "isoWeek": "2026-W44",
+    "channel": "ussd",
+    "language": "tn",
+    "usedAccessOption": false,
+    "facilityId": "saps-703",
+    "facilityType": "police_station",
+    "province": "northern_cape",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner",
+      "asked_for_payment"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2215",
+    "isoWeek": "2026-W44",
+    "channel": "whatsapp",
+    "language": "ss",
+    "usedAccessOption": false,
+    "facilityId": "clinic-611",
+    "facilityType": "clinic",
+    "province": "mpumalanga",
+    "failureTypes": [
+      "no_interpreter_or_accessibility",
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2216",
+    "isoWeek": "2026-W44",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2217",
+    "isoWeek": "2026-W44",
+    "channel": "zuzi",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2218",
+    "isoWeek": "2026-W44",
+    "channel": "whatsapp",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "legal_help"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2219",
+    "isoWeek": "2026-W44",
+    "channel": "voice_note",
+    "language": "en",
+    "usedAccessOption": true,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2220",
+    "isoWeek": "2026-W44",
+    "channel": "ussd",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-455",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2221",
+    "isoWeek": "2026-W44",
+    "channel": "zuzi",
+    "language": "other",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_due_to_documents_or_nationality",
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care",
+      "legal_help"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2222",
+    "isoWeek": "2026-W44",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2223",
+    "isoWeek": "2026-W44",
+    "channel": "whatsapp",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-455",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "victim_blaming_or_disbelief",
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2224",
+    "isoWeek": "2026-W44",
+    "channel": "whatsapp",
+    "language": "other",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_due_to_documents_or_nationality",
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2225",
+    "isoWeek": "2026-W44",
+    "channel": "ussd",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "court-050",
+    "facilityType": "court",
+    "province": "free_state",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2226",
+    "isoWeek": "2026-W44",
+    "channel": "zuzi",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "clinic-611",
+    "facilityType": "clinic",
+    "province": "mpumalanga",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner",
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2227",
+    "isoWeek": "2026-W44",
+    "channel": "ussd",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner",
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "open_a_case",
+      "legal_help"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2228",
+    "isoWeek": "2026-W44",
+    "channel": "ussd",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later",
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2229",
+    "isoWeek": "2026-W44",
+    "channel": "ussd",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2230",
+    "isoWeek": "2026-W44",
+    "channel": "ussd",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "clinic-340",
+    "facilityType": "clinic",
+    "province": "western_cape",
+    "failureTypes": [
+      "refused_pep_or_arv",
+      "refused_maternal_care"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2231",
+    "isoWeek": "2026-W44",
+    "channel": "assisted",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-412",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "told_to_return_later",
+      "other"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2232",
+    "isoWeek": "2026-W45",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later",
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2233",
+    "isoWeek": "2026-W45",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-210",
+    "facilityType": "police_station",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "prefer_not_to_say",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2234",
+    "isoWeek": "2026-W45",
+    "channel": "assisted",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_due_to_documents_or_nationality",
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "legal_help",
+      "pep_or_medical_care",
+      "make_a_complaint"
+    ],
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2235",
+    "isoWeek": "2026-W45",
+    "channel": "ussd",
+    "language": "en",
+    "usedAccessOption": true,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_due_to_documents_or_nationality",
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "legal_help",
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2236",
+    "isoWeek": "2026-W45",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2237",
+    "isoWeek": "2026-W45",
+    "channel": "whatsapp",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "prefer_not_to_say",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2238",
+    "isoWeek": "2026-W45",
+    "channel": "zuzi",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2239",
+    "isoWeek": "2026-W45",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-077",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "refused_to_open_docket",
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2240",
+    "isoWeek": "2026-W45",
+    "channel": "ussd",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-077",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2241",
+    "isoWeek": "2026-W45",
+    "channel": "whatsapp",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2242",
+    "isoWeek": "2026-W45",
+    "channel": "zuzi",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later",
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2244",
+    "isoWeek": "2026-W45",
+    "channel": "ussd",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-077",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2245",
+    "isoWeek": "2026-W45",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-210",
+    "facilityType": "police_station",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2246",
+    "isoWeek": "2026-W45",
+    "channel": "voice_note",
+    "language": "tn",
+    "usedAccessOption": false,
+    "facilityId": "saps-801",
+    "facilityType": "police_station",
+    "province": "north_west",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2247",
+    "isoWeek": "2026-W45",
+    "channel": "zuzi",
+    "language": "af",
+    "usedAccessOption": true,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2248",
+    "isoWeek": "2026-W45",
+    "channel": "whatsapp",
+    "language": "other",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2249",
+    "isoWeek": "2026-W45",
+    "channel": "ussd",
+    "language": "other",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "other",
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2250",
+    "isoWeek": "2026-W46",
+    "channel": "voice_note",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "victim_blaming_or_disbelief",
+      "privacy_breach"
+    ],
+    "nextSteps": [
+      "legal_help"
+    ],
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2251",
+    "isoWeek": "2026-W46",
+    "channel": "assisted",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2252",
+    "isoWeek": "2026-W46",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2253",
+    "isoWeek": "2026-W46",
+    "channel": "assisted",
+    "language": "st",
+    "usedAccessOption": false,
+    "facilityId": "court-050",
+    "facilityType": "court",
+    "province": "free_state",
+    "failureTypes": [
+      "no_interpreter_or_accessibility",
+      "privacy_breach"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2254",
+    "isoWeek": "2026-W46",
+    "channel": "zuzi",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_due_to_documents_or_nationality",
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2255",
+    "isoWeek": "2026-W46",
+    "channel": "ussd",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2256",
+    "isoWeek": "2026-W46",
+    "channel": "zuzi",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-455",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2257",
+    "isoWeek": "2026-W46",
+    "channel": "ussd",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later",
+      "privacy_breach"
+    ],
+    "nextSteps": [
+      "legal_help"
+    ],
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2258",
+    "isoWeek": "2026-W46",
+    "channel": "ussd",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "just_record_it"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2259",
+    "isoWeek": "2026-W46",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2260",
+    "isoWeek": "2026-W46",
+    "channel": "whatsapp",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2261",
+    "isoWeek": "2026-W46",
+    "channel": "voice_note",
+    "language": "st",
+    "usedAccessOption": true,
+    "facilityId": "court-050",
+    "facilityType": "court",
+    "province": "free_state",
+    "failureTypes": [
+      "privacy_breach"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2262",
+    "isoWeek": "2026-W47",
+    "channel": "voice_note",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-210",
+    "facilityType": "police_station",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "no_interpreter_or_accessibility"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2263",
+    "isoWeek": "2026-W47",
+    "channel": "ussd",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "other"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2264",
+    "isoWeek": "2026-W47",
+    "channel": "voice_note",
+    "language": "en",
+    "usedAccessOption": true,
+    "facilityId": "saps-102",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "other"
+    ],
+    "nextSteps": [
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "prefer_not_to_say",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2265",
+    "isoWeek": "2026-W47",
+    "channel": "assisted",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2266",
+    "isoWeek": "2026-W47",
+    "channel": "zuzi",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "victim_blaming_or_disbelief",
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "legal_help"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2267",
+    "isoWeek": "2026-W47",
+    "channel": "whatsapp",
+    "language": "tn",
+    "usedAccessOption": false,
+    "facilityId": "saps-801",
+    "facilityType": "police_station",
+    "province": "north_west",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2268",
+    "isoWeek": "2026-W47",
+    "channel": "voice_note",
+    "language": "xh",
+    "usedAccessOption": true,
+    "facilityId": "saps-455",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2269",
+    "isoWeek": "2026-W47",
+    "channel": "ussd",
+    "language": "tn",
+    "usedAccessOption": false,
+    "facilityId": "saps-703",
+    "facilityType": "police_station",
+    "province": "northern_cape",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2270",
+    "isoWeek": "2026-W47",
+    "channel": "ussd",
+    "language": "zu",
+    "usedAccessOption": true,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2271",
+    "isoWeek": "2026-W47",
+    "channel": "voice_note",
+    "language": "other",
+    "usedAccessOption": true,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_pep_or_arv",
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care",
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2272",
+    "isoWeek": "2026-W47",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-210",
+    "facilityType": "police_station",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2273",
+    "isoWeek": "2026-W47",
+    "channel": "voice_note",
+    "language": "xh",
+    "usedAccessOption": true,
+    "facilityId": "saps-412",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "victim_blaming_or_disbelief"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2274",
+    "isoWeek": "2026-W47",
+    "channel": "whatsapp",
+    "language": "nso",
+    "usedAccessOption": false,
+    "facilityId": "saps-520",
+    "facilityType": "police_station",
+    "province": "limpopo",
+    "failureTypes": [
+      "no_interpreter_or_accessibility"
+    ],
+    "nextSteps": [
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2275",
+    "isoWeek": "2026-W47",
+    "channel": "assisted",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "legal_help"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2276",
+    "isoWeek": "2026-W47",
+    "channel": "whatsapp",
+    "language": "xh",
+    "usedAccessOption": false,
+    "facilityId": "saps-455",
+    "facilityType": "police_station",
+    "province": "eastern_cape",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "talk_to_someone"
+    ],
+    "nationalityGroup": "prefer_not_to_say",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2277",
+    "isoWeek": "2026-W48",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "no_forensic_kit_or_examiner"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2278",
+    "isoWeek": "2026-W48",
+    "channel": "whatsapp",
+    "language": "af",
+    "usedAccessOption": false,
+    "facilityId": "clinic-340",
+    "facilityType": "clinic",
+    "province": "western_cape",
+    "failureTypes": [
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": false
+  },
+  {
+    "reportId": "R-2279",
+    "isoWeek": "2026-W48",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "open_a_case",
+      "make_a_complaint"
+    ],
+    "nationalityGroup": "sa_citizen",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2291",
+    "isoWeek": "2026-W48",
+    "channel": "whatsapp",
+    "language": "zu",
+    "usedAccessOption": false,
+    "facilityId": "saps-014",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "told_to_return_later"
+    ],
+    "nextSteps": [
+      "forensic_exam"
+    ],
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2287",
+    "isoWeek": "2026-W48",
+    "channel": "ussd",
+    "language": "en",
+    "usedAccessOption": false,
+    "facilityId": "clinic-031",
+    "facilityType": "clinic",
+    "province": "kwazulu_natal",
+    "failureTypes": [
+      "refused_due_to_documents_or_nationality",
+      "refused_pep_or_arv"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care"
+    ],
+    "nationalityGroup": "foreign_national",
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2284",
+    "isoWeek": "2026-W48",
+    "channel": "whatsapp",
+    "language": "st",
+    "usedAccessOption": false,
+    "facilityId": "saps-077",
+    "facilityType": "police_station",
+    "province": "gauteng",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "forensic_exam",
+      "open_a_case"
+    ],
+    "litigationConsent": true
+  },
+  {
+    "reportId": "R-2280",
+    "isoWeek": "2026-W48",
+    "channel": "voice_note",
+    "language": "af",
+    "usedAccessOption": true,
+    "facilityId": "saps-305",
+    "facilityType": "police_station",
+    "province": "western_cape",
+    "failureTypes": [
+      "refused_to_open_docket"
+    ],
+    "nextSteps": [
+      "pep_or_medical_care",
+      "open_a_case"
+    ],
+    "litigationConsent": true
+  }
+]

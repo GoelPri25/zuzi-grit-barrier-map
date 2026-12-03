@@ -1,0 +1,64 @@
+.main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.placeholder {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+/* Caseworker: queue | map | panel. Stacks on narrower screens. */
+.caseworkerGrid {
+  display: grid;
+  grid-template-columns: minmax(260px, 300px) minmax(0, 1fr) minmax(300px, 360px);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.mapColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+@media (max-width: 1180px) {
+  .caseworkerGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+  }
+  .caseworkerGrid > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 820px) {
+  .caseworkerGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Analyst: map | panel, then two cards */
+.analystGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .analystGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

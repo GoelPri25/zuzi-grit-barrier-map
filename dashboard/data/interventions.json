@@ -1,0 +1,30 @@
+[
+  {
+    "id": "int-01",
+    "facilityId": "clinic-031",
+    "kind": "complaint_filed",
+    "date": "2026-07-20",
+    "note": "Complaint to the district health office about document checks before ARVs and PEP."
+  },
+  {
+    "id": "int-02",
+    "facilityId": "saps-014",
+    "kind": "training",
+    "date": "2026-08-18",
+    "note": "Two-day GRIT training on same-day statements and forensic referrals."
+  },
+  {
+    "id": "int-03",
+    "facilityId": "saps-305",
+    "kind": "training",
+    "date": "2026-09-15",
+    "note": "GRIT training on opening dockets without delay."
+  },
+  {
+    "id": "int-04",
+    "facilityId": "saps-014",
+    "kind": "meeting",
+    "date": "2026-10-20",
+    "note": "Follow-up meeting with station management."
+  }
+]

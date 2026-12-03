@@ -1,0 +1,96 @@
+/* Design tokens. The only place colours, type and spacing are defined. */
+:root {
+  /* Base palette from the handoff */
+  --color-ink: #1b1b1a;
+  --color-ground: #f4f3ef;
+  --color-panel: #ffffff;
+  --color-border: #e2e0d9;
+  --color-muted: #5c5b57;
+  --color-primary: #0f5257;
+  --color-primary-hover: #0a3a3e;
+  --color-on-primary: #ffffff;
+
+  /* Failure index ramp, low to high */
+  --color-rate-low: #fdd5b8;
+  --color-rate-mid: #f08a4b;
+  --color-rate-high: #9a3412;
+  --color-rate-none: #ffffff;
+
+  /* Charts: "before" is a light neutral, "after" uses the primary teal */
+  --color-chart-before: #b9b7af;
+
+  /* Heatmap ramp for "share with no help" (light to dark, same hue as the failure ramp) */
+  --color-heat-1: #fde7d6;
+  --color-heat-2: #fcc9a3;
+  --color-heat-3: #f6a06c;
+  --color-heat-4: #e8743c;
+  --color-heat-5: #c9521f;
+  --color-heat-6: #9a3412;
+  --color-heat-7: #6b230b;
+  --color-bar: var(--color-primary);
+  --color-bar-base: var(--color-chart-before);
+
+  /* Type */
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+
+  /* Space and shape */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --touch-target: 44px;
+  --focus-ring: 0 0 0 3px var(--color-panel), 0 0 0 5px var(--color-primary);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  line-height: 1.45;
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

@@ -34,6 +34,9 @@ WELCOME_T = {
     "ts": ("Avuxeni, hi mina Zuzi 🌻 Ndzi kona ku yingisela, handzi avanyisi. Mbulavurisano lowu i xihundla.\n"
            "Xo sungula, xana u hlayisekile ku vulavula sweswi?\n"
            "Khoma nhlamulo, tsala, kumbe u rhumela rungula ra rito. Tsala 0 nkarhi wun'wana ni wun'wana ku huma."),
+    "nl": ("Hoi, ik ben Zuzi 🌻 Ik ben er om te luisteren, zonder oordeel. Dit gesprek is privé.\n"
+           "Eerst: is het nu veilig voor je om te chatten?\n"
+           "Tik een antwoord, typ, of stuur een spraakbericht, in elke taal. Typ 0 om op elk moment te stoppen."),
 }
 WELCOME_OPTIONS_T = {
     "en": ["Yes, I'm safe", "Not right now", "I'm in danger"],
@@ -44,6 +47,7 @@ WELCOME_OPTIONS_T = {
     "tn": ["Ee, ke babalesegile", "E seng jaanong", "Ke mo kotsing"],
     "nso": ["Ee, ke bolokegile", "Aowa bjale", "Ke kotsing"],
     "ts": ["Ina, ndzi hlayisekile", "Ku nga ri sweswi", "Ndzi le khombyeni"],
+    "nl": ["Ja, ik ben veilig", "Nu even niet", "Ik ben in gevaar"],
 }
 
 EMERGENCY = (
@@ -59,6 +63,41 @@ EXIT = "Thanks, your airtime query is closed."
 
 WELCOME_SMS = ("Hi, this is Zuzi from GRIT. Private chat. Is it safe for you to text right now? "
                "Write in any language. Send STOP any time.")
+
+# SMS welcome per language: plain text, no emoji (keeps it to one cheap SMS). AI-drafted: have native speakers check.
+WELCOME_SMS_T = {
+    "en": WELCOME_SMS,
+    "nl": "Hoi, dit is Zuzi van GRIT. Privégesprek. Is het nu veilig om te sms'en? Schrijf in elke taal. Stuur STOP om te stoppen.",
+    "zu": "Sawubona, ngingu-Zuzi we-GRIT. Le ngxoxo iyimfihlo. Ingabe uphephile ukuxoxa manje? Bhala STOP noma nini ukuze uphume.",
+    "xh": "Molo, ndinguZuzi weGRIT. Le ncoko iyimfihlo. Ingaba ukhuselekile ukuncokola ngoku? Bhala STOP nanini na ukuze uphume.",
+    "af": "Hallo, dis Zuzi van GRIT. Privaat gesprek. Is dit veilig vir jou om nou te gesels? Stuur STOP enige tyd om te verlaat.",
+    "st": "Dumela, ke Zuzi wa GRIT. Moqoqo ona ke lekunutu. Na o bolokehile ho qoqa hona joale? Ngola STOP neng kapa neng ho tswa.",
+    "tn": "Dumela, ke Zuzi wa GRIT. Puisano e ke sephiri. A o babalesegile go tlotla jaanong? Kwala STOP nako nngwe le nngwe go tswa.",
+    "nso": "Thobela, ke Zuzi wa GRIT. Polediano ye ke sephiri. Na o bolokegile go boledisana bjale? Ngwala STOP nako efe goba efe go tswa.",
+    "ts": "Avuxeni, hi Zuzi wa GRIT. Mbulavurisano lowu i xihundla. Xana u hlayisekile ku vulavula sweswi? Tsala STOP ku huma.",
+}
+
+# Language names in their own language, for the SMS menu.
+LANG_NAMES = {"en": "English", "nl": "Nederlands", "zu": "isiZulu", "xh": "isiXhosa", "af": "Afrikaans",
+              "st": "Sesotho", "tn": "Setswana", "nso": "Sepedi", "ts": "Xitsonga", "ar": "Arabic",
+              "tr": "Türkçe", "pl": "Polski", "fr": "Français", "pt": "Português"}
+
+# A text that is only one of these switches the language (any channel). Codes and names, lower case.
+LANG_WORDS = {w: code for code, words in {
+    "en": ["en", "eng", "english", "engels"],
+    "nl": ["nl", "nederlands", "dutch", "ned", "hollands"],
+    "zu": ["zu", "zulu", "isizulu"], "xh": ["xh", "xhosa", "isixhosa"], "af": ["af", "afrikaans"],
+    "st": ["st", "sesotho", "sotho"], "tn": ["tn", "setswana", "tswana"], "nso": ["nso", "sepedi", "pedi"],
+    "ts": ["ts", "xitsonga", "tsonga"],
+    "ar": ["ar", "arabic", "arabisch", "عربي", "العربية"], "tr": ["tr", "turkish", "turks", "türkçe", "turkce"],
+    "pl": ["pl", "polish", "pools", "polski"], "fr": ["fr", "french", "frans", "français", "francais"],
+    "pt": ["pt", "portuguese", "portugees", "português", "portugues"],
+}.items() for w in words}
+
+
+def lang_menu(codes: list) -> str:
+    """'Language: reply NL Nederlands, EN English, …' — one line under the SMS welcome."""
+    return "Language? Reply " + ", ".join(f"{c.upper()} {LANG_NAMES.get(c, c)}" for c in codes) + "."
 
 # Deliberately neutral: a shared phone may be read by someone else. Non-English lines: have a native speaker check.
 ACK = {

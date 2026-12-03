@@ -23,6 +23,8 @@ CORS is open for GET, so a dashboard on another address (e.g. `localhost:3000`, 
 
 `/api/reports` and `/api/stats` take the same optional filters:
 `?area=Cape Town&service=police&barrier=come_back_later&days=30&lang=zu`
+plus `live=1` (real chats only, no demo seed), `country=za|nl` and `province=gauteng` (etc.).
+`GET /api/grit/reports` returns live reports in the dashboard's schema (`dashboard/lib/schema.ts`); laptop only.
 
 ### A report
 

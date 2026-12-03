@@ -51,10 +51,13 @@
   <div class="side">
     <h2>Behind the scenes</h2>
     <p>What the agent has understood so far. The survivor never sees this. The same conversation appears live on the <a href="/dashboard" target="_blank">GRIT website</a>.</p>
+    <p class="hint">Phone number from: <select id="country"><option value="NL">Netherlands (+31)</option><option value="ZA">South Africa (+27)</option></select>
+      — sets the language menu and help numbers. Reply with a code like <b>NL</b> or <b>ZU</b> to switch language.</p>
     <table id="fields"><tr><td>Stage</td><td>—</td></tr></table>
     <p class="hint" id="prov"></p>
     <p class="hint" style="margin-top:12px">Quick examples (click to send):</p>
     <div class="try">
+      <button>NL</button>
       <button>ja</button>
       <button>Ik ging vorige week naar de politie in Amsterdam Zuidoost. Ze geloofden me niet en er was geen tolk, dus ik ben weggegaan.</button>
       <button>I don't know what to write, can you ask me questions?</button>
@@ -91,7 +94,7 @@ async function send(text){
   add(text, "out");
   const typing = document.createElement("div"); typing.className="m sys"; typing.textContent="…"; $("#msgs").appendChild(typing);
   try{
-    const r = await fetch("/api/sim",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session_id:sid, text})});
+    const r = await fetch("/api/sim",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session_id:sid, text, country:$("#country").value})});
     const d = await r.json(); typing.remove();
     add(d.reply, "in"); showFields(d.debug);
     if(d.done){ add("Conversation closed. The phone number is not stored.", "sys"); sid = newId(); }

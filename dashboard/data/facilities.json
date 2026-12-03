@@ -1,0 +1,114 @@
+[
+  {
+    "id": "saps-014",
+    "name": "Station 014",
+    "type": "police_station",
+    "province": "gauteng",
+    "lat": -26.2,
+    "lng": 28.05
+  },
+  {
+    "id": "saps-102",
+    "name": "Station 102",
+    "type": "police_station",
+    "province": "gauteng",
+    "lat": -25.75,
+    "lng": 28.19
+  },
+  {
+    "id": "saps-077",
+    "name": "Station 077",
+    "type": "police_station",
+    "province": "gauteng",
+    "lat": -26.14,
+    "lng": 28.35
+  },
+  {
+    "id": "clinic-031",
+    "name": "Clinic 031",
+    "type": "clinic",
+    "province": "kwazulu_natal",
+    "lat": -29.86,
+    "lng": 31.02
+  },
+  {
+    "id": "saps-210",
+    "name": "Station 210",
+    "type": "police_station",
+    "province": "kwazulu_natal",
+    "lat": -29.6,
+    "lng": 30.38
+  },
+  {
+    "id": "saps-305",
+    "name": "Station 305",
+    "type": "police_station",
+    "province": "western_cape",
+    "lat": -33.93,
+    "lng": 18.46
+  },
+  {
+    "id": "clinic-340",
+    "name": "Clinic 340",
+    "type": "clinic",
+    "province": "western_cape",
+    "lat": -33.96,
+    "lng": 22.46
+  },
+  {
+    "id": "saps-412",
+    "name": "Station 412",
+    "type": "police_station",
+    "province": "eastern_cape",
+    "lat": -33.96,
+    "lng": 25.6
+  },
+  {
+    "id": "saps-455",
+    "name": "Station 455",
+    "type": "police_station",
+    "province": "eastern_cape",
+    "lat": -31.59,
+    "lng": 28.78
+  },
+  {
+    "id": "court-050",
+    "name": "Court 050",
+    "type": "court",
+    "province": "free_state",
+    "lat": -29.12,
+    "lng": 26.21
+  },
+  {
+    "id": "saps-520",
+    "name": "Station 520",
+    "type": "police_station",
+    "province": "limpopo",
+    "lat": -23.9,
+    "lng": 29.45
+  },
+  {
+    "id": "clinic-611",
+    "name": "Clinic 611",
+    "type": "clinic",
+    "province": "mpumalanga",
+    "lat": -25.47,
+    "lng": 30.97
+  },
+  {
+    "id": "saps-703",
+    "name": "Station 703",
+    "type": "police_station",
+    "province": "northern_cape",
+    "lat": -28.74,
+    "lng": 24.76
+  },
+  {
+    "id": "saps-801",
+    "name": "Station 801",
+    "type": "police_station",
+    "province": "north_west",
+    "lat": -25.86,
+    "lng": 25.64
+  }
+]

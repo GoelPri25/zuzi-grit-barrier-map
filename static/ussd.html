@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USSD test phone</title>
+<style>
+  :root { --bg:#efe9e1; --phone:#1d1b26; --screen:#d9e4d2; --ink:#1d1b26; --muted:#6b6780; --accent:#5b3fc4; --card:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#121018; --phone:#000; --screen:#c9d6c1; --muted:#a8a2bd; --card:#221f2c; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         display:flex; flex-direction:column; align-items:center; padding:24px 16px; gap:16px; }
+  @media (prefers-color-scheme: dark) { body { color:#eeeaf8; } }
+  h1 { font-size:20px; margin:0; }
+  p.note { margin:0; color:var(--muted); font-size:14px; max-width:360px; text-align:center; }
+  .phone { background:var(--phone); border-radius:32px; padding:22px 16px 18px; width:100%; max-width:340px; }
+  .screen { background:var(--screen); color:#1d1b26; border-radius:10px; min-height:250px; padding:14px;
+            font:15px/1.4 ui-monospace, Menlo, Consolas, monospace; white-space:pre-wrap; word-break:break-word; }
+  .screen .muted { color:#4d5a47; }
+  .row { display:flex; gap:8px; margin-top:12px; }
+  input, select, button { font:inherit; min-height:44px; border-radius:10px; border:0; padding:8px 12px; }
+  input, select { flex:1; min-width:0; }
+  button { background:var(--accent); color:#fff; font-weight:600; cursor:pointer; padding:8px 16px; }
+  button.ghost { background:#3a3646; }
+  .setup { width:100%; max-width:340px; display:grid; gap:8px; }
+  .setup label { display:grid; gap:4px; font-size:14px; color:var(--muted); }
+  .setup input, .setup select { background:var(--card); color:inherit; border:1.5px solid var(--accent); }
+</style>
+</head>
+<body>
+<h1>USSD test phone</h1>
+<p class="note">Acts like a basic phone dialling the GRIT USSD code. It sends the same requests as Africa's Talking,
+so this tests the real <code>/ussd</code> flow. The help numbers follow the phone number's country code.</p>
+
+<div class="setup">
+  <label>Phone number
+    <select id="preset">
+      <option value="+31612345678">Netherlands: +31 6 1234 5678</option>
+      <option value="+27821234567">South Africa: +27 82 123 4567</option>
+      <option value="custom">Type another number…</option>
+    </select>
+  </label>
+  <input id="number" value="+31612345678" aria-label="Phone number" hidden>
+</div>
+
+<div class="phone">
+  <div class="screen" id="screen" aria-live="polite"><span class="muted">Dial *384*1234# to start.</span></div>
+  <div class="row" id="dialrow"><button id="dial" style="flex:1">📞 Dial *384*1234#</button></div>
+  <form class="row" id="answer" hidden>
+    <input id="input" inputmode="numeric" autocomplete="off" aria-label="Your answer" placeholder="Type a number">
+    <button>Send</button>
+  </form>
+  <div class="row" id="cancelrow" hidden><button class="ghost" id="cancel" style="flex:1">Cancel</button></div>
+</div>
+
+<script>
+const screen = document.getElementById("screen"), input = document.getElementById("input");
+const answer = document.getElementById("answer"), dialrow = document.getElementById("dialrow");
+const cancelrow = document.getElementById("cancelrow"), number = document.getElementById("number");
+const preset = document.getElementById("preset");
+let session = "", inputs = [], busy = false;
+
+preset.onchange = () => {
+  number.hidden = preset.value !== "custom";
+  if (preset.value !== "custom") number.value = preset.value; else number.focus();
+};
+
+async function ask() {
+  busy = true;
+  screen.textContent = "Running USSD code…";
+  try {
+    const body = new URLSearchParams({sessionId: session, serviceCode: "*384*1234#", phoneNumber: number.value.trim(),
+                                      networkCode: "99999", text: inputs.join("*")});
+    const r = await fetch("/ussd", {method: "POST", body});
+    if (!r.ok) throw new Error(r.status);
+    const t = await r.text();
+    const done = t.startsWith("END");
+    screen.textContent = t.replace(/^(CON|END) /, "");
+    answer.hidden = done; cancelrow.hidden = done; dialrow.hidden = !done;
+    if (!done) { input.value = ""; input.focus(); }
+  } catch {
+    screen.textContent = "Connection problem or invalid MMI code.";
+    answer.hidden = true; cancelrow.hidden = true; dialrow.hidden = false;
+  }
+  busy = false;
+}
+
+document.getElementById("dial").onclick = () => {
+  session = "sim-" + crypto.getRandomValues(new Uint32Array(2)).join("");
+  inputs = [];
+  ask();
+};
+answer.onsubmit = e => {
+  e.preventDefault();
+  const v = input.value.trim();
+  if (!v || busy) return;
+  inputs.push(v);
+  ask();
+};
+document.getElementById("cancel").onclick = () => {
+  screen.innerHTML = '<span class="muted">Session ended. Dial again to start.</span>';
+  answer.hidden = true; cancelrow.hidden = true; dialrow.hidden = false;
+};
+</script>
+</body>
+</html>

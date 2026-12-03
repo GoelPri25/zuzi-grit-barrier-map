@@ -61,6 +61,8 @@
                   font:inherit; font-weight:600; cursor:pointer; text-align:left; }
   .langs button small { display:block; font-weight:400; color:var(--muted); font-size:12.5px; }
   .langs button:hover { background:var(--me); }
+  .langs .where { grid-column:1 / -1; color:var(--muted); font-size:14px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .langs .where select { font:inherit; color:var(--ink); background:var(--them); border:1.5px solid var(--accent); border-radius:10px; padding:8px 10px; min-height:44px; }
   .chips { display:flex; flex-wrap:wrap; gap:6px; margin:2px 0 10px 4px; max-width:92%; }
   .chip { border:1.5px solid var(--accent); background:var(--them); color:var(--accent); border-radius:999px;
           padding:7px 12px; font:inherit; font-size:14.5px; cursor:pointer; text-align:left; }
@@ -108,6 +110,11 @@ const chat = document.getElementById("chat"), txt = document.getElementById("txt
 const recBox = document.getElementById("rec"), recT = document.getElementById("rect"), cancelBtn = document.getElementById("cancel");
 const speakBtn = document.getElementById("speak");
 let pickedLang = null, started = false;
+// Country decides which help numbers Zuzi gives. Guessed from the time zone (no location is asked or stored);
+// the person can change it under the language buttons.
+const COUNTRIES = [["ZA", "South Africa"], ["NL", "Netherlands"]];
+const TZ = {"Africa/Johannesburg": "ZA", "Europe/Amsterdam": "NL"};
+let country = (() => { try { return TZ[Intl.DateTimeFormat().resolvedOptions().timeZone] || null; } catch { return null; } })();
 let deviceId = newId(), busy = false, lang = "en", speakOn = false, recorder = null, chunks = [], recTimer = null, recStart = 0, cancelled = false;
 
 function newId() { return Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, "0")).join(""); }
@@ -131,7 +138,7 @@ function bubble(who, text, opts = {}) {
 }
 
 // ---- voice out: the phone's own text-to-speech (free, nothing leaves the phone)
-const LANGMAP = {en:"en-ZA", af:"af-ZA", zu:"zu-ZA", xh:"xh-ZA", st:"st-ZA", tn:"tn-ZA", pt:"pt-PT", fr:"fr-FR", sw:"sw-KE", sn:"en-ZA"};
+const LANGMAP = {en:"en-ZA", af:"af-ZA", zu:"zu-ZA", xh:"xh-ZA", st:"st-ZA", tn:"tn-ZA", pt:"pt-PT", fr:"fr-FR", sw:"sw-KE", sn:"en-ZA", nl:"nl-NL"};
 function say(text) {
   if (!("speechSynthesis" in window)) return;
   speechSynthesis.cancel();
@@ -161,7 +168,7 @@ async function send(text) {
   const typing = bubble("them", "Zuzi is typing…", {typing: true});
   try {
     const d = await handle(await fetch("/api/chat", {method: "POST", headers: {"Content-Type": "application/json"},
-                                                     body: JSON.stringify({device_id: deviceId, text, lang: pickedLang})}), false);
+                                                     body: JSON.stringify({device_id: deviceId, text, lang: pickedLang, country})}), false);
     typing.remove(); reply(d);
   } catch { typing.remove(); bubble("them", "Connection problem. Please try again."); }
   busy = false; updateAct();
@@ -173,6 +180,7 @@ async function sendVoice(blob) {
   const mine = bubble("me", "…", {voice: true});
   const typing = bubble("them", "Zuzi is listening…", {typing: true});
   const fd = new FormData(); fd.append("device_id", deviceId);
+  if (country) fd.append("country", country);
   fd.append("audio", blob, blob.type.includes("mp4") ? "voice.mp4" : "voice.webm");
   try {
     const d = await handle(await fetch("/api/voice", {method: "POST", body: fd}), true);
@@ -206,12 +214,9 @@ function showChips(options) {
   box.appendChild(h);
   chat.appendChild(box); chat.scrollTop = chat.scrollHeight;
 }
-function showSOS() {
+function showSOS(sos) {
   const box = document.createElement("div"); box.className = "sos";
-  [["tel:10111", "📞 Call police: 10111", ""],
-   ["tel:0800428428", "📞 GBV Command Centre: 0800 428 428", "Free, 24/7"],
-   ["tel:*120*7867%23", "📲 No airtime? Please-call-me", "*120*7867#"],
-   ["sms:31531?body=help", "✉️ Can't talk? SMS help to 31531", ""]].forEach(([href, t, sub]) => {
+  (sos || []).forEach(([href, t, sub]) => {
     const a = document.createElement("a"); a.href = href; a.textContent = t;
     if (sub) { const sm = document.createElement("small"); sm.textContent = sub; a.appendChild(sm); }
     box.appendChild(a);
@@ -222,14 +227,14 @@ function reply(d) {
   clearChips();
   if (d.wipe) { chat.querySelectorAll(".msg, .sos").forEach(m => m.remove()); }
   bubble("them", d.reply);
-  if (d.emergency) showSOS();
+  if (d.emergency) showSOS(d.sos);
   showChips(d.options);
   if (speakOn) say(d.reply);
   if (d.done) { document.getElementById("foot").hidden = true; document.getElementById("donebar").hidden = false; }
 }
 const LANGS = [["en", "English", "Hello"], ["zu", "isiZulu", "Sawubona"], ["xh", "isiXhosa", "Molo"],
   ["af", "Afrikaans", "Hallo"], ["st", "Sesotho", "Dumela"], ["tn", "Setswana", "Dumela"], ["nso", "Sepedi", "Thobela"],
-  ["ts", "Xitsonga", "Avuxeni"], ["other", "Other language", "Write in your own language"]];
+  ["ts", "Xitsonga", "Avuxeni"], ["nl", "Nederlands", "Hallo"], ["other", "Other language", "Write in your own language"]];
 function showLanguages() {
   clearChips(); chat.querySelectorAll(".langs, .langnote").forEach(x => x.remove());
   const row = document.createElement("div"); row.className = "msg them langnote";
@@ -245,6 +250,16 @@ function showLanguages() {
     btn.onclick = () => chooseLang(code);
     box.appendChild(btn);
   });
+  const where = document.createElement("label"); where.className = "where";
+  where.append(document.createTextNode("📍 Help numbers for "));
+  const sel = document.createElement("select"); sel.setAttribute("aria-label", "Country for help numbers");
+  if (!country) { const o = document.createElement("option"); o.value = ""; o.textContent = "choose country"; sel.appendChild(o); }
+  COUNTRIES.forEach(([code, name]) => {
+    const o = document.createElement("option"); o.value = code; o.textContent = name; o.selected = code === country;
+    sel.appendChild(o);
+  });
+  sel.onchange = () => { country = sel.value || null; };
+  where.appendChild(sel); box.appendChild(where);
   chat.appendChild(box); chat.scrollTop = chat.scrollHeight;
 }
 function chooseLang(code) {
@@ -264,10 +279,13 @@ function restart() {
 }
 
 // ---- input: send button when there's text, mic when empty (like WhatsApp)
+let voiceOn = true;   // switched off in offline mode (voice notes need the internet to be transcribed)
+fetch("/api/public").then(r => r.json()).then(p => { voiceOn = p.voice !== false; updateAct(); }).catch(() => {});
 function updateAct() {
   const rec = recorder && recorder.state === "recording";
-  act.innerHTML = (txt.value.trim() || rec) ? ICON_SEND : ICON_MIC;
-  act.setAttribute("aria-label", rec ? "Send voice note" : txt.value.trim() ? "Send" : "Record voice note");
+  const sendIcon = txt.value.trim() || rec || !voiceOn;
+  act.innerHTML = sendIcon ? ICON_SEND : ICON_MIC;
+  act.setAttribute("aria-label", rec ? "Send voice note" : sendIcon ? "Send" : "Record voice note");
   act.classList.toggle("recording", !!rec); act.disabled = busy && !rec;
 }
 txt.addEventListener("input", () => { txt.style.height = "auto"; txt.style.height = txt.scrollHeight + "px"; updateAct(); });
@@ -276,7 +294,7 @@ act.onclick = async () => {
   if (recorder && recorder.state === "recording") { cancelled = false; recorder.stop(); return; }
   const t = txt.value.trim().replace(/;$/, "").trim();
   if (t) { txt.value = ""; txt.style.height = "auto"; updateAct(); send(t); return; }
-  startRec();
+  if (voiceOn) startRec();
 };
 cancelBtn.onclick = () => { cancelled = true; recorder && recorder.stop(); };
 
@@ -320,7 +338,9 @@ document.getElementById("file").onchange = async e => {
 
 function quickExit() {
   try { speechSynthesis.cancel(); } catch {}
-  chat.innerHTML = ""; location.replace("https://www.google.com/search?q=weather+today");
+  chat.innerHTML = "";
+  // Offline the search page can't load, so show a blank page instead of an error that names this site.
+  location.replace(navigator.onLine ? "https://www.google.com/search?q=weather+today" : "about:blank");
 }
 document.addEventListener("keydown", e => { if (e.key === "Escape") quickExit(); });
 if ("speechSynthesis" in window) speechSynthesis.getVoices();

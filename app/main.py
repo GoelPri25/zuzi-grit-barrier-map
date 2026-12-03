@@ -3,8 +3,9 @@
 Survivor side (text only for now)
   POST /sms/smsgate        webhook from 'SMS Gateway for Android' (your Android phone = the SMS number)
   POST /api/sim            browser phone simulator
+  POST /ussd               USSD menu (Africa's Talking format); /ussd-sim is a test phone for it
 GRIT website
-  GET  /dashboard          live conversations + patterns
+  GET  / and /dashboard    redirect to the GRIT dashboard (GRIT_DASHBOARD_URL); Zuzi's own page is /old-dashboard
   GET  /api/live           conversations (redacted, sender masked), /api/live/{id}
   GET  /api/stats | /api/insights | /api/export.csv
   GET  /api/version        bumps on every change, so the website refreshes itself
@@ -20,7 +21,7 @@ import httpx
 from fastapi import BackgroundTasks, FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
 
-from . import ai, crypto, db, engine, grit_export, stats
+from . import ai, countries, crypto, db, engine, grit_export, stats, ussd
 from . import config as C
 from . import taxonomy as tx
 
@@ -35,15 +36,34 @@ STATIC = C.ROOT / "static"
 db.init()
 db.purge_conversations(C.TRANSCRIPT_DAYS)
 
+
+def _warm_up():
+    """Offline: load the local model now and keep it loaded, so the first message isn't slow."""
+    try:
+        httpx.post(f"{C.OLLAMA_URL}/api/generate", json={"model": C.OLLAMA_MODEL, "keep_alive": "60m"}, timeout=120)
+        print(f"[ai] {C.OLLAMA_MODEL} loaded")
+    except Exception as e:
+        print(f"[ai] could not load {C.OLLAMA_MODEL}: {e}")
+
+
+if "ollama" in C.LLM_ORDER:
+    import threading  # noqa: E402
+    threading.Thread(target=_warm_up, daemon=True).start()
+
 OPEN_PATHS = ("/sms/smsgate", "/whatsapp/webhook")  # these check their own signatures
+
+
+def _on_this_laptop(req: Request) -> bool:
+    """True only for requests typed on this laptop: not through the tunnel (Cloudflare adds cf-connecting-ip)
+    and not from another device on the same Wi-Fi."""
+    host = req.client.host if req.client else ""
+    return "cf-connecting-ip" not in req.headers and host in ("127.0.0.1", "::1", "localhost", "testclient")
 
 
 @app.middleware("http")
 async def require_key(req: Request, call_next):
-    """Through the public tunnel, only people with the secret link get in. Cloudflare adds
-    cf-connecting-ip to every tunnelled request; requests typed on this laptop don't have it."""
-    tunnelled = "cf-connecting-ip" in req.headers
-    if not tunnelled or not C.ACCESS_KEY or req.url.path.startswith(OPEN_PATHS):
+    """Through the public tunnel or from another device on the Wi-Fi, only people with the secret link get in."""
+    if _on_this_laptop(req) or not C.ACCESS_KEY or req.url.path.startswith(OPEN_PATHS):
         return await call_next(req)
     given = req.query_params.get("key") or req.cookies.get("zkey") or req.headers.get("x-zuzi-key", "")
     if not hmac.compare_digest(given.encode(), C.ACCESS_KEY.encode()):
@@ -56,13 +76,26 @@ async def require_key(req: Request, call_next):
 
 # ------------------------------------------------------------------ pages
 
+def _grit_dashboard(req: Request) -> str:
+    """The GRIT dashboard (map, queue, live conversations). Through the tunnel, use its public link if set."""
+    if "cf-connecting-ip" in req.headers and C.GRIT_DASHBOARD_PUBLIC_URL:
+        return C.GRIT_DASHBOARD_PUBLIC_URL
+    return C.GRIT_DASHBOARD_URL
+
+
 @app.get("/")
-def root():
-    return RedirectResponse("/dashboard")
+def root(req: Request):
+    return RedirectResponse(_grit_dashboard(req))
 
 
 @app.get("/dashboard")
-def dashboard():
+def dashboard(req: Request):
+    return RedirectResponse(_grit_dashboard(req))
+
+
+@app.get("/old-dashboard")
+def old_dashboard():
+    """Zuzi's own simple website (patterns, CSV export). Kept for the team; the GRIT dashboard replaces it."""
     return FileResponse(STATIC / "dashboard.html")
 
 
@@ -84,7 +117,8 @@ def meta():
 async def sim(req: Request):
     body = await req.json()
     sid = str(body.get("session_id", ""))
-    return engine.handle("sim-" + sid, "sms", body.get("text", ""), sender_mask="Simulator " + sid[-3:])
+    return engine.handle("sim-" + sid, "sms", body.get("text", ""), sender_mask="Simulator " + sid[-3:],
+                         country=body.get("country"))
 
 
 # ------------------------------------------------------------------ SMS via Android phone
@@ -269,14 +303,16 @@ async def chat(req: Request):
     d = await req.json()
     sender, mask = _app_sender(d.get("device_id", ""))
     lang = str(d.get("lang") or "")[:3] or None
-    out = engine.handle(sender, "app", str(d.get("text", ""))[:2000], sender_mask=mask, lang=lang)
+    out = engine.handle(sender, "app", str(d.get("text", ""))[:2000], sender_mask=mask, lang=lang,
+                        country=d.get("country"))
     return _app_out(out)
 
 
 def _app_out(out: dict, **extra) -> dict:
+    code = out["debug"].get("country") or countries.DEFAULT
     return {"reply": out["reply"], "done": out["done"], "lang": out["debug"].get("lang", "en"),
             "options": out.get("options", []), "emergency": out.get("emergency", False),
-            "wipe": out.get("wipe", False), **extra}
+            "wipe": out.get("wipe", False), "country": code, "sos": countries.get(code)["sos"], **extra}
 
 
 @app.post("/api/upload")
@@ -305,7 +341,7 @@ async def upload(req: Request):
 @app.get("/api/attachments/{att_id}")
 def get_attachment(att_id: str, req: Request):
     """GRIT team only: opens on this laptop, never through the public link."""
-    if "cf-connecting-ip" in req.headers:
+    if not _on_this_laptop(req):
         return PlainTextResponse("Only available on the GRIT laptop.", status_code=403)
     a = db.get_attachment(att_id)
     path = UPLOADS / f"{att_id}.bin"
@@ -318,7 +354,7 @@ def get_attachment(att_id: str, req: Request):
 @app.get("/api/grit/reports")
 def grit_reports(req: Request):
     """Live Zuzi reports in the GRIT dashboard schema (Tier 1 RawReport). This laptop only."""
-    if "cf-connecting-ip" in req.headers:
+    if not _on_this_laptop(req):
         return PlainTextResponse("Only available on the GRIT laptop.", status_code=403)
     return {"version": engine.VERSION["n"], "reports": [grit_export.to_raw(r) for r in db.live_reports()]}
 
@@ -337,6 +373,7 @@ async def voice(req: Request):
     form = await req.form()
     f = form.get("audio")
     sender, mask = _app_sender(form.get("device_id", ""))
+    country = form.get("country")
     audio = await f.read()
     if len(audio) > 20_000_000:
         return JSONResponse({"error": "too long"}, status_code=413)
@@ -347,13 +384,32 @@ async def voice(req: Request):
         return {"heard": "", "reply": "Sorry, I couldn't hear that. Please try again or type.", "done": False, "lang": "en"}
     if not heard:
         return {"heard": "", "reply": "Sorry, I couldn't hear that. Please try again or type.", "done": False, "lang": "en"}
-    out = engine.handle(sender, "app", "🎤 " + heard, sender_mask=mask)
+    out = engine.handle(sender, "app", "🎤 " + heard, sender_mask=mask, country=country)
     return _app_out(out, heard=heard)
 
 
 @app.get("/api/public")
 def public_info():
-    return {"whatsapp": C.WHATSAPP_NUMBER}
+    return {"whatsapp": C.WHATSAPP_NUMBER, "voice": bool(C.GROQ_API_KEY) and not C.OFFLINE,
+            "countries": countries.choices(), "default_country": countries.DEFAULT,
+            "timezones": countries.TIMEZONES,
+            "sos": {k: v["sos"] for k, v in countries.COUNTRIES.items()}}
+
+
+# ------------------------------------------------------------------ USSD
+
+@app.post("/ussd")
+async def ussd_callback(req: Request):
+    """Africa's Talking calls this on every keypress. Through the tunnel, give them the callback URL
+    https://<tunnel>/ussd?key=ACCESS_KEY. Answer within a few seconds, so no AI here."""
+    form = await req.form()
+    reply = ussd.handle(str(form.get("sessionId", "")), str(form.get("phoneNumber", "")), str(form.get("text", "")))
+    return PlainTextResponse(reply)
+
+
+@app.get("/ussd-sim")
+def ussd_sim():
+    return FileResponse(STATIC / "ussd.html", headers={"Cache-Control": "no-store"})
 
 
 # ------------------------------------------------------------------ GRIT website API
@@ -388,7 +444,8 @@ def live_one(cid: str):
 def _filtered(req: Request):
     q = req.query_params
     return stats.apply_filters(db.all_reports(), q.get("area", ""), q.get("service", ""),
-                               int(q.get("days", "0") or 0), q.get("barrier", ""), q.get("lang", ""))
+                               int(q.get("days", "0") or 0), q.get("barrier", ""), q.get("lang", ""),
+                               live=q.get("live") == "1", country=q.get("country", ""), province=q.get("province", ""))
 
 
 @app.get("/api/stats")

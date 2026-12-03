@@ -14,6 +14,11 @@ if _env.exists():
 
 # ---- AI providers, tried in this order. Remove one to skip it. ----
 LLM_ORDER = [p.strip() for p in os.getenv("LLM_ORDER", "groq,ollama").split(",") if p.strip()]
+# OFFLINE=1: no internet needed. Only the local Ollama model is used, and voice notes are switched off
+# (they are transcribed online by Groq).
+OFFLINE = os.getenv("OFFLINE", "") == "1"
+if OFFLINE:
+    LLM_ORDER = ["ollama"]
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
 GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
@@ -34,6 +39,11 @@ EMERGENCY_TEXT = os.getenv(
     "EMERGENCY_TEXT",
     "In danger now? Police 10111, from a cell phone 112. GBV Command Centre (free, 24/7): 0800 428 428.",
 )
+
+# Where Zuzi's /dashboard sends people: the GRIT dashboard (grit-dashboard-hackathon). The public one is used for
+# visitors coming through the tunnel; it changes whenever the dashboard's tunnel restarts.
+GRIT_DASHBOARD_URL = os.getenv("GRIT_DASHBOARD_URL", "http://localhost:3000")
+GRIT_DASHBOARD_PUBLIC_URL = os.getenv("GRIT_DASHBOARD_PUBLIC_URL", "")
 
 # Redacted conversations are shown live to GRIT staff and deleted after this many days.
 TRANSCRIPT_DAYS = int(os.getenv("TRANSCRIPT_DAYS", "30"))

@@ -17,8 +17,16 @@ from . import taxonomy as tx
 from .config import MIN_CELL
 
 
-def apply_filters(reports, area="", service="", days=0, barrier="", lang=""):
+def apply_filters(reports, area="", service="", days=0, barrier="", lang="", live=False, country="", province=""):
     out = reports
+    if live:
+        out = [r for r in out if str(r.get("live", "")) == "1"]
+    if country or province:
+        from .grit_export import PROVINCE, country_of
+        if province:
+            out = [r for r in out if PROVINCE.get(r["area"]) == province]
+        if country:
+            out = [r for r in out if country_of(r["area"]) == country]
     if area:
         out = [r for r in out if r["area"] == area]
     if service:
@@ -62,7 +70,8 @@ def compute(reports: list[dict]) -> dict:
     for r in reports:
         cells[(r["area"], r["service"])].append(r)
     services_present = [s for s in tx.SERVICES if any(r["service"] == s for r in reports)]
-    areas_present = [a for a in tx.AREAS if any(r["area"] == a for r in reports)]
+    seen = {r["area"] for r in reports if r["area"]}
+    areas_present = [a for a in tx.AREAS if a in seen] + sorted(seen - set(tx.AREAS))
     heat = []
     for a in areas_present:
         row = {"area": a, "cells": []}
@@ -169,15 +178,17 @@ def for_ai(st: dict) -> dict:
     return {
         "total_reports": st["n"],
         "overall_no_help_or_gave_up_pct": st["fail_pct"],
-        "barriers_pct_of_reports": {b["label"]: b["pct"] for b in st["barriers"]},
+        "barriers_pct_of_reports": {b["label"]: b["pct"] for b in st["barriers"] if b["count"] >= MIN_CELL},
         "hotspots": [{"service": lab(h["service"]), "city": h["area"], "issue": h["label"], "pct": h["pct"],
                       "everywhere_else_pct": h["baseline_pct"], "reports": h["n"]} for h in st["hotspots"]],
         "similar_complaint_clusters": [{"where": c["where"], "barrier": tx.BARRIERS[c["barrier"]],
                                         "reports": c["count"]} for c in st["clusters"]],
-        "new_issues_not_on_list": [{"theme": t["theme"], "reports": t["count"]} for t in st["themes"]],
-        "weekly_reports": [w["n"] for w in st["trend"]],
+        "new_issues_not_on_list": [{"theme": t["theme"], "reports": t["count"]} for t in st["themes"] if t["count"] >= MIN_CELL],
+        "weekly_reports": [w["n"] if w["n"] == 0 or w["n"] >= MIN_CELL else "<5" for w in st["trend"]],
         "staff_roles_in_failed_cases": {s["label"]: s["count"] for s in st["staff_fail"]},
-        "needs": {x["label"]: x["pct"] for x in st["needs"]},
+        "needs": {x["label"]: x["pct"] for x in st["needs"] if x["count"] >= MIN_CELL},
+        "outcomes_pct": {x["label"]: x["pct"] for x in st["outcomes"] if x["count"] >= MIN_CELL},
+        "note": f"Groups under {MIN_CELL} reports are withheld to protect identities.",
     }
 
 

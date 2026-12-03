@@ -14,10 +14,23 @@ FACILITY_TYPE = {
 PROVINCE = {
     "Johannesburg": "gauteng", "Pretoria": "gauteng", "Cape Town": "western_cape", "Durban": "kwazulu_natal",
     "Gqeberha": "eastern_cape", "Bloemfontein": "free_state",
+    "Amsterdam": "noord_holland", "Rotterdam": "zuid_holland", "The Hague": "zuid_holland", "Utrecht": "utrecht",
+    "Eindhoven": "noord_brabant",
 }
+NL_PROVINCES = {"noord_holland", "zuid_holland", "utrecht", "noord_brabant"}
+
+
+def country_of(city: str) -> str:
+    """'za' or 'nl' for a known city, '' if we don't know where it is."""
+    p = PROVINCE.get(city)
+    return "" if not p else ("nl" if p in NL_PROVINCES else "za")
+
+
 CITY_LATLNG = {
     "Johannesburg": (-26.20, 28.04), "Pretoria": (-25.75, 28.19), "Cape Town": (-33.92, 18.42),
     "Durban": (-29.86, 31.02), "Gqeberha": (-33.96, 25.60), "Bloemfontein": (-29.12, 26.21),
+    "Amsterdam": (52.37, 4.90), "Rotterdam": (51.92, 4.48), "The Hague": (52.08, 4.30), "Utrecht": (52.09, 5.12),
+    "Eindhoven": (51.44, 5.48),
 }
 FAILURE = {
     "come_back_later": "told_to_return_later", "long_wait": "told_to_return_later",
@@ -36,7 +49,7 @@ NEXT = {
     "help_now": "talk_to_someone", "safety": "talk_to_someone", "counselling": "talk_to_someone",
     "contact_me": "talk_to_someone", "health": "pep_or_medical_care",
 }
-LANGS = {"en", "zu", "xh", "af", "st", "tn", "nso", "ts", "ss", "ve", "nr"}
+LANGS = {"en", "zu", "xh", "af", "st", "tn", "nso", "ts", "ss", "ve", "nr", "nl"}
 TIME_SINCE = {"this_week": "3_to_7_days", "this_month": "over_a_week", "this_year": "over_a_week",
               "longer": "over_a_week"}
 
@@ -52,7 +65,7 @@ def to_raw(r: dict) -> dict:
     return {
         "id": "Z-" + r["ref"],
         "receivedAt": r.get("received_at") or (r["created_at"] + "T12:00:00Z"),
-        "channel": "voice_note" if r.get("used_voice") else ("whatsapp" if r["channel"] == "whatsapp" else "zuzi"),
+        "channel": "voice_note" if r.get("used_voice") else (r["channel"] if r["channel"] in ("whatsapp", "ussd") else "zuzi"),
         "language": r["lang"] if r["lang"] in LANGS else "other",
         "accessNeeds": ["audio_only"] if r.get("used_voice") else ["none"],
         "facility": {"facilityId": None, "matchedBy": "unmatched",

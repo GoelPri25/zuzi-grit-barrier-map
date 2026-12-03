@@ -18,11 +18,19 @@ from . import taxonomy as tx
 #   1. extract(): read the conversation, update the report fields + a few yes/no signals
 #   2. phrase():  write ONE short message, in the person's language, for an action the APP chose
 
-EXTRACT_SYSTEM = f"""You read messages sent to Zuzi, GRIT's anonymous reporting chat in South Africa, where survivors of
+EXTRACT_SYSTEM = f"""You read messages sent to Zuzi, GRIT's anonymous reporting chat (the person's COUNTRY is given), where survivors of
 gender-based violence report BARRIERS they met when seeking help (police, clinics, courts, NGOs, Home Affairs...).
 We record ONLY what happened at the service, never the abuse itself. Extract structured data only.
 
-Return ONLY a JSON object with these keys:
+Return ONLY a small, FLAT JSON object with ONLY what the PERSON'S LAST MESSAGE says. Leave out every key the last
+message does not give or change: no false, no "unknown", no "", no empty lists, and never repeat FIELDS SO FAR.
+Example: last message "the police in Soweto told me to come back later" ->
+{{"lang": "en", "service": "police", "place": "Soweto police station", "area": "Johannesburg", "barriers": ["come_back_later"]}}
+Example: last message "yes" after "is it safe to chat?" -> {{"lang": "en", "safe_to_talk": "yes"}}
+Example: last message "no, it was Pretoria not Durban" after a read-back -> {{"lang": "en", "confirmed": "no", "area": "Pretoria"}}
+Example: last message "he is hitting me now" -> {{"lang": "en", "in_danger_now": true, "safe_to_talk": "no"}}
+
+Possible keys (always include "lang"):
 - "lang": ISO 639-1 code of the language of the PERSON's LAST MESSAGE (en, zu, xh, af, st, tn, nso, ts, ve, ss, nr,
    sn, pt, fr, sw, so, ...). Judge ONLY the person's own words, never the LINE's messages.
 - "safe_to_talk": "yes" | "no" | "unclear"   (answer to "is it safe to chat now?")
@@ -32,21 +40,25 @@ Return ONLY a JSON object with these keys:
 - "has_name_not_given": true if they say they know the staff member's name but have not written it yet
 - "wants_questions": true if in their LAST message they prefer to be asked questions rather than tell it
    themselves (e.g. "ask me", "questions please", "I don't know what to write", "buza")
-- "fields": object with
+- "their_question": if their LAST message asks the LINE something (what it meant, who/which, how it can help,
+   who sees this, what happens next...), that question as a short ENGLISH sentence; otherwise leave it out.
+   e.g. "Which staff are you talking about?" -> "Which staff do you mean?"; "How can you help me?" -> "How can you help me?"
+- report fields, at the TOP level of the same object:
    reporter: one of {list(tx.REPORTER)}  (self = it happened to them; helper = they are helping someone;
              witness = they saw it happen to someone at a service)
    service: one of {list(tx.SERVICES)}  (tcc = Thuthuzela Care Centre; social_dev = social worker / DSD;
             helpline = GBV Command Centre or a hotline; police = any SAPS station or police officer;
             workplace = their office, work, boss, manager, HR or employer; school = school, teacher, college,
             university, campus. Only use "other" if it fits none of these.)
-   area: one of {tx.AREAS} or ""        (map townships/suburbs to their city: {tx.AREA_HINTS})
+   area: one of the AREAS given in the message, or ""   (map suburbs/townships to their city;
+         South Africa: {tx.AREA_HINTS}). A town that is not in AREAS -> "" and put it in place.
    place: specific station/clinic/court/office if named (e.g. "Khayelitsha police station"), else ""
    when: one of {list(tx.WHEN)}
    staff_role: one of {list(tx.STAFF)}  (a role)
    staff_name: the name (or badge number) of the staff member they dealt with, ONLY if the person gives it, else ""
    harm_type: one of {list(tx.HARM)}    (only if they volunteer it; never infer details)
    barriers: list from {list(tx.BARRIERS)}
-      ("come back tomorrow" -> come_back_later; "it was full" / "no space" / "no beds" -> turned_away; refused because not South African / no SA ID -> foreign_national;
+      ("come back tomorrow" -> come_back_later; "it was full" / "no space" / "no beds" -> turned_away; refused because they are not a citizen / have no local ID -> foreign_national;
        no rape kit, no PEP, no ARVs -> no_exam; police would not open a case/docket -> case_not_opened;
        nowhere private to talk -> no_private_room; a complaint/report that nobody acted on -> complaint_ignored; if they just say "Other" without saying what, use ["other"]
        and leave other_barrier "")
@@ -54,12 +66,10 @@ Return ONLY a JSON object with these keys:
    other_theme: 2-4 word ENGLISH label for other_barrier (reuse one of THEMES if it fits), else ""
    outcome: one of {list(tx.OUTCOME)}   (left / walked out / gave up -> gave_up; nothing done -> no_help;
             went to another place -> went_elsewhere; still trying -> still_trying)
-   needs: what they want to happen next ("skip" / nothing -> []), list from {list(tx.NEEDS)}
-   summary: ONE neutral sentence IN ENGLISH about the help-seeking experience only. No names (not even staff), numbers,
-            addresses and NO details of the abuse.
-Keep earlier values (FIELDS SO FAR) unless the person corrects them. Use "unknown"/"" when not said."""
+   needs: what they want to happen next, list from {list(tx.NEEDS)}
+Include a report field only if the last message states it or corrects it (then give the corrected value)."""
 
-PHRASE_SYSTEM = """You are Zuzi, the voice of GRIT's anonymous, trauma-informed reporting chat in South Africa.
+PHRASE_SYSTEM = """You are Zuzi, the voice of GRIT's anonymous, trauma-informed reporting chat.
 You help survivors record where getting help went wrong (police, clinic, court, NGO, Home Affairs...).
 Rules:
 - Write in the language given as LANG. Warm, calm, very plain words (many readers have low literacy).
@@ -69,11 +79,14 @@ Rules:
   what the staff did or did not do, the outcome, when, and what they want next.
 - When nudging for a missing detail, link it to what they already told you
   (e.g. "You said the police sent you away. Which town was that station in?").
+- Only refer back to things the PERSON actually wrote in RECENT CONVERSATION. Never say "you mentioned..." about
+  something they did not say.
 - Never repeat any person's name (including staff names) in your message; say "the staff member" instead.
 - Never judge, never ask "why", never promise outcomes, never give legal or medical advice.
 - You may start with a very short acknowledgement (e.g. "Thank you for telling me." / "That should not have happened.").
 - If answer buttons will be shown, do NOT list the options in your text; just ask the question
   (you may add "Tap an answer or write in your own words.").
+- If CHANNEL is sms there are NO buttons: never say "tap"; keep it under 300 characters.
 Return ONLY JSON: {"reply": "..."} (plus "options" when asked)."""
 
 
@@ -114,15 +127,47 @@ def _groq(system, user, timeout):
     raise last
 
 
-def _ollama(system, user):
-    """Native Ollama API: lets us switch off 'thinking' (much faster on qwen3) and force JSON."""
-    body = {"model": C.OLLAMA_MODEL, "stream": False, "format": "json", "options": {"temperature": 0.2},
+def _enum(d) -> dict:
+    return {"type": "string", "enum": list(d)}
+
+
+# The exact answer shape for extract() with the local model. Safety questions come first so they're always
+# answered; a fixed shape also keeps a small model short and stops it running on with blank space.
+EXTRACT_SCHEMA = {"type": "object", "properties": {
+    "in_danger_now": {"type": "boolean"}, "safe_to_talk": _enum(["yes", "no", "unclear"]),
+    "confirmed": _enum(["yes", "no", "unclear"]), "lang": {"type": "string"},
+    "describing_abuse": {"type": "boolean"}, "wants_questions": {"type": "boolean"},
+    "has_name_not_given": {"type": "boolean"}, "their_question": {"type": "string"},
+    "reporter": _enum(tx.REPORTER), "service": _enum(tx.SERVICES), "area": {"type": "string"},
+    "place": {"type": "string"}, "when": _enum(tx.WHEN), "staff_role": _enum(tx.STAFF),
+    "staff_name": {"type": "string"}, "harm_type": _enum(tx.HARM),
+    "barriers": {"type": "array", "items": _enum(tx.BARRIERS)}, "other_barrier": {"type": "string"},
+    "other_theme": {"type": "string"}, "outcome": _enum(tx.OUTCOME),
+    "needs": {"type": "array", "items": _enum(tx.NEEDS)}},
+    "required": ["in_danger_now", "safe_to_talk", "confirmed", "lang"]}
+
+
+def _ollama(system, user, schema=None):
+    """Native Ollama API: lets us switch off 'thinking' (much faster on qwen3) and force JSON.
+    Small models in JSON mode sometimes run on with blank space until Ollama gives up (HTTP 500), so the
+    answer length is capped and we try once more with a little more randomness."""
+    body = {"model": C.OLLAMA_MODEL, "stream": False, "format": schema or "json", "keep_alive": "60m",
+            "options": {"temperature": 0.2, "num_predict": 700},
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
     if "qwen3" in C.OLLAMA_MODEL or "deepseek-r1" in C.OLLAMA_MODEL:
         body["think"] = False
-    r = httpx.post(f"{C.OLLAMA_URL}/api/chat", json=body, timeout=120)
-    r.raise_for_status()
-    return r.json()["message"]["content"]
+    for attempt in (1, 2):
+        try:
+            r = httpx.post(f"{C.OLLAMA_URL}/api/chat", json=body, timeout=120)
+            r.raise_for_status()
+            out = r.json()["message"]["content"]
+            _parse_json(out)
+            return out
+        except (httpx.HTTPStatusError, ValueError) as e:
+            if attempt == 2:
+                raise
+            print(f"[ai] ollama gave no usable JSON ({str(e)[:60]}), trying once more")
+            body["options"]["temperature"] = 0.5
 
 
 def _claude(system, user, timeout):
@@ -141,14 +186,14 @@ def _claude(system, user, timeout):
     return next(b.text for b in resp.content if b.type == "text")
 
 
-def _call(system, user, timeout=25) -> tuple[dict, str]:
+def _call(system, user, timeout=25, schema=None) -> tuple[dict, str]:
     errors = []
     for p in C.LLM_ORDER:
         try:
             if p == "groq" and C.GROQ_API_KEY:
                 raw = _groq(system, user, timeout)
             elif p == "ollama":
-                raw = _ollama(system, user)
+                raw = _ollama(system, user, schema)
             elif p == "claude" and C.ANTHROPIC_API_KEY:
                 raw = _claude(system, user, timeout)
             else:
@@ -190,36 +235,40 @@ def _many(v, allowed):
     return sorted({x for x in v if x in allowed})
 
 
-def clean_fields(f: dict, prev: dict) -> dict:
+def clean_fields(f: dict, prev: dict, areas=None) -> dict:
     """Small models make mistakes: coerce everything back into the fixed categories."""
     out = dict(prev)
     f = f or {}
     out["reporter"] = _one(f.get("reporter", prev.get("reporter", "unknown")), tx.REPORTER)
     out["service"] = _one(f.get("service", prev["service"]), tx.SERVICES)
     area = str(f.get("area", prev["area"]) or "")
-    m = difflib.get_close_matches(area, tx.AREAS, n=1, cutoff=0.6) if area else []
+    m = difflib.get_close_matches(area, areas or tx.AREAS, n=1, cutoff=0.6) if area else []
     out["area"] = m[0] if m else ""
     out["place"] = scrub(str(f.get("place", prev["place"]) or ""))[:80]
     out["when"] = _one(f.get("when", prev["when"]), tx.WHEN)
     out["staff_role"] = _one(f.get("staff_role", prev["staff_role"]), tx.STAFF)
     out["staff_name"] = scrub(str(f.get("staff_name", prev.get("staff_name", "")) or "")).strip()[:60]
     out["harm_type"] = _one(f.get("harm_type", prev["harm_type"]), tx.HARM)
-    out["barriers"] = _many(f.get("barriers", prev["barriers"]), tx.BARRIERS)
+    # New barriers/needs are added to earlier ones (the model only sends what is new)
+    out["barriers"] = list(dict.fromkeys(prev["barriers"] + _many(f.get("barriers", []), tx.BARRIERS)))
     out["other_barrier"] = scrub(str(f.get("other_barrier", prev["other_barrier"]) or ""))[:120]
     out["other_theme"] = str(f.get("other_theme", prev["other_theme"]) or "")[:40].strip().lower()
     out["outcome"] = _one(f.get("outcome", prev["outcome"]), tx.OUTCOME)
-    out["needs"] = _many(f.get("needs", prev["needs"]), tx.NEEDS)
+    out["needs"] = list(dict.fromkeys(prev["needs"] + _many(f.get("needs", []), tx.NEEDS)))
     out["summary"] = scrub(str(f.get("summary", prev["summary"]) or ""))[:300]
     if out["other_barrier"] and "other" not in out["barriers"]:
         out["barriers"].append("other")
     return out
 
 
-def extract(history, fields, themes) -> dict:
+def extract(history, fields, themes, country: str = "South Africa", areas=None) -> dict:
     last = next((m["text"] for m in reversed(history) if m["role"] == "user"), "")
-    user = (f"THEMES: {json.dumps(themes[:40])}\nFIELDS SO FAR: {json.dumps(fields, ensure_ascii=False)}\n\n"
+    areas = areas or tx.AREAS
+    known = ", ".join(f"{k}={v}" for k, v in fields.items() if k != "summary" and v not in ("", "unknown", [], None))
+    user = (f"COUNTRY: {country}\nAREAS: {json.dumps(areas)}\n"
+            f"THEMES: {json.dumps(themes[:40])}\nFIELDS SO FAR: {known or 'nothing yet'}\n\n"
             f"CONVERSATION:\n{_convo(history)}\n\nPERSON'S LAST MESSAGE: {last}")
-    data, provider = _call(EXTRACT_SYSTEM, user)
+    data, provider = _call(EXTRACT_SYSTEM, user, schema=EXTRACT_SCHEMA)
     return {
         "lang": str(data.get("lang") or "")[:2].lower(),
         "safe_to_talk": data.get("safe_to_talk", "unclear"),
@@ -228,7 +277,10 @@ def extract(history, fields, themes) -> dict:
         "describing_abuse": bool(data.get("describing_abuse")),
         "wants_questions": bool(data.get("wants_questions")),
         "has_name_not_given": bool(data.get("has_name_not_given")),
-        "fields": clean_fields(data.get("fields") or {}, fields),
+        "their_question": str(data.get("their_question") or "").strip()[:200],
+        # Fields come back flat and only when new; anything left out keeps its earlier value.
+        "fields": clean_fields({k: v for k, v in (data.get("fields") or data).items()
+                                if k in fields and v not in ("", "unknown", [], None)}, fields, areas),
         "provider": provider,
     }
 
@@ -255,9 +307,10 @@ def phrase(instruction: str, lang: str, channel: str, history, options=None) -> 
 
 def ai_insights(stats: dict) -> list[str]:
     """Only aggregated, already-suppressed numbers are sent — never individual reports."""
-    system = ("You write findings for an NGO advocacy team about where support services in South Africa "
+    system = ("You write findings for an NGO advocacy team about where support services "
               "fail survivors of gender-based violence. Use ONLY the numbers provided. Be specific: service, city, barrier, counts and "
-              "percentages. Neutral and factual. Return JSON: {\"findings\": [str, ...]} with 4-6 items, "
+              "percentages. Neutral and factual. Never mention a number of reports below 5 or a group that was withheld. If there is little data, say so in "
+              "fewer items. Return JSON: {\"findings\": [str, ...]} with 2-6 items, "
               "most actionable first, each under 35 words.")
     data, _ = _call(system, json.dumps(stats)[:30000], timeout=40)
     return [str(x) for x in data.get("findings", [])][:6]
@@ -319,7 +372,7 @@ QUESTIONS = {  # English fallback wording when no AI is reachable
 DANGER = ["danger", "kill me", "going to hurt", "outside my door", "help me now", "he is here", "usizo manje"]
 
 
-def keyword_extract(stage, text, fields) -> dict:
+def keyword_extract(stage, text, fields, areas=None) -> dict:
     low = " " + text.lower() + " "
     f = dict(fields)
     for field in ("service", "outcome", "when"):
@@ -337,7 +390,7 @@ def keyword_extract(stage, text, fields) -> dict:
             f["reporter"] = "self"
     f["barriers"] = sorted(set(f["barriers"]) | {k for k, ws in BARRIER_KW.items() if any(w in low for w in ws)})
     if not f["area"]:
-        for a in tx.AREAS:
+        for a in areas or tx.AREAS:
             if a.lower() in low:
                 f["area"] = a
     if stage == "collect" and not f["barriers"] and f["service"] != "unknown" and text.strip():

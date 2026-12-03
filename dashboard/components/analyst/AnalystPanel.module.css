@@ -1,0 +1,130 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  min-width: 0;
+}
+
+.kicker {
+  margin: 0;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.sub {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.level {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.levelDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.levelDot[data-level="low"] { background: var(--color-rate-low); }
+.levelDot[data-level="medium"] { background: var(--color-rate-mid); }
+.levelDot[data-level="high"] { background: var(--color-rate-high); }
+.levelDot[data-level="unrated"] { border: 2px dashed var(--color-muted); }
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 650;
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.whoList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+
+.whoRow {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.whoValue {
+  flex: none;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.whoCount {
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.note,
+.privacy {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.privacy {
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-ground);
+}
+
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  color: var(--color-primary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.secondary:hover {
+  background: var(--color-ground);
+}
